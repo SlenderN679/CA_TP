@@ -1,0 +1,81 @@
+\section{Modelo físico}
+\label{sec:modelo_fisico}
+
+Para deduzir o modelo dinâmico do sistema de suspensão de um quarto de veículo (Figura~\ref{fig:quarto_veiculo}), recorre-se à formulação energética de Euler-Lagrange complementada pela função de dissipação de Rayleigh, partindo dos dois graus de liberdade verticais do sistema: o deslocamento da carroçaria ($z_C$) e o deslocamento da roda ($z_R$), medidos no sentido ascendente.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{graph/corpo_livre.tex}}
+  \caption{Diagrama de corpo livre da carroçaria e da roda, com o sentido
+  positivo para cima. Somando as forças em cada massa obtêm-se as equações do
+  movimento, as mesmas que resultam das equações de Euler--Lagrange.}
+  \label{fig:corpo-livre}
+\end{figure}
+
+\subsection{Energias do sistema}
+
+A energia cinética total do sistema ($K$), a energia potencial elástica e gravítica ($P$) e a função de dissipação de Rayleigh ($R$) são definidas pelas seguintes expressões:
+
+\begin{equation}
+    K = \frac{1}{2} m_c \dot{z}_C^2 + \frac{1}{2} m_r \dot{z}_R^2
+    \label{eq:energia_cinetica}
+\end{equation}
+
+\begin{equation}
+    P = \frac{1}{2} k_s (z_C - z_R)^2 + m_c g z_C + \frac{1}{2} k_p (z_R - z_E)^2 + m_r g z_R
+    \label{eq:energia_potencial}
+\end{equation}
+
+\begin{equation}
+    R = \frac{1}{2} b_s (\dot{z}_C - \dot{z}_R)^2 + \frac{1}{2} b_p (\dot{z}_R - \dot{z}_E)^2
+    \label{eq:funcao_rayleigh}
+\end{equation}
+
+\subsection{Equações do movimento}
+
+Para cada coordenada generalizada $q_i \in \{z_C, z_R\}$, as equações de movimento obtêm-se aplicando a equação de Euler-Lagrange com forças generalizadas não conservativas ($Q_i$, correspondentes à força do atuador $F$):
+
+\begin{equation}
+    \frac{d}{dt}\left(\frac{\partial K}{\partial \dot{q}_i}\right) + \frac{\partial P}{\partial q_i} + \frac{\partial R}{\partial \dot{q}_i} = Q_i
+    \label{eq:euler_lagrange}
+\end{equation}
+
+Calculando as derivadas parciais para a coordenada $z_C$ (onde a força aplicada pelo atuador é $+F$):
+
+\begin{equation}
+    \frac{d}{dt}\left(\frac{\partial K}{\partial \dot{z}_C}\right) = m_c \ddot{z}_C, \qquad
+    \frac{\partial P}{\partial z_C} = k_s (z_C - z_R) + m_c g, \qquad
+    \frac{\partial R}{\partial \dot{z}_C} = b_s (\dot{z}_C - \dot{z}_R)
+\end{equation}
+
+Substituindo na equação~\eqref{eq:euler_lagrange}, resulta a equação diferencial para a massa suspensa ($m_c$):
+
+\begin{equation}
+    m_c \ddot{z}_C + k_s (z_C - z_R) + b_s (\dot{z}_C - \dot{z}_R) + m_c g = F
+    \iff
+    \ddot{z}_C = -\frac{k_s}{m_c}(z_C - z_R) - \frac{b_s}{m_c}(\dot{z}_C - \dot{z}_R) + \frac{F}{m_c} - g
+    \label{eq:eq_mov_zc}
+\end{equation}
+
+De forma análoga, calculando as derivadas parciais para a coordenada $z_R$ (onde o atuador exerce uma força de reação $-F$):
+
+\begin{equation}
+    \frac{d}{dt}\left(\frac{\partial K}{\partial \dot{z}_R}\right) = m_r \ddot{z}_R, \qquad
+    \frac{\partial P}{\partial z_R} = -k_s (z_C - z_R) + k_p (z_R - z_E) + m_r g, \qquad
+    \frac{\partial R}{\partial \dot{z}_R} = -b_s (\dot{z}_C - \dot{z}_R) + b_p (\dot{z}_R - \dot{z}_E)
+\end{equation}
+
+obtém-se a segunda equação diferencial acoplada de segunda ordem, relativa à massa não suspensa ($m_r$):
+
+\begin{equation}
+    m_r \ddot{z}_R - k_s (z_C - z_R) + k_p (z_R - z_E) - b_s (\dot{z}_C - \dot{z}_R) + b_p (\dot{z}_R - \dot{z}_E) + m_r g = -F
+    \label{eq:eq_mov_zr}
+\end{equation}
+
+ou, em ordem à aceleração,
+
+\begin{equation}
+    \ddot{z}_R = \frac{k_s (z_C - z_R) + b_s (\dot{z}_C - \dot{z}_R) - k_p (z_R - z_E) - b_p (\dot{z}_R - \dot{z}_E) - F}{m_r} - g
+\end{equation}
+
+As equações~\eqref{eq:eq_mov_zc} e~\eqref{eq:eq_mov_zr} são equivalentes às apresentadas por Wéber e Kuczmann (2019), cuja notação difere da usada neste trabalho (ver Tabela~\ref{tab:parametros}). Em malha aberta, $F = 0$.

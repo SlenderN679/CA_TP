@@ -1,0 +1,17 @@
+% Organização do código Matlab (Capítulo 4). Requer: tikz, arrows.meta
+\begin{tikzpicture}[
+  fich/.style={draw, line width=0.6pt, rounded corners=2pt, align=center, text width=3.7cm, minimum height=1.25cm, font=\small},
+  saida/.style={draw, dashed, line width=0.5pt, rounded corners=2pt, align=center, text width=2.6cm, minimum height=0.9cm, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  nota/.style={font=\footnotesize, text=black!65, align=center},
+]
+\node[fich] (tp) at (0,0) {\texttt{TP.m}\\\footnotesize modelo, projeto,\\simulações};
+\node[fich] (pe) at (-4.7,0) {\texttt{perfilEstrada.m}\\\footnotesize perfil $z_E(t)$};
+\node[fich] (ss) at (4.7,0) {\texttt{simularSistema.m}\\\footnotesize malha aberta ou fechada};
+\node[fich] (ex) at (4.7,-2.3) {\texttt{exemploSimulacao.m}\\\footnotesize animação};
+\node[saida] (mp4) at (0,-2.3) {vídeos MP4};
+\draw[seta] (tp) -- (ss);
+\draw[seta] (tp) -- (pe);
+\draw[seta] (ss) -- (ex);
+\draw[seta] (ex) -- (mp4);
+\end{tikzpicture}

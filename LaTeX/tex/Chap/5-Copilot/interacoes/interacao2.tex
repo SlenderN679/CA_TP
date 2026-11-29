@@ -1,0 +1,29 @@
+% ----------------------------- 2 -------------------------------------
+\subsection{Interação 2 --- Função de simulação}
+
+\textbf{Prompt.} Foi enviado o bloco de definição da simulação com o pedido:
+\begin{quote}
+``gera uma função para simular o sistema com estes parâmetros e escolha entre
+malha aberta e fechada''
+\end{quote}
+O bloco incluía a linha \texttt{zE = 0.05*(t >= 10 \&\& t < 20);}.
+
+\textbf{Resposta do Copilot.} Criou a função \texttt{simularSistema(modo, K)}.
+Em malha fechada a força do atuador é calculada internamente, $F = -Kx$, e só a
+estrada e a gravidade entram como entradas. Corrigiu também \texttt{\&\&} para
+\texttt{\&}, porque \texttt{t} é um vetor.
+
+\textbf{Análise crítica.}
+\begin{itemize}
+  \item \emph{Correção matemática:} a malha fechada $A - B_F K$ está correta, e
+    a correção de \texttt{\&\&} para \texttt{\&} também.
+  \item \emph{Adequação ao sistema:} a função voltava a definir dentro de si
+    todos os parâmetros físicos, as matrizes e o vetor de tempo. Uma alteração
+    feita no \texttt{TP.m} era ignorada.
+  \item \emph{Qualidade do código:} duplicação do modelo em dois ficheiros, o
+    que torna fácil ficarem diferentes.
+  \item \emph{Coerência com o artigo:} reproduziu $b_p = 1220$ e os erros de
+    $B$.
+\end{itemize}
+
+\textbf{Melhoramento.} Pedido de refatoração na interação seguinte.

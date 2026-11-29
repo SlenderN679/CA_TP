@@ -1,0 +1,29 @@
+% ----------------------------- 4 -------------------------------------
+\subsection{Interação 4 --- Simulação simples do sistema}
+
+\textbf{Prompt.}
+\begin{quote}
+``cria uma simulação simples que represente o sistema em funcionamento''
+\end{quote}
+
+\textbf{Resposta do Copilot.} Criou o script \texttt{exemploSimulacao.m}, que
+define de novo todos os parâmetros, as matrizes e o vetor de tempo, chama
+\texttt{simularSistema} e mostra a estrada e a posição da carroçaria. Afirmou
+que a simulação ``foi executada com sucesso no MATLAB R2025b''.
+
+\textbf{Análise crítica.}
+\begin{itemize}
+  \item \emph{Adequação ao sistema:} contrariou a refatoração da interação
+    anterior, voltando a criar um segundo documento com valores próprios em vez
+    de os receber do \texttt{TP.m}.
+  \item \emph{Coerência com o artigo:} os parâmetros duplicados mantinham os
+    mesmos erros.
+  \item \emph{Validação:} ``executada com sucesso'' significa apenas que o
+    código corre sem erros, não que os resultados estão certos. Os
+    deslocamentos estavam errados por um fator de cerca de 100 (metros em vez
+    de milímetros).
+\end{itemize}
+
+\textbf{Melhoramento.} O script foi transformado na função
+\texttt{exemploSimulacao(points)}, chamada por \texttt{simularSistema} com os
+resultados da simulação.

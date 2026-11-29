@@ -1,0 +1,73 @@
+\section{Discretização e projeto do controlador digital}
+\label{sec:discretizacao_controlador}
+
+Na implementação física de um sistema de suspensão ativa, a lei de controlo não opera de forma contínua, sendo executada num microcontrolador digital que lê os sensores e atualiza o comando do atuador a intervalos regulares definidos pelo período de amostragem $T_s$. Torna-se, por isso, indispensável converter o modelo contínuo da suspensão para tempo discreto e recalcular o vetor de ganhos $K_d$ diretamente no plano complexo $z$.
+
+\subsection{Critério de seleção do período de amostragem ($T_s$)}
+
+A escolha do período de amostragem $T_s$ é condicionada pela dinâmica mais rápida imposta ao sistema em malha fechada. Conforme estabelecido na Secção~\ref{sec:colocacao_polos_continuo}, o polo contínuo mais afastado da origem encontra-se em $s_1 = -200\text{ rad/s}$, correspondendo a uma constante de tempo mínima de:
+
+\begin{equation}
+    \tau_{\text{min}} = \frac{1}{|s_1|} = \frac{1}{200} = 0{,}005\text{ s} = 5\text{ ms}
+    \label{eq:constante_tempo_min}
+\end{equation}
+
+Segundo os critérios clássicos de projeto de controlo digital, a frequência de amostragem $f_s = 1/T_s$ deve ser escolhida entre $5$ a $10$ vezes superior à largura de banda do modo mais rápido em malha fechada (ou seja, $T_s \le \tau_{\text{min}}/5$):
+
+\begin{equation}
+    T_s \le \frac{5\text{ ms}}{5} = 1\text{ ms} \quad \Longleftrightarrow \quad f_s \ge 1\text{ kHz}
+    \label{eq:criterio_Ts}
+\end{equation}
+
+Selecionou-se, assim, o período de amostragem $T_s = 0{,}001\text{ s}$ ($1\text{ ms}$). Caso fosse utilizado um período superior, como por exemplo $T_s = 10\text{ ms}$ ($100\text{ Hz}$), o intervalo entre amostras seria superior à própria constante de tempo $\tau_{\text{min}} = 5\text{ ms}$ da malha fechada; o atraso de fase introduzido pela retenção do sinal degradaria severamente o amortecimento ou tornaria o sistema instável.
+
+\subsection{Discretização do modelo por retenção de ordem zero (ZOH)}
+
+Considerando um conversor digital-analógico com retenção de ordem zero (\textit{Zero-Order Hold}, ZOH), o sinal de controlo $F(t)$ e as entradas externas permanecem constantes durante cada intervalo de amostragem $k T_s \le t < (k+1) T_s$. A evolução do vetor de estado nos instantes discretos $x[k] = x(k T_s)$ rege-se pela equação às diferenças:
+
+\begin{equation}
+    x[k+1] = A_d\,x[k] + B_d\,u[k]
+    \label{eq:espaco_estados_discreto}
+\end{equation}
+
+onde as matrizes discretas $A_d$ e $B_d$ são determinadas exatamente a partir do modelo contínuo através da exponencial matricial:
+
+\begin{equation}
+    A_d = e^{A T_s}, \qquad B_d = \left(\int_{0}^{T_s} e^{A \tau}\,d\tau\right) B
+    \label{eq:matrizes_Ad_Bd}
+\end{equation}
+
+Em MATLAB, esta conversão é efetuada pela função \texttt{sysd = c2d(sys, Ts, 'zoh')}. A verificação numérica confirma que os valores próprios da matriz discreta $A_d$ satisfazem a relação exata $z_i = e^{s_i T_s}$ face aos polos contínuos em malha aberta e situam-se estritamente no interior do círculo unitário ($|z_i| < 1$), preservando a estabilidade assintótica após a discretização.
+
+\subsection{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}
+
+Para manter no domínio discreto o mesmo desempenho transitório projetado no domínio contínuo, mapeiam-se os polos desejados $p = \begin{bmatrix} -200 & -30 & -30 & -30 \end{bmatrix}\text{ rad/s}$ do plano $s$ para o plano complexo $z$ através da transformação $z_d = e^{p T_s}$:
+
+\begin{equation}
+    p_z = e^{p T_s} = \begin{bmatrix}
+        e^{-200 \times 0{,}001} & e^{-30 \times 0{,}001} & e^{-30 \times 0{,}001} & e^{-30 \times 0{,}001}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0{,}8187 & 0{,}9704 & 0{,}9704 & 0{,}9704
+    \end{bmatrix}
+    \label{eq:polos_desejados_z}
+\end{equation}
+
+Aplicando a fórmula de Ackermann ao modelo discreto $(A_d, B_{d,2})$ através do comando \texttt{Kd = acker(sysd.A, sysd.B(:,2), pz)}, obtém-se o vetor de ganhos do controlador digital:
+
+\begin{equation}
+    K_d = \begin{bmatrix}
+        6{,}7414 \times 10^5 & -1{,}2163 \times 10^5 & 6{,}0312 \times 10^4 & -2{,}1420 \times 10^3
+    \end{bmatrix}
+    \label{eq:ganhos_Kd_discreto}
+\end{equation}
+
+Observa-se que os ganhos discretos $K_d$ apresentam valores ligeiramente inferiores em módulo aos ganhos contínuos $K$, compensando o efeito de retenção do ZOH ao longo do intervalo $T_s$. A lei de controlo a programar no microcontrolador resume-se, em cada período de amostragem $k$, à equação algébrica:
+
+\begin{equation}
+    F_d[k] = -K_d\,x[k]
+    \label{eq:lei_controlo_discreta}
+\end{equation}
+
+A avaliação dos valores próprios de $A_d - B_{d,2} K_d$ confirma que os quatro polos discretos em malha fechada coincidem exatamente com o conjunto $p_z$ definido em~\eqref{eq:polos_desejados_z}, garantindo estabilidade e resposta criticamente amortecida.

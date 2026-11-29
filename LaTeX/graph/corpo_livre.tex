@@ -1,0 +1,28 @@
+% Diagrama de corpo livre das duas massas (Capítulo 2). Requer: tikz, arrows.meta
+\begin{tikzpicture}[
+  massa/.style={draw, line width=0.6pt, minimum width=2.2cm, minimum height=1.1cm, font=\normalsize},
+  forca/.style={-{Stealth[length=2.2mm]}, line width=0.8pt},
+  rot/.style={font=\small},
+]
+% ---------------- carroçaria
+\node[massa] (mc) at (0,0) {$m_c$};
+\draw[forca] (mc.north) -- ++(0,0.9) node[rot, above] {$F$};
+\draw[forca] ([xshift=-0.75cm]mc.south) -- ++(0,-0.9) node[rot, left, yshift=0.25cm] {$k_s(z_C - z_R)$};
+\draw[forca] (mc.south) -- ++(0,-0.9) node[rot, below] {$m_c\, g$};
+\draw[forca] ([xshift=0.75cm]mc.south) -- ++(0,-0.9) node[rot, right, yshift=0.25cm] {$b_s(\dot z_C - \dot z_R)$};
+\node[rot, font=\small\bfseries] at (0,2.55) {Carroçaria};
+% ---------------- roda
+\node[massa] (mr) at (7.6,0) {$m_r$};
+\draw[forca] ([xshift=-0.75cm]mr.north) -- ++(0,0.9) node[rot, left, yshift=-0.25cm] {$k_s(z_C - z_R)$};
+\draw[forca] ([xshift=0.75cm]mr.north) -- ++(0,0.9) node[rot, right, yshift=-0.25cm] {$b_s(\dot z_C - \dot z_R)$};
+\draw[forca] ([yshift=0.9cm]mr.north) node[rot, above] {$F$} -- (mr.north);
+\draw[forca] ([xshift=-0.75cm]mr.south) -- ++(0,-0.9) node[rot, left, yshift=0.25cm] {$k_p(z_R - z_E)$};
+\draw[forca] (mr.south) -- ++(0,-0.9) node[rot, below] {$m_r\, g$};
+\draw[forca] ([xshift=0.75cm]mr.south) -- ++(0,-0.9) node[rot, right, yshift=0.25cm] {$b_p(\dot z_R - \dot z_E)$};
+\node[rot, font=\small\bfseries] at (7.6,2.55) {Roda};
+% ---------------- sentido positivo
+\draw[forca, black!55] (3.8,-0.55) -- ++(0,1.1) node[rot, above, text=black!60] {$+z$};
+% ---------------- equações
+\node[font=\small] at (3.8,-2.55) {$m_c\,\ddot z_C = F - k_s(z_C - z_R) - b_s(\dot z_C - \dot z_R) - m_c\, g$};
+\node[font=\small] at (3.8,-3.2) {$m_r\,\ddot z_R = -F + k_s(z_C - z_R) + b_s(\dot z_C - \dot z_R) - k_p(z_R - z_E) - b_p(\dot z_R - \dot z_E) - m_r\, g$};
+\end{tikzpicture}

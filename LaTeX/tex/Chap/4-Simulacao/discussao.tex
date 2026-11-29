@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------------
+\section{Discussão e limitações}
+\label{sec:discussao}
+
+\subsection{Compromisso entre conforto e curso da suspensão}
+O controlador por colocação de polos elimina a ressonância da carroçaria e
+reduz o curso da suspensão em todos os perfis, mas piora o conforto acima de
+cerca de 2~Hz. Os polos foram escolhidos para a rapidez da resposta, sem
+considerar a aceleração da carroçaria. Um controlador LQR permitiria pesar
+explicitamente a aceleração, o curso da suspensão, a deflexão do pneu e a
+força, e escolher este compromisso de forma justificada.
+
+\subsection{Ausência de ação integral}
+Sem ação integral, o equilíbrio em malha fechada depende de $K$: com os polos
+do artigo fica um erro de 2,5~mm, mas com polos mais lentos a carroçaria chega
+a descer 25~cm quando a estrada sobe. Acrescentar um integrador sobre o curso
+da suspensão eliminaria este erro e manteria a altura do carro em relação à
+estrada.
+
+\subsection{Esforço do atuador}
+O controlador exige 2,5~kN de forma permanente para sustentar parte do peso e
+picos de 7~kN em degraus. Num sistema real isto implica um consumo de energia
+contínuo e um atuador dimensionado para esses picos.
+
+\subsection{Limitações do modelo}
+\begin{itemize}
+  \item \textbf{Modelo linear com contacto pontual.} O pneu pode ``puxar'' a
+    estrada: no degrau a deflexão dinâmica chega a 50,0~mm, quase três vezes a
+    deflexão estática de 17,0~mm, quando na realidade a roda perderia o
+    contacto. O contacto pontual também exagera o efeito de lombas muito
+    curtas, que um pneu real suaviza ao longo da sua área de contacto.
+  \item \textbf{Atuador ideal.} Não se modelou a saturação, a dinâmica nem o
+    atraso do atuador.
+  \item \textbf{Estado completo medido.} A lei $F = -Kx$ assume que os quatro
+    estados são medidos. O estado $x_4$ é uma variável auxiliar sem
+    significado físico direto, pelo que, na prática, seria necessário um
+    observador de estado.
+\end{itemize}

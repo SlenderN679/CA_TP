@@ -1,0 +1,103 @@
+\section{Parâmetros do sistema e validação em regime estacionário}
+\label{sec:parametros_validacao}
+
+A parametrização numérica do modelo dinâmico de um quarto de veículo baseia-se nos valores físicos apresentados no artigo de referência (Wéber e Kuczmann, 2019), com a retificação de um dos parâmetros descrita adiante.
+
+\subsection{Parâmetros físicos e retificação do modelo de referência}
+
+A Tabela~\ref{tab:parametros_suspensao} reúne as constantes físicas adotadas na simulação numérica em MATLAB, discriminando as massas, os coeficientes de rigidez elástica, os coeficientes de amortecimento viscoso e a aceleração gravítica. Indica também a correspondência entre a notação deste relatório, a do artigo e os nomes usados no código.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações.}
+    \label{tab:parametros_suspensao}
+    \begin{tabular}{lll p{5.2cm} r l}
+        \hline
+        Símbolo & Artigo & Código & Descrição & Valor & Unidade \\
+        \hline
+        $m_c$ & $m_1$ & \texttt{mc} & Massa suspensa (1/4 da carroçaria) & $290$ & $\text{kg}$ \\
+        $m_r$ & $m_2$ & \texttt{mr} & Massa não suspensa (roda e componentes associados) & $40$ & $\text{kg}$ \\
+        $k_s$ & $k_1$ & \texttt{ks} & Rigidez linear da mola da suspensão & $23\,500$ & $\text{N/m}$ \\
+        $k_p$ & $k_2$ & \texttt{kp} & Rigidez radial equivalente do pneu & $190\,000$ & $\text{N/m}$ \\
+        $b_s$ & $b_1$ & \texttt{bs} & Coeficiente de amortecimento viscoso da suspensão & $500$ & $\text{N}\cdot\text{s/m}$ \\
+        $b_p$ & $b_2$ & \texttt{bp} & Coeficiente de amortecimento estrutural do pneu & $1\,120$ & $\text{N}\cdot\text{s/m}$ \\
+        $g$ & $g$ & \texttt{g} & Aceleração da gravidade & $9{,}81$ & $\text{m/s}^2$ \\
+        \hline
+        $z_C$ & $x_1$ & \texttt{zC} & Posição vertical da carroçaria & -- & $\text{m}$ \\
+        $z_R$ & $x_2$ & \texttt{zR} & Posição vertical da roda & -- & $\text{m}$ \\
+        $z_E$ & $w$ & \texttt{zE} & Perfil vertical da estrada & -- & $\text{m}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Importa destacar uma retificação técnica efetuada durante a implementação computacional face aos dados publicados no artigo de referência. Embora a tabela de parâmetros do documento original indicasse $b_p = 1220\text{ N}\cdot\text{s/m}$, a verificação analítica das entradas numéricas da matriz de estado $A$ e da matriz de entradas $B$ apresentadas na equação~(14) do referido artigo demonstra que os cálculos foram realizados com $b_p = 1120\text{ N}\cdot\text{s/m}$. Em particular, os termos $A_{2,2} = -(b_s + b_p)/m_r = -40{,}50\text{ s}^{-1}$ e $B_{2,1} = b_p/m_r = 28{,}00\text{ s}^{-1}$ só são obtidos com $b_p = 1120\text{ N}\cdot\text{s/m}$; com $1220\text{ N}\cdot\text{s/m}$ resultariam $-43{,}00$ e $30{,}50$. Adotou-se, por isso, este último valor de modo a assegurar total consistência matemática com o modelo de referência.
+
+Substituindo os valores da Tabela~\ref{tab:parametros_suspensao} nas expressões simbólicas deduzidas na Secção~\ref{sec:espaco_estados}, obtêm-se as matrizes numéricas do sistema contínuo:
+
+\begin{equation}
+    A = \begin{bmatrix}
+        0 & 0 & 1 & 0 \\
+        12{,}500 & -40{,}500 & 0 & 1 \\
+        -59{,}483 & 11{,}207 & -1{,}724 & 1{,}724 \\
+        587{,}500 & -5337{,}500 & 0 & 0
+    \end{bmatrix}, \qquad
+    B = \begin{bmatrix}
+        0 & 0 & 0 \\
+        28{,}000 & 0 & 0 \\
+        48{,}276 & 0{,}00345 & -9{,}810 \\
+        4750{,}000 & -0{,}02500 & -9{,}810
+    \end{bmatrix}
+    \label{eq:matrizes_numericas_val}
+\end{equation}
+
+Estas matrizes coincidem com as do artigo, a menos da ordem das colunas de $B$: o artigo usa $u = [F \;\; w \;\; 1]^T$, enquanto neste trabalho se usa $u = [z_E \;\; F \;\; 1]^T$, a mesma ordem do código MATLAB.
+
+\subsection{Cálculo analítico e validação do equilíbrio estático}
+
+Antes de proceder à análise transitória e frequencial, valida-se a correta implementação do modelo em espaço de estados através da determinação dos pontos de equilíbrio estático em malha aberta ($F = u_2 = 0$).
+
+Em regime estacionário sobre um pavimento de cota constante $z_E = \bar{z}_E$, todas as velocidades e acelerações anulam-se ($\dot{x} = 0$). A partir da equação de estado $\dot{x} = A x + B u$, o vetor de estado de equilíbrio $x_{\text{eq}}$ é determinado algebricamente por:
+
+\begin{equation}
+    0 = A x_{\text{eq}} + B_{:,1}\,\bar{z}_E + B_{:,3}
+    \iff
+    x_{\text{eq}} = -A^{-1} \left( B_{:,1}\,\bar{z}_E + B_{:,3} \right)
+    \label{eq:equilibrio_matricial}
+\end{equation}
+
+onde $B_{:,1}$ e $B_{:,3}$ denotam, respetivamente, a primeira coluna (associada à cota da estrada $z_E$) e a terceira coluna (associada ao termo gravítico unitário) da matriz $B$.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{graph/espaco_estados.tex}}
+  \caption{Diagrama de blocos do modelo em espaço de estados. As três
+  entradas (força do atuador, estrada e gravidade) entram pelas matrizes
+  $B_1$, $B_2$ e $B_3$; a saída é a posição da carroçaria $z_C$.}
+  \label{fig:blocos-espaco-estados}
+\end{figure}
+
+Do ponto de vista físico, este equilíbrio corresponde à compressão estática provocada pelo peso próprio das duas massas sobre as molas em série: o pneu suporta o peso total de um quarto do veículo, $(m_c + m_r)g$, enquanto a mola da suspensão suporta apenas o peso da massa suspensa, $m_c g$. Deste modo, as posições verticais de equilíbrio da roda ($\bar{z}_R = x_{2,\text{eq}}$) e da carroçaria ($\bar{z}_C = x_{1,\text{eq}}$) satisfazem:
+
+\begin{equation}
+    \bar{z}_R = \bar{z}_E - \frac{(m_c + m_r)g}{k_p}, \qquad
+    \bar{z}_C = \bar{z}_R - \frac{m_c g}{k_s} = \bar{z}_E - g \left( \frac{m_c + m_r}{k_p} + \frac{m_c}{k_s} \right)
+    \label{eq:equilibrio_fisico}
+\end{equation}
+
+Avaliando a expressão~\eqref{eq:equilibrio_matricial} em MATLAB para as duas condições de ensaio consideradas no artigo de referência, obtêm-se os resultados sintetizados na Tabela~\ref{tab:validacao_equilibrio}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Validação das posições de equilíbrio estático em malha aberta ($F = 0\text{ N}$).}
+    \label{tab:validacao_equilibrio}
+    \begin{tabular}{lcccc}
+        \hline
+        Condição do pavimento & $\bar{z}_E$ [cm] & $\bar{z}_R$ calculado [cm] & $\bar{z}_C$ calculado [cm] & $\bar{z}_C$ artigo [cm] \\
+        \hline
+        Pavimento plano inicial & $0{,}00$ & $-1{,}70$ & $-13{,}81$ & $-13{,}8$ \\
+        Após degrau de $50\text{ mm}$ & $5{,}00$ & $+3{,}30$ & $-8{,}81$ & $-8{,}8$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Os valores do artigo foram lidos nas Figuras~3 e~4 do mesmo, onde a posição final da carroçaria sem controlador se situa em cerca de $-13{,}8\text{ cm}$ antes do degrau e $-8{,}8\text{ cm}$ depois. Conforme se verifica na Tabela~\ref{tab:validacao_equilibrio}, sob o efeito exclusivo da gravidade em cota nula ($\bar{z}_E = 0$), o pneu comprime-se estaticamente $1{,}70\text{ cm}$ e a mola da suspensão comprime-se $12{,}11\text{ cm}$ adicionais, situando a carroçaria em $z_C = -13{,}81\text{ cm}$. Quando o pavimento sobe um degrau de $5{,}00\text{ cm}$, ambas as massas acompanham integralmente essa translação vertical em regime permanente, atingindo a carroçaria o novo patamar de equilíbrio em $z_C = -8{,}81\text{ cm}$. A concordância com os valores reportados no artigo valida a formulação e os sinais das matrizes do modelo contínuo.

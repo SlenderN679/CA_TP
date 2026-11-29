@@ -1,0 +1,20 @@
+% ----------------------------- 7 -------------------------------------
+\subsection{Interação 7 --- Animação repetida e eixo instável}
+
+\textbf{Prompt.}
+\begin{quote}
+``A simulação é repetida 3 vezes e o eixo vertical está constantemente a
+alterar os seus limites, dificultando a leitura''
+\end{quote}
+
+\textbf{Resposta do Copilot.} Passou a criar os objetos gráficos uma só vez e
+a atualizá-los com \texttt{set}, fixou os limites verticais e fecha as figuras
+anteriores antes de abrir novas.
+
+\textbf{Análise crítica.} Atualizar os objetos com \texttt{set} é a técnica
+correta e melhorou o desempenho. O eixo instável foi resolvido fixando os
+limites, e não ajustando a escala aos dados, por isso continuava a falhar para
+deslocamentos fora de $[-80, 120]$~mm. Na versão final gerada pelo Copilot
+surgiu ainda um erro silencioso: a roda passou a ser desenhada com
+\texttt{"MarkerSize"} e \texttt{"MarkerFaceColor"} mas sem \texttt{"Marker"}, e
+o Matlab ignora essas opções, desenhando apenas uma linha verde.

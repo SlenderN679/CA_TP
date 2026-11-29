@@ -1,0 +1,32 @@
+% ---------------------------------------------------------------------
+\section{Excitações rápidas}
+\label{sec:rapidas}
+
+Em excitações rápidas o controlador piora o conforto. Nas lombas curtas
+(Figura~\ref{fig:lombas}), reduz o curso máximo da suspensão de 14,9 para
+8,8~mm, mas a aceleração eficaz da carroçaria triplica, de 0,31 para
+0,91~m/s$^2$, com picos de 7,3~m/s$^2$ contra 2,3~m/s$^2$ na suspensão
+passiva. Na onda a 11,6~Hz, a frequência do modo da roda, a aceleração eficaz
+duplica, de 1,77 para 3,61~m/s$^2$.
+
+A causa está na escolha dos polos. Os polos rápidos ($-200$ e $-30$~rad/s)
+exigem ganhos elevados, e o atuador reage com força a cada variação brusca dos
+estados, transmitindo-a à carroçaria. A
+Figura~\ref{fig:transmissibilidade}(b) mostra o mesmo efeito em frequência:
+acima de cerca de 2~Hz, a suspensão ativa transmite mais aceleração do que a
+passiva.
+
+Nas lombas curtas, a deflexão dinâmica do pneu chega a 15,4~mm, perto da
+deflexão estática de 17,0~mm. Lombas um pouco maiores fariam a roda perder o
+contacto com a estrada, o que o modelo linear não representa
+(Secção~\ref{sec:discussao}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/fig_4_3_lombas.pdf}
+  \caption{Cinco lombas curtas (2~cm de altura, 30~cm de comprimento, a
+  36~km/h). O controlador reduz o curso da suspensão, mas os picos de
+  aceleração da carroçaria são cerca de três vezes maiores do que na suspensão
+  passiva.}
+  \label{fig:lombas}
+\end{figure}

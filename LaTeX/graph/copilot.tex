@@ -1,0 +1,21 @@
+% Ciclo de utilização e validação do Copilot (Capítulo 5). Requer: tikz, arrows.meta, shapes.geometric
+\begin{tikzpicture}[
+  passo/.style={draw, line width=0.6pt, rounded corners=2pt, align=center, text width=2.3cm, minimum height=1.15cm, font=\small},
+  decisao/.style={draw, line width=0.6pt, diamond, aspect=1.5, align=center, inner sep=0.5pt, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  nota/.style={font=\footnotesize, text=black!65, align=center},
+]
+\node[passo] (p) at (0,0)    {\emph{Prompt} claro e específico};
+\node[passo] (r) at (2.85,0)  {Resposta do Copilot};
+\node[passo] (a) at (5.7,0)  {Análise crítica\\\footnotesize (4 critérios)};
+\node[decisao] (d) at (8.75,0) {Correto?};
+\node[passo] (i) at (11.7,0) {Integrar no projeto};
+\node[passo] (c) at (5.7,-2.3) {Corrigir o código ou o \emph{prompt}};
+\draw[seta] (p) -- (r);
+\draw[seta] (r) -- (a);
+\draw[seta] (a) -- (d);
+\draw[seta] (d) -- node[nota, above] {sim} (i);
+\draw[seta] (d.south) |- node[nota, pos=0.25, right] {não} (c.east);
+\draw[seta] (c.west) -| node[nota, pos=0.25, below] {nova iteração} (p.south);
+\node[nota, anchor=south, text width=7.8cm] at (5.7,0.75) {correção matemática $\cdot$ adequação ao sistema $\cdot$ qualidade do código $\cdot$ coerência com o artigo};
+\end{tikzpicture}

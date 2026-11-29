@@ -1,0 +1,72 @@
+% ---------------------------------------------------------------------
+\section{Condições de simulação}
+\label{sec:condicoes}
+
+Todas as simulações usam o modelo em espaço de estados do
+Capítulo~\ref{chap:malha-aberta}, integrado com \texttt{lsim} com passo de
+1~ms durante 15~s. Cada simulação começa no equilíbrio estático, com a
+gravidade já aplicada e a estrada no nível inicial:
+\begin{equation}
+  x_0 = -\left(A - B_1 K\right)^{-1}\left(B_3 + B_2\, z_E(0)\right),
+\end{equation}
+com $K = 0$ em malha aberta. Assim, os desvios mostrados nas figuras
+representam apenas a resposta à estrada, e não o assentamento do carro sob o
+seu peso.
+
+A malha fechada usa o ganho contínuo $K$ da eq.~(22) do artigo. O controlador
+discreto com $T_s = 1$~ms dá respostas muito próximas: as diferenças máximas
+são de 2,8~mm na posição da carroçaria e de 0,7~kN na força, concentradas nos
+instantes do degrau.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{graph/codigo.tex}}
+ \caption{Organização do código Matlab. As setas indicam que ficheiro chama
+  qual; os retângulos a tracejado são os resultados gerados.}
+  \label{fig:codigo}
+\end{figure}
+
+\subsection{Métricas de desempenho}
+
+Os resultados são comparados com quatro grandezas, todas medidas como desvios
+em relação ao equilíbrio inicial:
+\begin{itemize}
+  \item \textbf{Aceleração da carroçaria} $\ddot z_C$, a medida do conforto. Usa-se
+    o valor eficaz entre os 5 e os 10,5~s:
+    $a_{\mathrm{RMS}} = \sqrt{\tfrac{1}{T}\int \ddot z_C^{\,2}\,dt}$.
+  \item \textbf{Curso da suspensão} $z_C - z_R$, limitado fisicamente pelos batentes.
+  \item \textbf{Deflexão do pneu} $z_R - z_E$, a medida da aderência. A deflexão
+    estática do pneu é $(m_c + m_r)\,g / k_p = 17{,}0$~mm: uma deflexão dinâmica
+    maior do que esta significa que, num pneu real, a roda deixaria de tocar a
+    estrada.
+  \item \textbf{Força do atuador} $F$, que indica o esforço e a energia exigidos.
+\end{itemize}
+
+\subsection{Perfis de estrada}
+
+A Tabela~\ref{tab:perfis} resume os perfis usados. A velocidade do carro é de
+10~m/s (36~km/h); a frequência a que cada perfil excita a suspensão é
+$f = v/\lambda$, em que $\lambda$ é o comprimento de onda da estrada.
+
+\begin{table}[H]
+\centering
+\caption{Perfis de estrada simulados.}
+\label{tab:perfis}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Perfil & Parâmetros & O que testa \\
+\midrule
+Degrau & 50~mm, dos 5 aos 10~s & Comparação direta com o artigo \\
+Rampa suave & 50~mm em 0,2~s (meio cosseno) & Lomba realista, sem saltos de posição \\
+Lombas curtas & 5 lombas de 2~cm e 30~cm de comprimento (30~ms cada) & Excitação rápida \\
+Onda sinusoidal & 1~cm de amplitude, a 1,35~Hz ($\lambda = 7{,}4$~m) e a 11,6~Hz ($\lambda = 0{,}86$~m) & Ressonância da carroçaria e da roda \\
+Estrada aleatória & Norma ISO~8608, classe B & Estrada real irregular \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os gráficos deste capítulo foram produzidos com um \emph{script} em Python que
+implementa o mesmo modelo e os mesmos parâmetros do \texttt{TP.m}; os valores
+coincidem com os obtidos no Matlab (equilíbrios, ganhos $K$ e força em
+repouso).

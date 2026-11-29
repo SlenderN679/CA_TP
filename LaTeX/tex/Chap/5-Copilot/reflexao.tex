@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------------
+\section{Reflexão final}
+\label{sec:reflexao-ia}
+
+\subsubsection{O que o Copilot ajudou a acelerar}
+O Copilot foi útil no código repetitivo: a estrutura da função de simulação,
+as verificações de argumentos, os gráficos e o esqueleto da animação. Foi
+especialmente eficaz a explicar erros do Matlab (interações 1 e 5), onde deu
+diagnósticos corretos e imediatos.
+
+\subsubsection{Onde falhou}
+Nunca verificou o modelo contra o artigo: copiou os erros da matriz $B$ para
+todos os ficheiros sem os assinalar. Foi inconsistente entre interações,
+voltando a definir parâmetros depois de os ter passado a argumentos
+(interações 3 e 4) e introduzindo regressões (a roda que deixou de ser um
+círculo). Afirmou que o código estava ``validado'' quando apenas corria sem
+erros.
+
+\subsubsection{Como o grupo corrigiu e melhorou a solução}
+A validação fez-se com valores de referência independentes da IA: o
+equilíbrio estático e os ganhos do artigo, e uma verificação de ordem de
+grandeza (respostas de dezenas de milímetros a uma lomba de 50~mm). Os erros
+foram corrigidos à mão e justificados, e cada correção foi comparada com a
+versão inicial da IA.
+
+\subsubsection{O papel da IA na engenharia de controlo}
+A IA acelera a escrita e a depuração do código, mas não substitui a
+modelização nem a validação. Nesta área, um erro de sinal ou de coeficiente
+produz um controlador que funciona em simulação e falha no sistema real. A
+responsabilidade de verificar o modelo, os ganhos e as hipóteses continua a ser
+do engenheiro.
+
+\subsubsection{Riscos de dependência crítica}
+O maior risco são os erros silenciosos: código que corre e dá resultados com
+aspeto plausível. Se as respostas tivessem sido aceites sem verificação, o
+trabalho teria apresentado uma suspensão com respostas cerca de 100 vezes
+maiores do que as reais e um controlador com ganhos da ordem de $10^{13}$.
+Depender da IA sem compreender o modelo reduz também a capacidade de detetar
+estes erros, porque só quem conhece o resultado esperado consegue perceber que
+uma resposta está errada.

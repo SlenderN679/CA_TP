@@ -1,0 +1,27 @@
+% ---------------------------------------------------------------------
+\section{Melhoramento final da animação}
+\label{sec:melhoramento-animacao}
+
+A animação do Copilot foi reconstruída mantendo a mesma interface
+(\texttt{exemploSimulacao(points)}). A Tabela~\ref{tab:animacao-comparacao}
+compara a versão inicial da IA com a versão final.
+
+\begin{table}[H]
+\centering
+\caption{Comparação entre a animação gerada pelo Copilot e a versão final.}
+\label{tab:animacao-comparacao}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Aspeto & Versão do Copilot & Versão final \\
+\midrule
+Roda & Linha (opções de marcador sem \texttt{Marker}) & Círculo com pneu e jante \\
+Suspensão & Uma linha & Mola em ziguezague e amortecedor \\
+Estrada & Linha plana que sobe e desce & Perfil que desfila por baixo do carro \\
+Escala & Limites fixos de $-80$ a $120$~mm & Desvios em relação ao equilíbrio, exagero automático e comum às duas animações \\
+Temporização & Mais lenta que o tempo real & Sincronizada com \texttt{tic/toc}, câmara lenta opcional \\
+Informação & Tempo atual & Valores numéricos, cor da mola pelo esforço, seta da força e três gráficos sincronizados \\
+Saída & Só no ecrã & Vídeo MP4 para a apresentação \\
+\bottomrule
+\end{tabularx}
+\end{table}

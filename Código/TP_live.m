@@ -1,0 +1,334 @@
+%% Suspensão ativa de 1/4 de veículo: controlo por colocação de polos
+% Este live script modeliza a suspensão de um quarto de veículo, projeta um
+% controlador por realimentação de estado com colocação de polos (fórmula de
+% Ackermann), em contínuo e em discreto, e compara a suspensão passiva com a
+% ativa em vários perfis de estrada. O modelo e os parâmetros seguem
+% Wéber e Kuczmann (2019), _State Feedback Controller Design of an Active
+% Suspension System for Vehicles Using Pole Placement Technique_.
+%
+% Ficheiros: |TP.mlx| (este live script), |simularSistema.m| (simulação em
+% malha aberta ou fechada) e |exemploSimulacao.m| (animação com gráficos
+% sincronizados).
+
+%% Variáveis do sistema
+% O sistema tem duas massas: a carroçaria $m_c$ (um quarto do carro) e a
+% roda $m_r$. Estão ligadas pela mola $k_s$, pelo amortecedor $b_s$ e pelo
+% atuador de força $F$. O pneu é modelado pela rigidez $k_p$ e pelo
+% amortecimento $b_p$. Os valores são os da Tabela 1 do artigo, com uma
+% exceção: $b_p = 1120$ Ns/m em vez de 1220, porque só com 1120 se obtêm as
+% matrizes da eq. (14) e os polos da eq. (20) do artigo.
+
+mc = 290; mr = 40;          % massas [kg]
+ks = 23500; kp = 190000;    % rigidezes [N/m]
+bs = 500; bp = 1120;        % amortecimentos [Ns/m]
+                            % (a Tabela 1 do artigo diz 1220, mas a eq. (14)
+                            %  só se obtém com 1120: gralha do artigo)
+g  = 9.81;                  % gravidade [m/s²]
+
+%x1 = zC; x2 = zR; x3 = zC'; x4 = zR' - (bs/mr)(zC-zR) + (bp/mr)(zR-zE)
+%u1 = zE; u2 = F; u3 = 1;
+%y1 = zC;
+
+%% Espaço de estados
+% Aplicando as equações de Euler-Lagrange a cada massa obtêm-se as equações
+% do movimento, com $z_C$, $z_R$ e $z_E$ as posições da carroçaria, da roda e
+% da estrada:
+%
+% $$m_c \ddot z_C + k_s (z_C - z_R) + b_s (\dot z_C - \dot z_R) + m_c g = F$$
+%
+% $$m_r \ddot z_R - k_s (z_C - z_R) + k_p (z_R - z_E) - b_s (\dot z_C - \dot z_R) + b_p (\dot z_R - \dot z_E) + m_r g = -F$$
+%
+% Os estados são $x_1 = z_C$, $x_2 = z_R$, $x_3 = \dot z_C$ e a variável
+% auxiliar
+%
+% $$x_4 = \dot z_R - \frac{b_s}{m_r}(z_C - z_R) + \frac{b_p}{m_r}(z_R - z_E)$$
+%
+% que absorve os termos dos amortecedores e evita que a derivada da estrada
+% $\dot z_E$ apareça como entrada. Assim o modelo aceita um degrau na estrada.
+% O resultado é
+%
+% $$\dot x = A x + B_1 F + B_2 z_E + B_3 \cdot 1$$
+%
+% em que $B_3$ representa a gravidade. Na matriz |B| do código as colunas são,
+% por esta ordem, $B_2$ (estrada), $B_1$ (força) e $B_3$ (gravidade).
+
+A = [ 0                        0                                        1       0
+      bs/mr                   -(bs+bp)/mr                               0       1
+      bs^2/(mc*mr) - ks/mc    -(bs^2/(mc*mr) + bs*bp/(mc*mr) - ks/mc)  -bs/mc  bs/mc
+      ks/mr                   -(ks+kp)/mr                               0       0 ];
+% Colunas de B: [zE, F, 1]
+B = [0                 0             0;
+     bp/mr             0             0;
+     bs*bp/(mc*mr)     1/mc         -g;     
+     kp/mr             -1/mr        -g];
+C = [1 0 0 0];
+D = [0 0 0];
+sys = ss(A, B, C, D);
+
+%% Análise de polos e parametros do sistema
+% Os polos em malha aberta são os valores próprios de $A$. Para cada par
+% complexo $\lambda = -\sigma \pm j\omega$ calcula-se a frequência natural
+% $\omega_n = |\lambda|$, o amortecimento $\zeta = \sigma / |\lambda|$ e o
+% tempo de estabelecimento a 2%, $t_s \approx 4/\sigma$.
+%
+% Resultado esperado: o modo da carroçaria (−0,70 ± 8,46j, 1,35 Hz)
+% tem $\zeta$ ≈ 0,08 e demora cerca de 6 s a estabilizar, o que
+% justifica o controlador. O modo da roda (−20,4 ± 70,1j) está a
+% 11,6 Hz.
+
+[wn, zeta, polos] = damp(sys);
+f = wn ./ (2*pi);
+T = 1 ./ f;
+ts = 4 ./ (-real(polos));
+disp(table(polos, wn, zeta, f, T, ts, ...
+            'VariableNames', {'Polos','wn (rad/s)', 'zeta', 'f (HZ)', 'T (s)', 'ts (s)'}))
+
+%% Perfil da estrada
+% Escolha aqui o perfil da estrada com |estrada.tipo|. A frequência a que um
+% perfil excita a suspensão é $f = v / \lambda$, com $v$ a velocidade do carro
+% e $\lambda$ o comprimento de onda da estrada.
+%
+% * |"degrau"|: lancil vertical de 50 mm, como no artigo.
+% * |"suave"|: a mesma lomba com rampas em meio cosseno.
+% * |"lombas"|: lombas curtas de 2 cm (excitação rápida).
+% * |"sinusoide"|: estrada ondulada; 7,4 m excita a carroçaria e 0,86 m a roda.
+% * |"aleatoria"|: estrada irregular segundo a norma ISO 8608.
+
+% estrada.tipo:
+%   "degrau"    -> lancil vertical (como no artigo)
+%   "suave"     -> rampa em cosseno com duração estrada.tRampa
+%   "lombas"    -> sequência de lombas curtas e rápidas (meio cosseno)
+%   "sinusoide" -> estrada ondulada, frequência f = v/comprimento
+%   "aleatoria" -> estrada irregular realista (norma ISO 8608)
+estrada.tipo   = "suave";  % tipo de estrada
+estrada.v      = 10;     % velocidade do carro [m/s] (10 m/s = 36 km/h)
+estrada.tSobe  = 5;      % início da perturbação [s]
+estrada.tDesce = 10;     % fim da perturbação ("degrau", "suave", "sinusoide", "aleatoria") [s]
+
+% "degrau" e "suave"
+estrada.altura = 0.05;   % altura da lomba [m]
+estrada.tRampa = 0.2;    % duração de cada rampa no modo "suave" [s]
+
+% "lombas": duração de cada lomba = comprimento / v (0.3 m a 10 m/s = 30 ms)
+estrada.alturaLomba = 0.02;   % altura de cada lomba [m]
+estrada.comprimento = 0.3;    % comprimento de cada lomba [m]
+estrada.nLombas     = 5;      % número de lombas
+estrada.espacamento = 0.5;    % tempo entre lombas [s]
+
+% "sinusoide": frequência de excitação f = v / comprimentoOnda
+%   modo da carroçaria ~1.35 Hz -> comprimentoOnda = v/1.35 ~ 7.4 m (a carroçaria entra em ressonância)
+%   modo da roda       ~11.6 Hz -> comprimentoOnda = v/11.6 ~ 0.86 m (a roda entra em ressonância)
+%   ondas muito curtas (< 0.5 m, > 20 Hz): a suspensão filtra quase tudo
+estrada.amplitudeOnda  = 0.01;  % amplitude da onda [m]
+estrada.comprimentoOnda = 7.4;  % comprimento de onda [m]
+
+% "aleatoria": classe da estrada ISO 8608 ("A" muito boa ... "D" má)
+estrada.classeISO = "B";
+estrada.semente   = 1;        % semente do gerador aleatório (resultados repetíveis)
+
+%% Simulação em malha aberta (validação)
+% Simula-se a suspensão passiva ($F = 0$) a partir das molas sem deformação,
+% como no artigo, para validar o modelo. Os equilíbrios calculam-se
+% diretamente de $\dot x = 0$:
+%
+% $$x_{eq} = -A^{-1}\left(B_3 + B_2 z_E\right)$$
+%
+% Resultado esperado: $z_C$ = −13,81 cm sem estrada e −8,81 cm após o
+% degrau de 50 mm, iguais aos valores do artigo (−13,8 e −8,8 cm).
+
+tFim = 15;           % tempo final [s]
+dt = 0.001;          % passo de integração [s]
+t = (0:dt:tFim)';    % tempo da simulação [s]
+zE = perfilEstrada(t, estrada);
+u = [zE, ones(size(t))];       % entradas: [zE, 1]
+
+sysMA = ss(A, [B(:,1) B(:,3)], C, 0);
+yMA = lsim(sysMA, u, t);
+Eq0 = -A \ B(:,3);                           % equilíbrio com zE = 0
+Eq5 = -A \ (B(:,3) + 0.05*B(:,1));           % equilíbrio com zE = 50 mm
+fprintf('\n--- Validação de malha aberta ---\n');
+fprintf('zC em regime: %.2f cm (artigo: -13.8) | após degrau: %.2f cm (artigo: -8.8)\n', ...
+        100*Eq0(1), 100*Eq5(1));
+figure('Name','Malha aberta');
+plot(t, 100*yMA, 'm'); grid on;
+xlabel('t (s)'); ylabel('z_C (cm)'); title('Malha aberta (comparar com Fig. 4 do artigo)');
+
+%% Controlabilidade
+% O sistema é controlável pela força $F$ se a matriz de controlabilidade
+%
+% $$M_c = \left[\, B_1 \;\; A B_1 \;\; A^2 B_1 \;\; A^3 B_1 \,\right]$$
+%
+% tiver característica 4. Nesse caso, qualquer conjunto de polos pode ser
+% imposto por realimentação de estado. Usa-se só a coluna da força,
+% |B(:,2)|, porque a estrada e a gravidade não são entradas manipuláveis.
+
+Mc = ctrb(A, B(:,2));
+fprintf('\n--- Controlabilidade ---\n');
+fprintf('rank(Mc) = %d (precisa de ser 4)\n', rank(Mc));
+
+%% Colocação de polos (contínuo)
+% Com a realimentação $F = -K x$, a malha fechada é $\dot x = (A - B_1 K) x$.
+% Escolhem-se os polos do artigo, $-200$ e $-30$ (triplo), que dão um tempo de
+% estabelecimento de cerca de 4/30 ≈ 0,13 s sem sobre-elevação. O
+% polinómio característico desejado é
+%
+% $$\varphi(s) = (s + 200)(s + 30)^3$$
+%
+% e a fórmula de Ackermann dá o ganho
+%
+% $$K = \left[\, 0 \;\; 0 \;\; 0 \;\; 1 \,\right] M_c^{-1} \, \varphi(A)$$
+%
+% Calcula-se à mão e com |acker|; os dois devem coincidir com a eq. (22) do
+% artigo: K = [237 768   −221 170   32 173   −5 473].
+% A função |place| não serve aqui, porque não aceita um polo repetido três
+% vezes com uma só entrada.
+
+p = [-200 -30 -30 -30];                 % polos desejados (plano s)
+PhiA = real(poly(p));                   % polinómio característico desejado
+phi  = polyvalm(PhiA, A);               % phi(A)
+K_manual = [0 0 0 1] / Mc * phi;        % fórmula de Ackermann "à mão"
+K = acker(A, B(:,2), p);                % o mesmo com acker
+
+fprintf('\n--- Colocação de polos (contínuo) ---\n');
+disp('Polinómio desejado phi(s):'); disp(PhiA);
+disp('K manual:'); disp(K_manual);
+disp('K (acker):'); disp(K);               % deve dar a eq. (22) do artigo
+disp('Polos em malha fechada eig(A - B2*K):'); disp(eig(A - B(:,2)*K));
+
+%% Discretização e escolha de Ts
+% Um controlador digital lê os sensores a cada $T_s$ segundos e mantém a força
+% constante entre amostras (retentor de ordem zero). O modelo discreto é
+%
+% $$x[k+1] = A_d\, x[k] + B_d\, u[k], \qquad A_d = e^{A T_s}$$
+%
+% e os polos passam do plano $s$ para o plano $z$ por $z = e^{s T_s}$. O polo
+% mais rápido ($-200$ rad/s) tem uma constante de tempo de 5 ms, por isso
+% escolhe-se $T_s = 1$ ms. O ganho discreto $K_d$ calcula-se com |acker|
+% sobre $A_d$ e $B_d$ com os polos $z = e^{p T_s}$.
+%
+% Nota: aplicar o ganho contínuo $K$ num controlador amostrado (emulação)
+% torna a malha fechada instável a partir de $T_s$ ≈ 7,9 ms; o projeto
+% discreto é estável para qualquer $T_s$.
+
+% Polo mais rápido: -200 rad/s -> constante de tempo 5 ms.
+% Regra prática: amostrar ~10x mais rápido -> Ts <= 0.5 ms a 1 ms.
+% (Com Ts = 10 ms o período é MAIOR que essa constante de tempo.)
+Ts = 0.001;                       % tempo de amostragem [s]
+sysd = c2d(sys, Ts, 'zoh');
+disp('Polos discretos eig(Ad) e verificação z = exp(s*Ts):');
+disp([eig(sysd.A), exp(eig(A)*Ts)]);
+disp('|z| (estável se < 1):'); disp(abs(eig(sysd.A)));
+
+pz = exp(p*Ts);                             % polos desejados no plano z
+Kd = acker(sysd.A, sysd.B(:,2), pz);        % ganhos do controlador discreto
+fprintf('\n--- Colocação de polos (discreto, Ts = %.1f ms) ---\n', 1000*Ts);
+disp('Kd:'); disp(Kd);
+disp('Polos discretos desejados:'); disp(pz);
+disp('Polos em malha fechada discretos:'); disp(eig(sysd.A - sysd.B(:,2)*Kd));
+
+%% Malha fechada: contínua vs discreta
+% Compara-se a malha aberta com o controlador contínuo ($F = -K x$) e com o
+% controlador discreto, simulado amostra a amostra como num
+% microcontrolador:
+%
+% $$F[k] = -K_d\, x[k], \qquad x[k+1] = A_d x[k] + B_{d,1} F[k] + B_{d,2} z_E[k] + B_{d,3}$$
+%
+% Resultado esperado no degrau: sem oscilação, com a carroçaria 2,5 mm abaixo
+% da estrada (erro em regime por falta de ação integral) e uma força máxima
+% de cerca de 7 kN.
+
+% Contínua (K)
+sysMFc = ss(A - B(:,2)*K, [B(:,1) B(:,3)], eye(4), 0);
+[~, ~, xMFc] = lsim(sysMFc, u, t);
+FMFc = -(K*xMFc')';
+
+% Discreta (Kd), amostra a amostra, como num microcontrolador
+N = size(sysd.A, 1);
+td = (0:Ts:tFim)';
+ud = [interp1(t, zE, td), ones(size(td))];   % mesma estrada da simulação contínua
+x = zeros(N, length(td));
+Fd = zeros(1, length(td));
+for k = 1:length(td)-1
+      Fd(k) = -Kd*x(:,k);
+      x(:,k+1) = sysd.A*x(:,k) + sysd.B(:,2)*Fd(k) + sysd.B(:,1)*ud(k,1) + sysd.B(:,3)*ud(k,2);
+end
+Fd(end) = -Kd*x(:,end);
+
+figure('Name','Malha fechada');
+subplot(2,1,1);
+plot(t, 100*yMA, t, 100*xMFc(:,1), td, 100*x(1,:), '--', 'LineWidth', 1.2); grid on;
+legend('Malha aberta', 'MF contínuo (K)', sprintf('MF discreto (Ts = %.1f ms)', 1000*Ts), 'Location','best');
+ylabel('z_C (cm)'); title('Posição da carroçaria');
+subplot(2,1,2);
+plot(t, FMFc/1000, td, Fd/1000, '--', 'LineWidth', 1.2); grid on;
+legend('Contínuo', 'Discreto'); ylabel('F (kN)'); xlabel('t (s)');
+title('Força do atuador');
+
+fprintf('zC final: %.2f cm | força máxima: %.1f kN\n', 100*x(1,end), max(abs(Fd))/1000);
+
+%% Animações
+% As animações (|simularSistema| e |exemploSimulacao|) mostram o carro a
+% passar sobre a estrada, com gráficos sincronizados dos deslocamentos, do
+% curso da suspensão e da força. As duas simulações começam no equilíbrio
+% estático e usam a mesma escala vertical, para se compararem lado a lado.
+% Para estradas rápidas a animação corre em câmara lenta. Com |gravar = true|
+% os vídeos são gravados em MP4 (demora mais).
+
+if ~exist("animar", "var")
+    animar = true;   % false -> não corre as animações (o gerarFiguras.m usa false)
+end
+
+if animar
+    simul.tFim = tFim;
+    simul.dt = dt;
+    simul.t = t;
+    simul.zE = zE;
+    simul.u = u;
+
+    gravar = false;    % true -> grava os vídeos MP4 (no live script, false é mais rápido)
+
+    % Lombas e estradas rápidas duram dezenas de milissegundos: a 30 fps, em
+    % tempo real, a animação nem as mostraria. Por isso usa câmara lenta,
+    % a velocidade real do carro e só uma janela de 3 s.
+    if any(estrada.tipo == ["degrau", "suave"])
+        anim = struct("velocidadeVisual", 2, "velocidadeReproducao", 1);
+    elseif estrada.tipo == "sinusoide" && estrada.v/estrada.comprimentoOnda < 3
+        % Onda lenta (ex.: ressonância da carroçaria): basta meia velocidade,
+        % mas mostra a janela toda para se ver a oscilação a crescer
+        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 0.5, ...
+                      "tInicio", estrada.tSobe - 0.5, "tFim", estrada.tDesce + 1.5);
+    else
+        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 0.1, ...
+                      "tInicio", estrada.tSobe - 0.5, "tFim", estrada.tSobe + 2.5);
+    end
+    anim.gravarVideo = gravar;
+
+    % Mesma escala vertical nas duas animações, para se poderem comparar lado a
+    % lado. Calculada a partir da resposta passiva (a que se mexe mais na
+    % ressonância), a partir do equilíbrio estático, como em simularSistema.
+    Bma = B(:, [1 3]);
+    [~, ~, xEsc] = lsim(ss(A, Bma, eye(4), 0), u, t, -A \ (Bma * u(1, :).'));
+    desvMax = max(abs([xEsc(:,1) - xEsc(1,1); xEsc(:,2) - xEsc(1,2); zE - zE(1)]));
+    anim.escala = max(1, round(0.35 / max(desvMax, 1e-3)));
+
+    % O nome do vídeo inclui o tipo de estrada: suspensao_MA_lombas.mp4, etc.
+    anim.ficheiroVideo = "suspensao_MA_" + estrada.tipo + ".mp4";
+    simularSistema(sys, simul, "aberta", [], anim);
+    anim.ficheiroVideo = "suspensao_MF_" + estrada.tipo + ".mp4";
+    simularSistema(sys, simul, "fechada", K, anim);
+end
+
+%% Perfis de estrada (perfilEstrada.m)
+% A função |perfilEstrada| (ficheiro |perfilEstrada.m|) devolve a altura da
+% estrada $z_E(t)$ para o tipo escolhido.
+% As rampas e as lombas usam meio cosseno, para não haver saltos de posição
+% nem de velocidade:
+%
+% $$s(\tau) = \frac{1}{2}\left(1 - \cos\frac{\pi \tau}{T_r}\right), \qquad 0 \le \tau \le T_r$$
+%
+% A estrada aleatória ISO 8608 é gerada filtrando ruído branco $w(t)$:
+%
+% $$\dot z_E = -2\pi n_{00} v\, z_E + 2\pi n_0 \sqrt{G_d\, v}\; w(t)$$
+%
+% com $n_0$ = 0,1 ciclos/m, $n_{00}$ = 0,011 ciclos/m e $G_d$ a rugosidade
+% da classe da estrada.

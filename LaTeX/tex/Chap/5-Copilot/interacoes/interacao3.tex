@@ -1,0 +1,30 @@
+% ----------------------------- 3 -------------------------------------
+\subsection{Interação 3 --- Receber o modelo como argumento}
+
+\textbf{Prompt.}
+\begin{quote}
+``usa valores por defeito quando devia receber do sistema''
+\end{quote}
+
+\textbf{Resposta do Copilot.} Alterou a assinatura para
+\texttt{simularSistema(sys, simul, modo, K)}, passando a usar \texttt{sys.A},
+\texttt{sys.B} e \texttt{simul.u}.
+
+\textbf{Análise crítica.}
+\begin{itemize}
+  \item \emph{Correção matemática:} sem alterações ao cálculo.
+  \item \emph{Qualidade do código:} as verificações dos argumentos não foram
+    atualizadas para a nova posição dos argumentos:
+\begin{lstlisting}[language=Matlab, caption={Verificações desfasadas geradas na interação 3.}]
+if nargin < 1 || isempty(modo)   % modo e o 3.o argumento
+...
+if nargin < 2 || isempty(K)      % K e o 4.o argumento
+\end{lstlisting}
+    Chamar \texttt{simularSistema(sys, simul, "fechada")} sem \texttt{K} dava um
+    erro do Matlab em vez da mensagem prevista. Os exemplos de utilização no
+    cabeçalho também ficaram desatualizados.
+  \item \emph{Adequação ao sistema:} a ideia da refatoração estava certa.
+\end{itemize}
+
+\textbf{Melhoramento.} O grupo corrigiu as condições para \texttt{nargin < 3}
+e \texttt{nargin < 4} e atualizou o cabeçalho.

@@ -1,0 +1,42 @@
+% Diagrama do modelo de 1/4 de veículo, no estilo da Fig. 1 de Wéber & Kuczmann (2019)
+% (gerado por gerar_diagrama.py). Requer: \usepackage{tikz}, \usetikzlibrary{arrows.meta}
+\begin{tikzpicture}[
+  elem/.style={line width=0.6pt, black, line join=miter},
+  massa/.style={draw=black, line width=0.6pt, fill=white},
+  rot/.style={font=\normalsize},
+]
+\draw[elem] (-1.5,0.0) -- (2.0,0.0);
+\draw[elem] (-0.300,0.000) -- (-0.300,0.220) -- (-0.170,0.285) -- (-0.430,0.416) -- (-0.170,0.547) -- (-0.430,0.678) -- (-0.170,0.809) -- (-0.430,0.941) -- (-0.170,1.072) -- (-0.430,1.203) -- (-0.170,1.334) -- (-0.430,1.464) -- (-0.300,1.530) -- (-0.300,1.750);
+\fill[black!30] (0.17,0.6) rectangle (0.43,0.8475);
+\draw[elem] (0.17,0.6) rectangle (0.43,1.15);
+\draw[elem] (0.17,0.8475) -- (0.43,0.8475);
+\draw[elem] (0.3,0.0) -- (0.3,0.6);
+\draw[elem] (0.3,0.8475) -- (0.3,1.75);
+\node[rot, anchor=east] at (-0.5,0.875) {$k_p$};
+\node[rot, anchor=west] at (0.48,0.875) {$b_p$};
+\draw[massa] (-0.95,1.75) rectangle (0.95,2.6);
+\node[rot] at (0,2.175) {$m_r$};
+\draw[elem] (-0.650,2.600) -- (-0.650,2.820) -- (-0.520,2.886) -- (-0.780,3.017) -- (-0.520,3.147) -- (-0.780,3.279) -- (-0.520,3.409) -- (-0.780,3.540) -- (-0.520,3.671) -- (-0.780,3.802) -- (-0.520,3.933) -- (-0.780,4.064) -- (-0.650,4.130) -- (-0.650,4.350);
+\fill[black!30] (-0.13,3.2) rectangle (0.13,3.4475);
+\draw[elem] (-0.13,3.2) rectangle (0.13,3.75);
+\draw[elem] (-0.13,3.4475) -- (0.13,3.4475);
+\draw[elem] (0.0,2.6) -- (0.0,3.2);
+\draw[elem] (0.0,3.4475) -- (0.0,4.35);
+\draw[elem] (0.65,2.6) -- (0.65,3.235);
+\draw[elem] (0.65,3.715) -- (0.65,4.35);
+\draw[elem] (0.65,3.475) circle (0.24);
+\draw[elem, -{Stealth[length=1.8mm]}] (0.35,3.175) -- (0.97,3.795);
+\node[rot, anchor=east] at (-0.85,3.375) {$k_s$};
+\node[rot, anchor=south west] at (0.08,3.775) {$b_s$};
+\node[rot, anchor=west] at (0.98,3.475) {$F$};
+\draw[massa] (-1.1,4.35) rectangle (1.1,5.65);
+\node[rot] at (0,5.0) {$m_c$};
+\draw[elem] (1.1,4.85) -- (1.75,4.85);
+\draw[elem, -{Stealth[length=1.6mm]}] (1.4575,4.85) -- (1.4575,5.25);
+\node[rot, anchor=west] at (1.5375,4.97) {$z_C$};
+\draw[elem] (0.95,2.075) -- (1.6,2.075);
+\draw[elem, -{Stealth[length=1.6mm]}] (1.3075,2.075) -- (1.3075,2.475);
+\node[rot, anchor=west] at (1.3875,2.195) {$z_R$};
+\draw[elem, -{Stealth[length=1.6mm]}] (1.7,0.0) -- (1.7,0.4);
+\node[rot, anchor=west] at (1.78,0.12) {$z_E$};
+\end{tikzpicture}

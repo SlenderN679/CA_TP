@@ -1,0 +1,30 @@
+% =====================================================================
+%  Capítulo 4 - Simulação e análise dos resultados
+%  Cada secção está no seu ficheiro (caminhos relativos ao main.tex).
+%  As figuras são os ficheiros fig/fig_4_*.tex (pgfplots).
+% =====================================================================
+\begingroup\sloppy   % evita linhas demasiado longas
+\chapter{Simulação e análise dos resultados}
+\label{chap:simulacao}
+
+Este capítulo compara a suspensão passiva (malha aberta) com a suspensão ativa
+(malha fechada, com o controlador por colocação de polos do
+Capítulo~\ref{chap:algoritmo}) em seis perfis de estrada, testa a
+sensibilidade a parâmetros do modelo e do controlador e compara os resultados
+com o artigo base. O resultado principal é que o controlador reduz sempre o
+curso da suspensão, mas só melhora o conforto em excitações lentas.
+
+\input{tex/Chap/4-Simulacao/condicoes}
+\input{tex/Chap/4-Simulacao/degrau}
+\input{tex/Chap/4-Simulacao/ressonancia}
+\input{tex/Chap/4-Simulacao/rapidas}
+\input{tex/Chap/4-Simulacao/sintese}
+\input{tex/Chap/4-Simulacao/parametros}
+\input{tex/Chap/4-Simulacao/animacao}
+\input{tex/Chap/4-Simulacao/artigo}
+\input{tex/Chap/4-Simulacao/discussao}
+\includepdf[pages=1, scale=0.8, offset=0 -1.8cm, trim=0 2cm 0 0, clip,
+  pagecommand={\chapter{Live script}\label{chap:livescript}}]{img/TP_live.pdf}
+\includepdf[pages=2-, scale=0.9, trim=0 2cm 0 0, clip,
+  pagecommand={\thispagestyle{plain}}]{img/TP_live.pdf}
+\endgroup

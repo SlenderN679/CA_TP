@@ -1,0 +1,17 @@
+% Realimentação de estado F = -Kx (Capítulo 3). Requer: tikz, arrows.meta
+\begin{tikzpicture}[
+  bloco/.style={draw, line width=0.6pt, minimum height=1.15cm, align=center, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  rot/.style={font=\small},
+  nota/.style={font=\footnotesize, text=black!65, align=center},
+]
+\node[bloco, minimum width=5.0cm] (P) at (4.2,0) {Suspensão (planta)\\$\dot x = A x + B_1 F + B_2 z_E + B_3$};
+\node[bloco, minimum width=1.4cm, minimum height=0.85cm] (K) at (4.2,-2.0) {$-K$};
+\draw[seta] (3.2,1.3) node[rot, above] {$z_E$} -- (3.2,0.58);
+\draw[seta] (5.2,1.3) node[rot, above] {$g$} -- (5.2,0.58);
+\draw[seta] (P.east) -- node[rot, above, pos=0.4] {$x$} (8.7,0);
+\fill (7.9,0) circle (1.3pt);
+\draw[seta] (7.9,0) |- (K.east);
+\draw[seta] (K.west) -| (0.4,0) -- node[rot, above] {$F$} (P.west);
+\node[nota, text width=8.5cm] at (4.2,-3.2) {malha fechada: $\dot x = (A - B_1 K)\,x + B_2 z_E + B_3$\\os polos de $A - B_1 K$ são escolhidos pelo projetista};
+\end{tikzpicture}

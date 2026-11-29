@@ -1,0 +1,116 @@
+\section{Modelação em espaço de estados}
+\label{sec:espaco_estados}
+
+A partir das equações do movimento \eqref{eq:eq_mov_zc} e \eqref{eq:eq_mov_zr}, obtidas na Secção~\ref{sec:modelo_fisico}, deduz-se nesta secção a representação em espaço de estados do sistema, necessária para aplicar as técnicas de controlo por realimentação do estado.
+
+\subsection{Definição das variáveis de estado e entradas}
+
+O sistema é descrito por duas equações diferenciais de segunda ordem, exigindo quatro variáveis de estado. Na equação~\eqref{eq:eq_mov_zr}, surge o termo $b_p \dot{z}_E$ correspondente à velocidade vertical da estrada; caso $\dot{z}_R$ fosse escolhido diretamente como variável de estado, uma variação brusca do pavimento (como subir um passeio ou degrau) produziria uma derivada $\dot{z}_E$ impulsiva e uma aceleração teoricamente infinita no modelo.
+
+Para remover a derivada $\dot{z}_E$ da formulação, recorre-se a uma mudança de variável de estado, definindo as quatro variáveis do seguinte modo:
+
+\begin{equation}
+    \begin{aligned}
+        x_1 &= z_C \\
+        x_2 &= z_R \\
+        x_3 &= \dot{z}_C \\
+        x_4 &= \dot{z}_R - \frac{b_s}{m_r}(z_C - z_R) + \frac{b_p}{m_r}(z_R - z_E)
+    \end{aligned}
+    \label{eq:def_estados}
+\end{equation}
+
+A variável $x_4$ é uma variável auxiliar: apenas $x_1$ e $x_2$ têm significado físico direto, razão pela qual a animação do sistema usa apenas essas duas componentes. As entradas do sistema ($u$) e a saída ($y$) são definidas por:
+
+\begin{equation}
+    u = \begin{bmatrix} u_1 \\ u_2 \\ u_3 \end{bmatrix} = \begin{bmatrix} z_E \\ F \\ 1 \end{bmatrix}, \qquad
+    y = z_C = x_1
+    \label{eq:def_entradas_saida}
+\end{equation}
+
+em que a entrada constante $u_3 = 1$ permite incluir o efeito permanente da aceleração gravítica ($g$) na representação linear em espaço de estados.
+
+\subsection{Dedução das equações de estado e matrizes}
+
+A partir da definição~\eqref{eq:def_estados}, as derivadas das variáveis de estado obtêm-se diretamente:
+
+\begin{itemize}
+    \item \textbf{Primeira equação de estado ($\dot{x}_1$):} decorre imediatamente da definição de $x_3$:
+    \begin{equation}
+        \dot{x}_1 = \dot{z}_C = x_3
+    \end{equation}
+
+    \item \textbf{Segunda equação de estado ($\dot{x}_2$):} isola-se $\dot{z}_R$ na expressão de $x_4$:
+    \begin{equation}
+        \dot{x}_2 = \dot{z}_R = x_4 + \frac{b_s}{m_r}(x_1 - x_2) - \frac{b_p}{m_r}(x_2 - u_1) = \frac{b_s}{m_r} x_1 - \frac{b_s + b_p}{m_r} x_2 + x_4 + \frac{b_p}{m_r} u_1
+    \end{equation}
+
+    \item \textbf{Terceira equação de estado ($\dot{x}_3$):} substitui-se a expressão de $\dot{z}_R = \dot{x}_2$ na equação de aceleração da carroçaria~\eqref{eq:eq_mov_zc}:
+    \begin{equation}
+        \begin{aligned}
+            \dot{x}_3 &= -\frac{k_s}{m_c}(x_1 - x_2) - \frac{b_s}{m_c}\left[ x_3 - \left( \frac{b_s}{m_r} x_1 - \frac{b_s + b_p}{m_r} x_2 + x_4 + \frac{b_p}{m_r} u_1 \right) \right] + \frac{1}{m_c} u_2 - g u_3 \\[4pt]
+            &= \left(\frac{b_s^2}{m_c m_r} - \frac{k_s}{m_c}\right) x_1 - \left(\frac{b_s^2}{m_c m_r} + \frac{b_s b_p}{m_c m_r} - \frac{k_s}{m_c}\right) x_2 - \frac{b_s}{m_c} x_3 + \frac{b_s}{m_c} x_4 + \frac{b_s b_p}{m_c m_r} u_1 + \frac{1}{m_c} u_2 - g u_3
+        \end{aligned}
+    \end{equation}
+
+    \item \textbf{Quarta equação de estado ($\dot{x}_4$):} deriva-se $x_4$ em ordem ao tempo e substitui-se $\ddot{z}_R$ a partir da equação~\eqref{eq:eq_mov_zr}, verificando-se o cancelamento dos termos em $\dot{z}_R$ e $\dot{z}_E$:
+    \begin{equation}
+        \begin{aligned}
+            \dot{x}_4 &= \ddot{z}_R - \frac{b_s}{m_r}(\dot{z}_C - \dot{z}_R) + \frac{b_p}{m_r}(\dot{z}_R - \dot{z}_E) \\[4pt]
+            &= \frac{k_s}{m_r}(x_1 - x_2) - \frac{k_p}{m_r}(x_2 - u_1) - \frac{1}{m_r} u_2 - g u_3 \\[4pt]
+            &= \frac{k_s}{m_r} x_1 - \frac{k_s + k_p}{m_r} x_2 + \frac{k_p}{m_r} u_1 - \frac{1}{m_r} u_2 - g u_3
+        \end{aligned}
+    \end{equation}
+\end{itemize}
+
+Agrupando o sistema na forma matricial $\dot{x} = A x + B u$ e $y = C x + D u$, obtém-se a representação em espaço de estados:
+
+\begin{equation}
+    \begin{bmatrix} \dot{x}_1 \\ \dot{x}_2 \\ \dot{x}_3 \\ \dot{x}_4 \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0 & 0 & 1 & 0 \\[6pt]
+        \dfrac{b_s}{m_r} & -\dfrac{b_s + b_p}{m_r} & 0 & 1 \\[10pt]
+        \dfrac{b_s^2}{m_c m_r} - \dfrac{k_s}{m_c} & -\left(\dfrac{b_s^2}{m_c m_r} + \dfrac{b_s b_p}{m_c m_r} - \dfrac{k_s}{m_c}\right) & -\dfrac{b_s}{m_c} & \dfrac{b_s}{m_c} \\[10pt]
+        \dfrac{k_s}{m_r} & -\dfrac{k_s + k_p}{m_r} & 0 & 0
+    \end{bmatrix}
+    \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix}
+    +
+    \begin{bmatrix}
+        0 & 0 & 0 \\[6pt]
+        \dfrac{b_p}{m_r} & 0 & 0 \\[10pt]
+        \dfrac{b_s b_p}{m_c m_r} & \dfrac{1}{m_c} & -g \\[10pt]
+        \dfrac{k_p}{m_r} & -\dfrac{1}{m_r} & -g
+    \end{bmatrix}
+    \begin{bmatrix} z_E \\ F \\ 1 \end{bmatrix}
+    \label{eq:espaco_estados_completo}
+\end{equation}
+
+\begin{equation}
+    y = \begin{bmatrix} 1 & 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} + \begin{bmatrix} 0 & 0 & 0 \end{bmatrix} \begin{bmatrix} z_E \\ F \\ 1 \end{bmatrix}
+    \label{eq:saida_completa}
+\end{equation}
+
+\subsection{Matrizes numéricas}
+
+Com os valores numéricos da Tabela~\ref{tab:parametros} (incluindo $b_p = 1120$~N$\cdot$s/m, ver Secção~\ref{sec:parametros}), obtém-se
+\begin{equation}
+\mathbf{A} \approx
+\begin{bmatrix}
+0 & 0 & 1 & 0 \\
+12{,}5 & -40{,}5 & 0 & 1 \\
+-59{,}4828 & 11{,}2069 & -1{,}7241 & 1{,}7241 \\
+587{,}5 & -5337{,}5 & 0 & 0
+\end{bmatrix},
+\qquad
+\mathbf{B} \approx
+\begin{bmatrix}
+0 & 0 & 0 \\
+28 & 0 & 0 \\
+48{,}2759 & 0{,}0034483 & -9{,}81 \\
+4750 & -0{,}025 & -9{,}81
+\end{bmatrix}.
+\end{equation}
+
+Estas matrizes coincidem com as do artigo, a menos da ordem das colunas de $\mathbf{B}$: o artigo usa $\mathbf{u} = [F \;\; w \;\; 1]^T$, enquanto neste trabalho se usa $\mathbf{u} = [z_E \;\; F \;\; 1]^T$, a mesma ordem do código MATLAB.
+
+Em malha aberta, a força do atuador é nula ($u_2 = F = 0$), pelo que o comportamento dinâmico resulta exclusivamente da excitação imposta pelo perfil da estrada ($z_E$) e da força gravítica. Em malha fechada, a força é dada pela lei de controlo $F = -\mathbf{k}^T\mathbf{x}$, apresentada no Capítulo~\ref{ch:algoritmo}.

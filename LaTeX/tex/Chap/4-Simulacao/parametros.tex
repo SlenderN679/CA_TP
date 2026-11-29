@@ -1,0 +1,58 @@
+% ---------------------------------------------------------------------
+\section{Testes com diferentes parâmetros}
+\label{sec:parametros}
+
+\subsection{Parâmetros do modelo: massa da carroçaria}
+
+Para testar a robustez do controlador, variou-se a massa da carroçaria entre
+250 e 450~kg (de um carro vazio a um carro carregado), mantendo o ganho $K$
+projetado para 290~kg (Figura~\ref{fig:robustez-massa}).
+
+A resposta da carroçaria quase não se altera: na rampa de 50~mm, o pico passa
+de 47,5 para 49,4~mm, contra 86,0 a 89,5~mm na suspensão passiva. O erro em
+regime mantém-se em 2,52~mm, independente da massa. O que muda é a força
+máxima, que sobe de 3,1 para 5,1~kN, sobretudo para sustentar o peso
+adicional.
+
+O controlador por colocação de polos é, portanto, robusto à variação de
+massa neste modelo. Um controlador adaptativo não se justificaria pela
+degradação da resposta, mas poderia justificar-se pela redução da força
+exigida ao atuador.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{img/fig_4_5_robustez_massa.pdf}
+  \caption{Robustez à massa da carroçaria (de 250 a 450~kg), com $K$ projetado
+  para 290~kg, numa rampa de 50~mm em 0,2~s. A resposta da carroçaria quase não
+  se altera (pico de 47,5 a 49,4~mm); a força máxima sobe de 3,1 para 5,1~kN,
+  sobretudo para suportar o peso adicional.}
+  \label{fig:robustez-massa}
+\end{figure}
+
+\subsection{Parâmetros do controlador: polos e período de amostragem}
+
+A Tabela~\ref{tab:param-controlo} resume os testes aos parâmetros do
+controlador, detalhados nas Figuras~\ref{fig:escolha-polos}
+e~\ref{fig:periodo-amostragem}. Dos três conjuntos testados, os polos do artigo são
+os únicos que dão uma resposta rápida, sem oscilação e com erro em regime
+pequeno; a escolha do
+período de amostragem só é crítica se o controlador for projetado em contínuo
+e depois amostrado.
+
+\begin{table}[H]
+\centering
+\caption{Efeito dos parâmetros do controlador (degrau de 50~mm na estrada).}
+\label{tab:param-controlo}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Parâmetro & Valores testados & Efeito \\
+\midrule
+Polos & $-200$, $-30$ ($\times 3$) (artigo) & Sem oscilação; carroçaria em 47,5~mm; força máxima de 7,0~kN \\
+Polos & $-100$, $-15$ ($\times 3$) & A carroçaria desce 25~cm quando a estrada sobe 5~cm; variação de força de 9,0~kN. Inaceitável \\
+Polos & Modo da roda natural e carroçaria em $-6 \pm 6j$ & Resposta suave (pico de 64,4~mm), variação de força de apenas 0,85~kN, mas erro em regime de +11,7~mm \\
+$T_s$ & 0,2 a 20~ms, com $K$ contínuo amostrado (emulação) & Instável a partir de $T_s \approx 7{,}9$~ms \\
+$T_s$ & 0,2 a 20~ms, com projeto discreto $K_d$ & Estável para todos os valores; a 1~ms difere do contínuo até 2,8~mm e 0,7~kN \\
+\bottomrule
+\end{tabularx}
+\end{table}

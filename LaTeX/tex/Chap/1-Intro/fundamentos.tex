@@ -1,0 +1,20 @@
+\section{Fundamentos da suspensão ativa}
+\label{sec:fundamentos}
+
+Um sistema de suspensão tem como principal função atenuar as vibrações transmitidas pela superfície da estrada à carroçaria, contribuindo para o conforto dos passageiros e para a manutenção do contacto entre os pneus e o pavimento.
+
+Numa suspensão passiva, a resposta dinâmica é determinada pelas propriedades mecânicas das molas e dos amortecedores, não existindo uma atuação externa capaz de modificar ativamente o comportamento do sistema.
+
+Uma suspensão ativa incorpora um atuador que permite aplicar uma força de controlo entre a carroçaria e a roda. Esta força é ajustada em função do estado do sistema, permitindo reduzir as oscilações e melhorar a resposta perante perturbações provenientes da estrada. No caso estudado, a força é gerada por realimentação completa do estado, $F = -\mathbf{k}^{T}\mathbf{x}$, em que o vetor de ganhos $\mathbf{k}$ é obtido por colocação de polos.
+
+\subsection{Modelo de um quarto de veículo}
+
+O modelo de um quarto de veículo, designado por \textit{quarter-car model}, constitui uma representação simplificada da dinâmica vertical de um automóvel, em que se estuda apenas uma roda e a parcela da carroçaria que sobre ela assenta.
+
+Este modelo considera duas massas: a massa suspensa, correspondente a uma parcela da carroçaria, e a massa não suspensa, associada à roda e aos componentes que acompanham o seu movimento.
+
+As massas encontram-se ligadas por uma mola e um amortecedor que representam a suspensão. O contacto com a estrada é modelado através da rigidez e do amortecimento associados ao pneu.
+
+No caso da suspensão ativa, é ainda considerada uma força de controlo aplicada entre as duas massas. A irregularidade da estrada é representada por uma entrada externa, que provoca deslocamentos verticais e permite estudar a resposta dinâmica do sistema. O peso das massas surge como uma entrada constante adicional, responsável pelo assentamento estático da suspensão.
+
+O modelo apresentado por Wéber e Kuczmann (2019) constitui a base para o desenvolvimento matemático e para as simulações realizadas neste trabalho.

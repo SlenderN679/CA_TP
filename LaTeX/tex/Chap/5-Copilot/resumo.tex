@@ -1,0 +1,30 @@
+% ---------------------------------------------------------------------
+\section{Resumo das interações}
+\label{sec:resumo-interacoes}
+
+A Tabela~\ref{tab:resumo-copilot} resume as oito interações com o Copilot. Só
+as duas de depuração de erros (1 e 5) tiveram uma resposta correta à primeira;
+nas restantes, o código funcionava mas tinha problemas que só se detetaram ao
+ler o código ou ao verificar os resultados.
+
+\begin{table}[H]
+\centering
+\caption{Resumo das interações com o Copilot.}
+\label{tab:resumo-copilot}
+\small
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Nº & Pedido & Categoria do guia & Resultado & Principal problema \\
+\midrule
+1 & Corrigir o erro na tabela de polos & Depuração de erros & Correto & Não detetou a ordem trocada de \texttt{damp} nem os erros da matriz $B$ \\
+2 & Função de simulação em malha aberta e fechada & Gerar funções auxiliares & Funcional & Parâmetros fixos dentro da função \\
+3 & Receber o modelo como argumento & Sugerir melhorias & Parcial & Verificações de \texttt{nargin} desfasadas \\
+4 & Simulação simples do sistema & Criar scripts de simulação & Funcional & Voltou a definir o modelo e os parâmetros \\
+5 & Erro ``\emph{Reference to a cleared variable}'' & Depuração de erros & Correto & --- \\
+6 & Animação do sistema & Criar animações & Funcional & Redesenho completo em cada frame; escala fixa \\
+7 & Animação repetida e eixo instável & Sugerir melhorias & Parcial & Limites fixos de $-80$ a $120$~mm \\
+8 & Animação salta para os 30~s & Depuração de erros & Parcial & Temporização mais lenta que o tempo real \\
+\bottomrule
+\end{tabularx}
+\end{table}
+

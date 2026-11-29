@@ -1,0 +1,36 @@
+% Correspondência entre os polos no plano s e no plano z (Capítulo 3). Requer: tikz, arrows.meta, patterns
+\begin{tikzpicture}[
+  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  rot/.style={font=\small},
+  nota/.style={font=\footnotesize, text=black!65, align=center},
+  polo/.style={line width=1.1pt},
+]
+% ---------------- plano s (esquemático, sem escala)
+\fill[pattern=north east lines, pattern color=black!18] (-3.2,-1.7) rectangle (0,1.7);
+\draw[seta] (-3.3,0) -- (0.8,0) node[rot, right] {Re};
+\draw[seta] (0,-1.8) -- (0,1.9) node[rot, above] {Im};
+\node[rot, font=\small\bfseries] at (-1.4,2.25) {Plano $s$};
+\node[nota] at (-1.6,-1.3) {estável: $\mathrm{Re}(s) < 0$};
+\draw[polo] (-0.7,-0.1) -- (-0.5,0.1);  \draw[polo] (-0.7,0.1) -- (-0.5,-0.1);
+\draw[polo] (-2.8,-0.1) -- (-2.6,0.1);  \draw[polo] (-2.8,0.1) -- (-2.6,-0.1);
+\node[rot, above] at (-0.6,0.12) {$-30$};
+\node[rot, above] at (-2.7,0.12) {$-200$};
+% ---------------- transformação
+\draw[seta] (1.4,0.95) -- node[rot, above] {$z = e^{s T_s}$} (3.3,0.95);
+\node[nota] at (2.35,0.55) {$T_s = 1$ ms};
+% ---------------- plano z
+\begin{scope}[xshift=5.9cm]
+  \fill[pattern=north east lines, pattern color=black!18] (0,0) circle (1.5);
+  \draw[line width=0.6pt] (0,0) circle (1.5);
+  \draw[seta] (-2.0,0) -- (2.3,0) node[rot, right] {Re};
+  \draw[seta] (0,-1.8) -- (0,1.9) node[rot, above] {Im};
+  \node[rot, font=\small\bfseries] at (-1.3,2.25) {Plano $z$};
+  \node[nota, anchor=north] at (0,-1.6) {estável: $|z| < 1$};
+  \node[font=\footnotesize, above left, inner sep=1pt] at (1.5,0) {};
+  % 0,970 -> 1,455 cm ; 0,819 -> 1,229 cm (raio 1,5 cm = 1)
+  \draw[polo] (1.375,-0.08) -- (1.535,0.08);  \draw[polo] (1.375,0.08) -- (1.535,-0.08);
+  \draw[polo] (1.149,-0.08) -- (1.309,0.08);  \draw[polo] (1.149,0.08) -- (1.309,-0.08);
+  \draw[black!45, line width=0.4pt] (1.455,0.12) -- (1.85,0.75) node[font=\footnotesize, above, text=black] {$0{,}970$};
+  \draw[black!45, line width=0.4pt] (1.229,-0.12) -- (1.6,-0.8) node[font=\footnotesize, below right, inner sep=1pt, text=black] {$0{,}819$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Controlador digital: amostrador, ganho Kd e retentor de ordem zero (Capítulo 3). Requer: tikz, arrows.meta
+\begin{tikzpicture}[
+  bloco/.style={draw, line width=0.6pt, minimum height=0.95cm, align=center, font=\small},
+  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
+  rot/.style={font=\small},
+  nota/.style={font=\footnotesize, text=black!65, align=left},
+]
+\node[bloco, minimum width=1.5cm] (Z) at (1.5,0) {ZOH};
+\node[bloco, minimum width=3.0cm] (P) at (5.3,0) {Suspensão\\(contínua)};
+\node[bloco, minimum width=1.5cm] (Kd) at (5.3,-2.5) {$-K_d$};
+\draw[seta] (5.3,1.35) node[rot, above] {$z_E$, $g$} -- (P.north);
+\draw[seta] (Z) -- node[rot, above] {$F(t)$} (P);
+% saída contínua e amostrador (interruptor que fecha a cada Ts)
+\draw[line width=0.6pt] (P.east) -- node[rot, above] {$x(t)$} (8.3,0) -- (8.3,-1.05);
+\draw[line width=0.6pt] (8.3,-1.05) -- (8.62,-1.5);
+\fill (8.3,-1.05) circle (1.1pt);
+\fill (8.3,-1.65) circle (1.1pt);
+\node[rot, right] at (8.6,-1.2) {$T_s$};
+\draw[seta] (8.3,-1.65) |- node[rot, above, pos=0.75] {$x[k]$} (Kd.east);
+\draw[seta] (Kd.west) -| node[rot, left, pos=0.75] {$F[k]$} (Z.south);
+% parte digital
+\draw[dashed, black!45, rounded corners=3pt] (0.35,-3.85) rectangle (9.25,-0.75);
+\node[nota, anchor=south west] at (0.45,-3.82) {microcontrolador: lê $x$ e calcula $F$ a cada $T_s$};
+\end{tikzpicture}
