@@ -40,7 +40,7 @@ Para cada coordenada generalizada $q_i \in \{z_C, z_R\}$, as equações de movim
     \label{eq:euler_lagrange}
 \end{equation}
 
-Calculando as derivadas parciais para a coordenada $z_C$ (onde a força aplicada pelo atuador é $+F$):
+Calculando as derivadas parciais para a \underline{coordenada $z_C$} (onde a força aplicada pelo atuador é $+F$):
 
 \begin{equation}
     \frac{d}{dt}\left(\frac{\partial K}{\partial \dot{z}_C}\right) = m_c \ddot{z}_C, \qquad
@@ -57,7 +57,7 @@ Substituindo na equação~\eqref{eq:euler_lagrange}, resulta a equação diferen
     \label{eq:eq_mov_zc}
 \end{equation}
 
-De forma análoga, calculando as derivadas parciais para a coordenada $z_R$ (onde o atuador exerce uma força de reação $-F$):
+De forma análoga, calculando as derivadas parciais para a \underline{coordenada $z_R$} (onde o atuador exerce uma força de reação $-F$):
 
 \begin{equation}
     \frac{d}{dt}\left(\frac{\partial K}{\partial \dot{z}_R}\right) = m_r \ddot{z}_R, \qquad
@@ -78,4 +78,4 @@ ou, em ordem à aceleração,
     \ddot{z}_R = \frac{k_s (z_C - z_R) + b_s (\dot{z}_C - \dot{z}_R) - k_p (z_R - z_E) - b_p (\dot{z}_R - \dot{z}_E) - F}{m_r} - g
 \end{equation}
 
-As equações~\eqref{eq:eq_mov_zc} e~\eqref{eq:eq_mov_zr} são equivalentes às apresentadas por Wéber e Kuczmann (2019), cuja notação difere da usada neste trabalho (ver Tabela~\ref{tab:parametros}). Em malha aberta, $F = 0$.
+As equações~\eqref{eq:eq_mov_zc} e~\eqref{eq:eq_mov_zr} são equivalentes às apresentadas por Wéber e Kuczmann (2019), cuja notação difere da usada neste trabalho (ver Tabela~\ref{tab:parametros_suspensao}). Em malha aberta, $F = 0$.

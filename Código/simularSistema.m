@@ -51,16 +51,29 @@ end
 
 sysSim = ss(A_sim, B_sim, C_sim, D_sim);
 
-% Comecar no equilibrio estatico (so gravidade, estrada no valor inicial),
-% em vez de molas sem deformacao: evita o "afundar" inicial.
-% Equilibrio: 0 = A_sim*x0 + B_sim*u(0)
-x0 = -A_sim \ (B_sim * simul.u(1, :).');
+% Equilibrio estatico (so gravidade, estrada no valor inicial):
+% 0 = A_sim*xEq + B_sim*u(0). E a referencia "repouso" da animacao.
+xEq = -A_sim \ (B_sim * simul.u(1, :).');
+
+% Estado inicial:
+%  - por omissao, molas sem deformacao (x0 = 0), como no artigo: o carro
+%    cai sob o proprio peso e ressalta antes de assentar;
+%  - simul.x0 = "equilibrio": comeca ja assente, sem o ressalto;
+%  - simul.x0 = vetor 4x1: qualquer outro estado inicial.
+if ~isfield(simul, "x0") || isempty(simul.x0)
+    x0 = zeros(size(A_sim, 1), 1);
+elseif (ischar(simul.x0) || isstring(simul.x0)) && simul.x0 == "equilibrio"
+    x0 = xEq;
+else
+    x0 = simul.x0(:);
+end
 [y, t, x] = lsim(sysSim, simul.u, simul.t, x0);
 u = simul.u;
 
 F = -(K * x.').';                   % forca do atuador (zero em malha aberta)
 
 points = struct("t", t, "y", y, "x", x, "u", u);
+points.xEq = xEq;                    % repouso (desenho e graficos em desvios)
 if modo == "fechada" || modo == "closed"
     points.F = F;                    % mostra a seta e o grafico da forca
 end

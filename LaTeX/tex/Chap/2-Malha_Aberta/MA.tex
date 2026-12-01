@@ -1,11 +1,11 @@
 \chapter{Sistema em malha aberta}
-\label{ch:malha_aberta}
+\label{chap:malha_aberta}
 
 A modelação dinâmica de um sistema de suspensão de um quarto de veículo permite analisar o comportamento vertical da carroçaria e da roda face às irregularidades do pavimento, sem qualquer ação de controlo ativo ($F = 0\text{ N}$). O modelo utilizado considera dois graus de liberdade verticais: o deslocamento absoluto da massa suspensa (carroçaria), $z_C$, e o deslocamento absoluto da massa não suspensa (roda e conjunto do eixo), $z_R$.
 
 Na configuração de referência, considera-se o sistema sob a ação permanente da aceleração gravítica ($g = 9{,}81\text{ m/s}^2$) sobre um pavimento plano de cota nula ($z_E = 0\text{ m}$), o que origina uma deformação estática inicial nas molas da suspensão e do pneu.
 
-Para desenvolver o modelo matemático, deduzem-se as equações do movimento pela equação de Euler-Lagrange e escrevem-se depois em espaço de estados (Secção~\ref{sec:espaco_estados}), considerando a interação elástica e viscosa entre a estrada, o pneu e a carroçaria.
+Para desenvolver o modelo matemático, deduzem-se as equações do movimento pela equação de Euler-Lagrange (\ref{fig:corpo-livre}) e escrevem-se depois em espaço de estados (Secção~\ref{sec:espaco_estados}), considerando a interação elástica e viscosa entre a estrada, o pneu e a carroçaria.
 
 Os elementos físicos do modelo desempenham as seguintes funções:
 
@@ -34,4 +34,4 @@ A Figura~\ref{fig:quarto_veiculo} apresenta o esquema físico do modelo de um qu
 \input{tex/Chap/2-Malha_Aberta/espaco_estados}
 \input{tex/Chap/2-Malha_Aberta/parametros_validacao}
 \input{tex/Chap/2-Malha_Aberta/polos}
-\input{tex/Chap/2-Malha_Aberta/simulacao}
+

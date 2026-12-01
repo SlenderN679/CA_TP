@@ -5,16 +5,11 @@ O presente relatório foi desenvolvido no âmbito da unidade curricular de Contr
 
 A suspensão é o elemento que liga a carroçaria às rodas e é responsável por dois objetivos que, em parte, se opõem: o conforto dos ocupantes, que exige isolar a carroçaria das irregularidades da estrada, e a segurança, que exige manter o pneu em contacto permanente com o pavimento. Numa suspensão passiva, o compromisso entre estes dois objetivos é fixado à partida pelas características da mola e do amortecedor. Já numa suspensão ativa, um atuador aplica uma força de controlo entre a carroçaria e a roda, calculada em tempo real a partir do estado do sistema, o que permite modificar a sua resposta dinâmica.
 
-O trabalho tem como referência o artigo \textit{State Feedback Controller Design of an Active Suspension System for Vehicles Using Pole Placement Technique}, de A.~Wéber e M.~Kuczmann (2019). Neste artigo, a dinâmica vertical do veículo é descrita por um modelo de um quarto de veículo (\textit{quarter-car model}) com quatro variáveis de estado, a que se aplica um controlador por realimentação completa do estado, com os polos de malha fechada colocados através da fórmula de Ackermann. As simulações do artigo foram realizadas em Scilab/Xcos. 
+O trabalho tem como referência o artigo \textit{State Feedback Controller Design of an Active Suspension System for Vehicles Using Pole Placement Technique}, de A.~Wéber e M.~Kuczmann (2019). Neste artigo, a dinâmica vertical do veículo é descrita por um modelo de um quarto de veículo (\textit{quarter-car model}) com quatro variáveis de estado, a que se aplica um controlador por realimentação completa do estado, com os polos de malha fechada colocados através da fórmula de Ackermann. As simulações do artigo foram realizadas em Scilab/Xcos.
 
-Neste trabalho, o modelo e o controlador são reimplementados em MATLAB/\allowbreak Simulink, de modo a reproduzir e analisar criticamente os resultados descritos.
-
-Procede-se à modelação do sistema em espaço de estados, à análise do seu comportamento em malha aberta, à verificação da controlabilidade e ao projeto do controlador por colocação de polos. As respostas em malha aberta e em malha fechada são comparadas para um degrau na estrada, sendo ainda desenvolvida uma animação que permite visualizar a dinâmica resultante da simulação. Durante a implementação foram também confrontados os parâmetros e as matrizes do artigo com as equações apresentadas, de modo a validar o modelo antes de projetar o controlador.
+Neste trabalho, o modelo e o controlador são reimplementados em MATLAB, de modo a reproduzir e analisar criticamente os resultados descritos. Os parâmetros e as matrizes do artigo foram também confrontados com as equações apresentadas, de modo a validar o modelo antes de projetar o controlador.
 
 Em coerência com os objetivos da unidade curricular, o MATLAB Copilot é utilizado como ferramenta de apoio à programação, à simulação e à criação da animação. As suas respostas não são aceites sem verificação: são validadas face ao modelo matemático e ao artigo, e a análise crítica dessa utilização, incluindo erros encontrados e correções efetuadas, faz parte integrante do relatório.
 
 \input{tex/Chap/1-Intro/enq-e-obj}
-\input{tex/Chap/1-Intro/fundamentos}
 \input{tex/Chap/1-Intro/organizacao}
-
-

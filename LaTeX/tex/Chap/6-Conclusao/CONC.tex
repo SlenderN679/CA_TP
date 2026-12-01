@@ -1,53 +1,40 @@
-
 \chapter{Conclusão}
-\label{ch:conclusao}
+\label{chap:conclusao}
 
-Neste trabalho, foram desenvolvidos e implementados os modelos de cinemática direta e inversa do braço robótico, recorrendo ao MATLAB e ao CoppeliaSim para calcular, executar e validar movimentos até diferentes posições alvo.
+Neste trabalho, foram desenvolvidos e implementados o modelo dinâmico e os algoritmos de controlo ativo para a suspensão de um quarto de veículo, recorrendo ao MATLAB para analisar, simular e validar o comportamento do sistema face a diferentes perfis de irregularidade da estrada.
 
-Os objetivos definidos foram cumpridos, desde a formulação matemática dos modelos até à sua implementação e validação em ambiente de simulação.
+Os objetivos definidos foram cumpridos, desde a formulação matemática da suspensão e validação em malha aberta até ao projeto dos controladores contínuo e discreto e à análise comparativa em simulação.
 
 \section*{Formulação}
 
-A cinemática direta foi desenvolvida através de uma abordagem geométrica, dividindo o movimento do manipulador em dois planos. No plano lateral, determinaram-se a distância frontal e a altura do ponto de preensão a partir das projeções dos elos. No plano horizontal, consideraram-se a rotação da junta J1 e o desvio lateral $L_5$ para obter as coordenadas cartesianas $(x,y,z)$.
+A modelação física foi desenvolvida através das equações de Euler-Lagrange para um sistema mecânico de dois graus de liberdade, representando a massa suspensa da carroçaria e a massa não suspensa da roda. A partir das equações diferenciais do movimento, obteve-se a representação linear em espaço de estados com quatro variáveis de estado, incluindo a força da gravidade e a força vertical do atuador ativo.
 
-A cinemática inversa foi resolvida seguindo a ordem inversa: primeiro, determinam-se a orientação da base e a distância frontal; depois, fixa-se a inclinação da garra e aplica-se a lei dos cossenos a um manipulador planar de dois graus de liberdade, permitindo calcular os ângulos das juntas J2, J3 e J4.
+A análise estacionária e modal em malha aberta confirmou a consistência do modelo com o artigo de referência de Wéber e Kuczmann (2019), permitindo identificar a gralha no coeficiente de amortecimento do pneu ($b_p = 1120\text{ N}\cdot\text{s/m}$) e caracterizar os dois modos naturais subamortecidos do veículo: o modo dominante da carroçaria a $1{,}35\text{ Hz}$ e o modo da roda a $11{,}6\text{ Hz}$.
 
-Para uma inclinação fixa, a solução é analítica, sendo verificadas as condições de alcance e os limites articulares. Quando a inclinação preferencial de $90^\circ$ não permite alcançar o alvo, o algoritmo procura uma alternativa e realiza um refinamento por bisseção.
+Para o projeto do controlo ativo, verificou-se a controlabilidade completa do sistema e aplicou-se a fórmula de Ackermann para alocar os polos em malha fechada nas posições $p = \{-200, -30, -30, -30\}\text{ rad/s}$, impondo um regime criticamente amortecido.
 
-No segundo exemplo analisado, um alvo situado a 13 cm do eixo da base exigiu inclinar a garra para a base, até aproximadamente $95{,}69^\circ$, para não ultrapassar o limite de flexão do cotovelo. Em ambos os exemplos, a cinemática direta aplicada aos ângulos calculados pela cinemática inversa permitiu recuperar as posições pretendidas, confirmando a consistência dos modelos.
+Por fim, o sistema foi discretizado por retenção de ordem zero com um período de amostragem de $T_s = 1\text{ ms}$, escolhido em função da constante de tempo do polo mais rápido ($\tau_{\text{min}} = 5\text{ ms}$), obtendo-se o vetor de ganhos discreto $K_d$ diretamente no plano complexo $z$.
 
 \section*{Implementação e resultados}
 
-Os modelos foram implementados em MATLAB através das funções \texttt{direct\_kin} e \texttt{inverse\_kin}, sendo integrados com as funções de movimento \texttt{move\_joints}, \texttt{move\_linear}, \texttt{plan\_vertical} e \texttt{go\_home}.
+Os modelos e algoritmos foram implementados em MATLAB, integrando a resposta temporal, a análise modal e a animação visual sincronizada do veículo sobre diferentes perfis de pavimento.
 
-A comunicação com o CoppeliaSim foi realizada em modo síncrono, permitindo controlar os movimentos e acompanhar a posição do ponto de preensão através das leituras articulares.
+Nas simulações realizadas, o controlador ativo eliminou por completo as oscilações livres da carroçaria, reduzindo o tempo de estabelecimento de cerca de $5{,}68\text{ s}$ para menos de $0{,}20\text{ s}$ e diminuindo o curso máximo da suspensão em todos os perfis testados.
 
-Na demonstração, foram alcançados sete alvos, com erros inferiores a $6$ mm em todos os alvos alcançáveis.
+O melhor desempenho verificou-se na frequência de ressonância da carroçaria ($1{,}35\text{ Hz}$), onde a amplitude de oscilação desceu de $\pm 60\text{ mm}$ para $\pm 8{,}7\text{ mm}$ e a aceleração eficaz foi reduzida em $80\%$. Os testes de robustez confirmaram ainda que a trajetória da carroçaria permanece praticamente inalterada para variações de massa entre $250$ e $450\text{ kg}$.
 
-Os testes de alcance demonstraram também a importância da inclinação da garra. Para alvos próximos da superfície da mesa, a garra desce na vertical entre cerca de 15,8 e 25,5 cm do eixo da base, sendo o alcance máximo de 35,2 cm com a garra inclinada.
+A análise da deflexão dinâmica do pneu mostrou ainda que, embora o controlador reduza o curso da suspensão, excitações rápidas como as lombas curtas aproximam o pneu do limite de perda de contacto com o pavimento ($15{,}4\text{ mm}$ face à deflexão estática de $17{,}0\text{ mm}$). Quanto à implementação digital, o controlador discreto a $T_s = 1\text{ ms}$ apresentou desvios máximos de apenas $2{,}8\text{ mm}$ na posição da carroçaria e $0{,}7\text{ kN}$ na força face ao modelo contínuo, validando a discretização efetuada.
 
-Por outro lado, quatro alvos situados a cerca de $39$ a $41$ cm do eixo da base foram rejeitados pela cinemática inversa, por não terem sido encontradas configurações válidas.
-
-Estes resultados confirmam a capacidade do sistema para executar movimentos até diferentes posições e identificar alvos fora das condições de alcance estabelecidas.
+Por outro lado, os resultados mostraram que a colocação direta de polos degrada o conforto em excitações rápidas acima de $2\text{ Hz}$ (como lombas curtas e na frequência da roda a $11{,}6\text{ Hz}$), onde os ganhos elevados amplificam a aceleração transmitida à carroçaria. Além disso, verificou-se que a discretização direta ($K_d$) mantém a estabilidade para qualquer passo testado, ao contrário da simples amostragem do controlador contínuo, que se torna instável a partir de $T_s \approx 7{,}9\text{ ms}$.
 
 \section*{Limitações}
 
-Apesar dos resultados obtidos, foram identificadas algumas limitações. Os erros de posicionamento podem resultar de diferenças entre o modelo geométrico e o simulador, de desvios articulares e de efeitos dinâmicos, como a gravidade e o tempo de estabilização.
+Apesar dos resultados obtidos, foram identificadas algumas limitações inerentes ao modelo e à estratégia de controlo adotada. A ausência de ação integral na realimentação de estado origina um erro estacionário de posicionamento de $-2{,}5\text{ mm}$ após o degrau e exige uma força permanente de $2{,}48\text{ kN}$ ao atuador para sustentar parte do peso do veículo, atingindo picos de $7{,}0\text{ kN}$ em impactos bruscos.
 
-O maior erro de alcance ocorreu na peça rosa, uma das mais afastadas da base, sugerindo maiores dificuldades de posicionamento em configurações mais estendidas.
+O modelo linear com contacto pontual do pneu permite ainda que a roda exerça forças de tração sobre a estrada em degraus ou lombas acentuadas, não representando a perda real de contacto com o pavimento.
 
-Além disso, a função \texttt{move\_joints} não garante trajetórias retilíneas, sendo necessário recorrer à função \texttt{move\_linear} para movimentos cartesianos. A cinemática inversa também mantém J5 fixa a $0^\circ$ e utiliza, por defeito, a configuração com o cotovelo para cima, limitando as soluções exploradas.
+Por fim, o controlador assume a medição direta das quatro variáveis de estado, incluindo a variável auxiliar $x_4$ sem significado físico direto, e considera um atuador ideal sem limites de saturação nem atrasos dinâmicos.
 
-Por fim, os resultados foram obtidos exclusivamente em simulação, não incluindo os erros adicionais associados ao funcionamento de um robô físico ou à localização de objetos através de uma câmara real.
+\section*{Considerações finais}
 
-\section*{Trabalho futuro}
-
-Como trabalho futuro, pretende-se adaptar o sistema ao manipulador físico myCobot~280. Para isso, será necessário calibrar uma câmara para identificar a posição das peças e transformar essas coordenadas para o referencial da base.
-
-Será também necessário adaptar a comunicação entre o MATLAB e o robô, calibrar as juntas e estudar formas de compensar os efeitos da gravidade, das folgas mecânicas e dos erros de posicionamento.
-
-Por fim, deverão ser implementadas medidas de segurança, como a limitação das velocidades e forças dos motores e a verificação de colisões durante os movimentos.
-
-Estas melhorias permitirão passar da validação em simulação para a utilização do manipulador físico, integrando os modelos cinemáticos, o planeamento de movimentos e a visão artificial.
-
-\input{tex/Chap/6-Conclusao/contribuicoes}
+Em suma, o trabalho permitiu consolidar a ligação entre a modelação física em espaço de estados, o projeto de controladores por colocação de polos e a discretização de sistemas digitais aplicada a um problema clássico de engenharia automóvel. Os resultados obtidos demonstram que o controlo ativo suprime eficazmente a ressonância e estabiliza rapidamente a carroçaria, evidenciando simultaneamente os compromissos físicos entre conforto, aderência e esforço de atuação inerentes a este tipo de sistemas.

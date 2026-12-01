@@ -5,7 +5,8 @@ Os polos do sistema em malha aberta são os valores próprios da matriz $\mathbf
 \begin{equation}
     \lambda_{1,2} = -20{,}41 \pm 70{,}15\,j, \qquad \lambda_{3,4} = -0{,}704 \pm 8{,}463\,j.
 \end{equation}
-Todos os polos têm parte real negativa, pelo que o sistema é estável (Figura~\ref{fig:ma-polos}). A partir de cada par de polos complexos conjugados obtêm-se a frequência natural $\omega_n$, o coeficiente de amortecimento $\zeta$, a frequência $f = \omega_n / 2\pi$, o período $T = 1/f$, a constante de tempo $\tau = 1/\sigma$ e o tempo de estabelecimento (critério de 2\%) $t_s \approx 4\tau$, com $\sigma$ a parte real em valor absoluto.
+
+Todos os polos têm parte real negativa, pelo que o sistema é estável (Figura~\ref{fig:ma_polos}). A partir de cada par de polos complexos conjugados obtêm-se a frequência natural $\omega_n$, o coeficiente de amortecimento $\zeta$, a frequência $f = \omega_n / 2\pi$, o período $T = 1/f$, a constante de tempo $\tau = 1/\sigma$ e o tempo de estabelecimento (critério de 2\%) $t_s \approx 4\tau$, com $\sigma$ a parte real em valor absoluto.
 
 %\begin{figure}[htbp]
    % \centering
@@ -28,8 +29,13 @@ Todos os polos têm parte real negativa, pelo que o sistema é estável (Figura~
     \end{tabular}
 \end{table}
 
-O sistema apresenta assim dois modos bem distintos. O modo lento, associado ao movimento da carroçaria, tem frequência próxima de 1,4~Hz e um amortecimento muito baixo, o que se traduz em oscilações prolongadas após uma perturbação e num tempo de estabelecimento de cerca de 5,7~s. O modo rápido, associado ao movimento da roda sobre a rigidez do pneu, tem frequência próxima de 12~Hz e é bastante mais amortecido. O baixo amortecimento do modo da carroçaria é a principal motivação para a suspensão ativa: é nesse modo que a oscilação perturba o conforto dos ocupantes.
+O sistema apresenta assim dois modos bem distintos.  
+\begin{itemize}
+    \item O \textbf{modo lento}, associado ao movimento da carroçaria, tem frequência próxima de 1,4~Hz e um amortecimento muito baixo, o que se traduz em oscilações prolongadas após uma perturbação e num tempo de estabelecimento de cerca de 5,7~s.
+    \item O \textbf{modo rápido}, associado ao movimento da roda sobre a rigidez do pneu, tem frequência próxima de 12~Hz e é bastante mais amortecido.
+\end{itemize}
+O baixo amortecimento do modo da carroçaria é a principal motivação para a suspensão ativa: é nesse modo que a oscilação perturba o conforto dos ocupantes.
 
-Estes valores são coerentes com a resposta sem controlador apresentada no artigo, em que as oscilações da carroçaria têm um período de aproximadamente 0,75~s e demoram vários segundos a extinguir-se, e com a simulação da Secção~\ref{sec:simulacao-ma}.
+Estes valores são coerentes com a resposta sem controlador apresentada no artigo, em que as oscilações da carroçaria têm um período de aproximadamente 0,75~s e demoram vários segundos a extinguir-se, e com a simulação da Secção~\ref{sec:simulacao_ma}.
 
-Os dois polos mais próximos do eixo imaginário são, portanto, os que o controlador deve deslocar. No artigo, os polos de malha fechada são colocados em $-200$ e $-30$ (este último com multiplicidade três), o que corresponde a tempos de estabelecimento dominados por $4/30 \approx 0{,}13$~s, muito inferiores aos 5,7~s de malha aberta. O projeto do controlador que o permite é apresentado no Capítulo~\ref{ch:algoritmo}.
+Os dois polos mais próximos do eixo imaginário são, portanto, os que o controlador deve deslocar. No artigo, os polos de malha fechada são colocados em $-200$ e $-30$ (este último com multiplicidade três), o que corresponde a tempos de estabelecimento dominados por $4/30 \approx 0{,}13$~s, muito inferiores aos 5,7~s de malha aberta. O projeto do controlador que o permite é apresentado no Capítulo~\ref{chap:algoritmo}.

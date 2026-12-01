@@ -38,6 +38,15 @@ Esta alocação no plano $s$ fundamenta-se em três critérios de projeto:
     \item \textbf{Polo rápido em $s_1 = -200\text{ rad/s}$:} proporciona uma resposta inicial imediata do atuador ($\tau_{\text{ráp}} = 1/200 = 5\text{ ms}$) face a perturbações abruptas, sem deslocar os polos para valores excessivamente elevados que exigiriam forças de atuação irrealistas.
 \end{itemize}
 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{img/fig_3_1_mapa_polos.pdf}
+  \caption{Mapa de polos do sistema em malha aberta no plano complexo. O polo mais próximo do eixo imaginário corresponde ao modo da carroçaria}
+  \label{fig:ma_polos}
+\end{figure}
+
+
 A partir do conjunto de polos desejados~\eqref{eq:polos_desejados_s}, o polinómio característico alvo em malha fechada define-se por:
 
 \begin{equation}

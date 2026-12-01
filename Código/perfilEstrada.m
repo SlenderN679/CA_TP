@@ -1,9 +1,13 @@
 function zE = perfilEstrada(t, estrada)
 % PERFILESTRADA  Altura da estrada zE(t) [m] para o tipo escolhido em estrada.tipo.
-%   Tipos: "degrau", "suave", "lombas", "sinusoide", "aleatoria" (ISO 8608).
+%   Tipos: "artigo", "degrau", "suave", "lombas", "sinusoide", "aleatoria" (ISO 8608).
 %   Usada pelo TP.m e pelo gerarFiguras.m.
 t = t(:);
 switch lower(string(estrada.tipo))
+    case "artigo"
+        % Caso do artigo: degrau permanente (a estrada sobe e não volta a descer)
+        zE = estrada.altura * (t >= estrada.tSobe);
+
     case "degrau"
         % Lancil: sobe em tSobe, desce em tDesce, transições instantâneas
         zE = estrada.altura * (t >= estrada.tSobe & t < estrada.tDesce);
@@ -52,7 +56,7 @@ switch lower(string(estrada.tipo))
         end
 
     otherwise
-        error('estrada.tipo deve ser "degrau", "suave", "lombas", "sinusoide" ou "aleatoria".');
+        error('estrada.tipo deve ser "artigo", "degrau", "suave", "lombas", "sinusoide" ou "aleatoria".');
 end
 end
 

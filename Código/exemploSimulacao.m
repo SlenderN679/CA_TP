@@ -10,6 +10,7 @@ function exemploSimulacao(points, opcoes)
 %     points.y   saída: posição da carroçaria zC [m]
 %     points.x   estados; a 2.ª coluna é a posição da roda zR [m]
 %     points.F   (opcional) força do atuador [N] -> mostra seta e gráfico de F
+%     points.xEq (opcional) estado de equilíbrio estático -> referência "repouso"
 %
 %   opcoes (todos os campos são opcionais):
 %     escala               fator de exagero vertical (vazio = automático)
@@ -19,10 +20,15 @@ function exemploSimulacao(points, opcoes)
 %     fps                  frames por segundo da animação
 %     gravarVideo          true -> grava MP4 (para a apresentação / Mural)
 %     ficheiroVideo        nome do ficheiro de vídeo
-%     tInicio, tFim        anima só esta janela de tempo [s] (ex.: em câmara lenta)
+%     tInicio, tFim        anima só esta janela de tempo [s]
+%     tLentoInicio, tLentoFim  janela mostrada em câmara lenta [s]; fora dela
+%                          a animação corre a velocidadeReproducao
+%     velocidadeLenta      velocidade dentro da janela lenta (ex.: 0.1)
 %
-%   As posições são mostradas como desvios em relação ao equilíbrio antes de
-%   a estrada mudar, para o carro não aparecer "afundado" pelo peso.
+%   As posições são mostradas como desvios em relação ao equilíbrio estático
+%   (points.xEq ou, se não existir, o último instante antes de a estrada
+%   mudar), para o carro não aparecer "afundado" pelo peso. Se a simulação
+%   começar com as molas sem deformação, vê-se o carro a cair e a ressaltar.
 %
 %   Exemplo:
 %     exemploSimulacao(points, struct("velocidadeReproducao", 0.5, "gravarVideo", true))
@@ -59,8 +65,14 @@ elseif iRef < 1
     iRef = 1;                 % a estrada muda logo no início
 end
 dE = zE - zE(iRef);
-dC = zC - zC(iRef);
-dR = zR - zR(iRef);
+if isfield(points, "xEq") && ~isempty(points.xEq)
+    dC = zC - points.xEq(1);   % desvio em relação ao equilíbrio estático
+    dR = zR - points.xEq(2);
+    dE = zE - zE(1);
+else
+    dC = zC - zC(iRef);
+    dR = zR - zR(iRef);
+end
 curso = dC - dR;              % curso da suspensão
 pneu  = dR - dE;              % deflexão do pneu
 cursoMax = max(max(abs(curso)), eps);
@@ -168,7 +180,7 @@ xlabel(axG3, "Tempo [s]");
 fps = op.fps;
 tIni = max(t(1), op.tInicio);
 tFin = min(t(end), op.tFim);
-tFr = (tIni : op.velocidadeReproducao/fps : tFin)';
+tFr = instantesFrames(tIni, tFin, fps, op);
 if tIni > t(1) || tFin < t(end)
     set([axG1 axG2 axG3], "XLim", [tIni tFin]);   % gráficos mostram só a janela animada
 end
@@ -267,10 +279,31 @@ op.gravarVideo          = false;
 op.ficheiroVideo        = "suspensao.mp4";
 op.tInicio              = -Inf;   % animar só a partir deste instante [s]
 op.tFim                 = Inf;    % ... até este instante [s]
+op.tLentoInicio         = Inf;    % janela em câmara lenta (por omissão, nenhuma)
+op.tLentoFim            = -Inf;
+op.velocidadeLenta      = 0.1;
 campos = fieldnames(opcoes);
 for k = 1:numel(campos)
     op.(campos{k}) = opcoes.(campos{k});
 end
+end
+
+function tFr = instantesFrames(tIni, tFin, fps, op)
+% Instantes simulados de cada frame: passo = velocidade/fps, com a
+% velocidadeLenta dentro da janela [tLentoInicio, tLentoFim]
+n = ceil((tFin - tIni) * fps / min(op.velocidadeReproducao, op.velocidadeLenta)) + 2;
+tFr = zeros(n, 1);
+tk = tIni;  j = 0;
+while tk <= tFin + 1e-12
+    j = j + 1;
+    tFr(j) = tk;
+    if tk >= op.tLentoInicio && tk < op.tLentoFim
+        tk = tk + op.velocidadeLenta / fps;
+    else
+        tk = tk + op.velocidadeReproducao / fps;
+    end
+end
+tFr = tFr(1:j);
 end
 
 function y = estradaEm(t, dE, tq)

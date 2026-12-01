@@ -5,7 +5,7 @@ bs = 500; bp = 1120;        % amortecimentos [Ns/m]
                             % (a Tabela 1 do artigo diz 1220, mas a eq. (14)
                             %  só se obtém com 1120: gralha do artigo)
 g  = 9.81;                  % gravidade [m/s²]
-
+ 
 %x1 = zC; x2 = zR; x3 = zC'; x4 = zR' - (bs/mr)(zC-zR) + (bp/mr)(zR-zE)
 %u1 = zE; u2 = F; u3 = 1;
 %y1 = zC;
@@ -34,7 +34,8 @@ disp(table(polos, wn, zeta, f, T, ts, ...
 
 %% Perfil da estrada
 % estrada.tipo:
-%   "degrau"    -> lancil vertical (como no artigo)
+%   "artigo"    -> reproduz a simulação do artigo (ver em baixo)
+%   "degrau"    -> lancil vertical (sobe e desce)
 %   "suave"     -> rampa em cosseno com duração estrada.tRampa
 %   "lombas"    -> sequência de lombas curtas e rápidas (meio cosseno)
 %   "sinusoide" -> estrada ondulada, frequência f = v/comprimento
@@ -65,8 +66,23 @@ estrada.comprimentoOnda = 7.4;  % comprimento de onda [m]
 estrada.classeISO = "B";
 estrada.semente   = 1;        % semente do gerador aleatório (resultados repetíveis)
 
+% "artigo": as mesmas condições de Wéber e Kuczmann (2019):
+%   - molas sem deformação em t = 0 (estado inicial nulo): o carro "assenta"
+%     sob o próprio peso nos primeiros segundos;
+%   - degrau PERMANENTE de 5 cm na estrada aos 10 s;
+%   - 20 s de simulação.
+casoArtigo = estrada.tipo == "artigo";
+if casoArtigo
+    estrada.tSobe  = 10;
+    estrada.altura = 0.05;
+end
+
 %% Simulação em malha aberta (validação)
-tFim = 15;           % tempo final [s]
+if casoArtigo
+    tFim = 20;       % tempo final [s] (como no artigo)
+else
+    tFim = 15;       % tempo final [s]
+end
 dt = 0.001;          % passo de integração [s]
 t = (0:dt:tFim)';    % tempo da simulação [s]
 zE = perfilEstrada(t, estrada);
@@ -79,9 +95,26 @@ Eq5 = -A \ (B(:,3) + 0.05*B(:,1));           % equilíbrio com zE = 50 mm
 fprintf('\n--- Validação de malha aberta ---\n');
 fprintf('zC em regime: %.2f cm (artigo: -13.8) | após degrau: %.2f cm (artigo: -8.8)\n', ...
         100*Eq0(1), 100*Eq5(1));
-figure('Name','Malha aberta');
-plot(t, 100*yMA, 'm'); grid on;
-xlabel('t (s)'); ylabel('z_C (cm)'); title('Malha aberta (comparar com Fig. 4 do artigo)');
+% Gráficos para impressão: fundo branco, tamanho em cm (as letras ficam com o
+% tamanho certo no papel) e cores que se distinguem em tons de cinzento,
+% com estilos de linha diferentes para quem imprimir a preto e branco.
+if ~exist("guardarGraficos", "var")
+    guardarGraficos = true;   % true -> guarda cada gráfico em img/ (PDF vetorial + PNG)
+end
+cMA = [0.12 0.35 0.70];       % malha aberta (azul escuro)
+cMF = [0.96 0.45 0.19];       % malha fechada (laranja)
+cEst = [0.40 0.40 0.40];      % estrada / referências (cinzento)
+
+figMA = figure('Name','Malha aberta', 'Units','centimeters', 'Position',[2 2 16 7], 'Color','w');
+try, theme(figMA, "light"); catch, end
+plot(t, 100*yMA, 'Color', cMA, 'LineWidth', 1.3); grid on; hold on;
+plot(t, 100*zE, ':', 'Color', cEst, 'LineWidth', 1);
+xlabel('Tempo [s]'); ylabel('z_C [cm]');
+title('Malha aberta (comparar com a Fig. 4 do artigo)', 'FontWeight', 'normal');
+legend('Carroçaria z_C', 'Estrada z_E', 'Location', 'best', 'Box', 'off');
+if guardarGraficos
+    guardarFigura(figMA, "TP_malha_aberta_" + estrada.tipo);
+end
 
 %% Controlabilidade
 Mc = ctrb(A, B(:,2));
@@ -136,17 +169,81 @@ for k = 1:length(td)-1
 end
 Fd(end) = -Kd*x(:,end);
 
-figure('Name','Malha fechada');
-subplot(2,1,1);
-plot(t, 100*yMA, t, 100*xMFc(:,1), td, 100*x(1,:), '--', 'LineWidth', 1.2); grid on;
-legend('Malha aberta', 'MF contínuo (K)', sprintf('MF discreto (Ts = %.1f ms)', 1000*Ts), 'Location','best');
-ylabel('z_C (cm)'); title('Posição da carroçaria');
-subplot(2,1,2);
-plot(t, FMFc/1000, td, Fd/1000, '--', 'LineWidth', 1.2); grid on;
-legend('Contínuo', 'Discreto'); ylabel('F (kN)'); xlabel('t (s)');
-title('Força do atuador');
+figMF = figure('Name','Malha fechada', 'Units','centimeters', 'Position',[2 2 16 11], 'Color','w');
+try, theme(figMF, "light"); catch, end
+tl = tiledlayout(figMF, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+ax1 = nexttile(tl);
+plot(ax1, t, 100*yMA, 'Color', cMA, 'LineWidth', 1.1); hold(ax1, 'on'); grid(ax1, 'on');
+plot(ax1, t, 100*xMFc(:,1), 'Color', cMF, 'LineWidth', 1.6);
+plot(ax1, td, 100*x(1,:), 'k--', 'LineWidth', 1);
+legend(ax1, 'Malha aberta', 'MF contínuo (K)', sprintf('MF discreto (T_s = %g ms)', 1000*Ts), ...
+       'Location', 'best', 'Box', 'off');
+ylabel(ax1, 'z_C [cm]'); title(ax1, 'Posição da carroçaria', 'FontWeight', 'normal');
+ax2 = nexttile(tl);
+plot(ax2, t, FMFc/1000, 'Color', cMF, 'LineWidth', 1.6); hold(ax2, 'on'); grid(ax2, 'on');
+plot(ax2, td, Fd/1000, 'k--', 'LineWidth', 1);
+legend(ax2, 'Contínuo', 'Discreto', 'Location', 'best', 'Box', 'off');
+ylabel(ax2, 'F [kN]'); xlabel(ax2, 'Tempo [s]');
+title(ax2, 'Força do atuador', 'FontWeight', 'normal');
+if guardarGraficos
+    guardarFigura(figMF, "TP_malha_fechada_" + estrada.tipo);
+end
 
 fprintf('zC final: %.2f cm | força máxima: %.1f kN\n', 100*x(1,end), max(abs(Fd))/1000);
+
+%% Caso do artigo (Wéber e Kuczmann, 2019)
+% Só corre com estrada.tipo = "artigo". Junta num gráfico a malha aberta, a
+% malha fechada contínua e a discreta, todas a partir das molas sem
+% deformação e com o degrau permanente de 5 cm aos 10 s, e compara os
+% valores de regime com os do artigo.
+% Resultado esperado:
+%   malha aberta : -13.81 cm antes do degrau, -8.81 cm depois (artigo: -13.8 e -8.8)
+%   malha fechada: -3.27 cm antes, +1.48 cm depois, sem oscilação, F entre 0 e 7.0 kN
+if casoArtigo
+    Acl  = A - B(:,2)*K;
+    EqF0 = -Acl \ B(:,3);                              % MF com zE = 0
+    EqF5 = -Acl \ (B(:,3) + estrada.altura*B(:,1));    % MF após o degrau
+    iAnt = find(t < estrada.tSobe, 1, 'last');         % instante antes do degrau
+    virg = @(v) strrep(sprintf('%.1f', v), '.', ',');  % número com vírgula
+
+    figArt = figure('Name','Caso do artigo', 'Units','centimeters', 'Position',[2 2 16 12], 'Color','w');
+    try, theme(figArt, "light"); catch, end
+    tl = tiledlayout(figArt, 2, 1, 'TileSpacing', 'compact', 'Padding', 'compact');
+    ax1 = nexttile(tl);
+    plot(ax1, t, 100*yMA, 'Color', cMA, 'LineWidth', 1.2); hold(ax1, 'on'); grid(ax1, 'on');
+    plot(ax1, t, 100*xMFc(:,1), 'Color', cMF, 'LineWidth', 1.6);
+    plot(ax1, td, 100*x(1,:), 'k--', 'LineWidth', 1);
+    plot(ax1, t, 100*zE, ':', 'Color', cEst, 'LineWidth', 1.2);
+    yline(ax1, 100*Eq0(1), '--', "artigo: −13,8 cm", 'Color', cEst, 'LineWidth', 0.7, ...
+          'LabelHorizontalAlignment', 'right', 'HandleVisibility', 'off');
+    yline(ax1, 100*Eq5(1), '--', "artigo: −8,8 cm", 'Color', cEst, 'LineWidth', 0.7, ...
+          'LabelHorizontalAlignment', 'right', 'HandleVisibility', 'off');
+    ylim(ax1, [-27 8]);
+    ylabel(ax1, 'z_C [cm]');
+    title(ax1, 'Caso do artigo: molas sem deformação em t = 0, degrau de 5 cm aos 10 s', ...
+          'FontWeight', 'normal');
+    legend(ax1, 'Malha aberta', 'MF contínuo (K)', sprintf('MF discreto (T_s = %g ms)', 1000*Ts), ...
+           'Estrada z_E', 'Location', 'southeast', 'Box', 'off', 'NumColumns', 2);
+    ax2 = nexttile(tl);
+    plot(ax2, t, FMFc/1000, 'Color', cMF, 'LineWidth', 1.6); hold(ax2, 'on'); grid(ax2, 'on');
+    plot(ax2, td, Fd/1000, 'k--', 'LineWidth', 1);
+    ylabel(ax2, 'F [kN]'); xlabel(ax2, 'Tempo [s]');
+    title(ax2, "Força do atuador (máx. " + virg(max(FMFc)/1000) + " kN)", 'FontWeight', 'normal');
+    legend(ax2, 'Contínuo', 'Discreto', 'Location', 'northwest', 'Box', 'off');
+    if guardarGraficos
+        guardarFigura(figArt, "TP_caso_artigo");
+    end
+
+    difDisc = max(abs(interp1(t, xMFc(:,1), td) - x(1,:).'));
+    fprintf('\n--- Caso do artigo ---\n');
+    fprintf('                    antes do degrau   depois do degrau\n');
+    fprintf('Malha aberta  zC:   %7.2f cm        %7.2f cm   (artigo: -13.8 / -8.8 cm)\n', ...
+            100*yMA(iAnt), 100*yMA(end));
+    fprintf('Malha fechada zC:   %7.2f cm        %7.2f cm   (equilíbrio: %.2f / %.2f cm)\n', ...
+            100*xMFc(iAnt,1), 100*xMFc(end,1), 100*EqF0(1), 100*EqF5(1));
+    fprintf('Força: %.2f a %.2f kN | diferença contínuo-discreto: %.3f mm\n', ...
+            min(FMFc)/1000, max(FMFc)/1000, 1000*difDisc);
+end
 
 %% Animações
 if ~exist("animar", "var")
@@ -159,31 +256,36 @@ if animar
     simul.t = t;
     simul.zE = zE;
     simul.u = u;
+    simul.x0 = zeros(4, 1);   % molas sem deformação (como no artigo): o carro cai
+                              % sob o próprio peso e ressalta antes de assentar
 
     gravar = true;     % false -> só mostra as animações, sem gravar vídeo
 
-    % Lombas e estradas rápidas duram dezenas de milissegundos: a 30 fps, em
-    % tempo real, a animação nem as mostraria. Por isso usa câmara lenta,
-    % a velocidade real do carro e só uma janela de 3 s.
-    if any(estrada.tipo == ["degrau", "suave"])
+    % Câmara lenta: lombas e estradas rápidas duram dezenas de milissegundos e,
+    % a 30 fps em tempo real, a animação nem as mostraria. A queda inicial
+    % (0 a tSobe - 0.5 s) corre sempre em tempo real; só a passagem pela
+    % perturbação é mostrada em câmara lenta.
+    if any(estrada.tipo == ["artigo", "degrau", "suave"])
         anim = struct("velocidadeVisual", 2, "velocidadeReproducao", 1);
     elseif estrada.tipo == "sinusoide" && estrada.v/estrada.comprimentoOnda < 3
-        % Onda lenta (ex.: ressonância da carroçaria): basta meia velocidade,
-        % mas mostra a janela toda para se ver a oscilação a crescer
-        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 0.5, ...
-                      "tInicio", estrada.tSobe - 0.5, "tFim", estrada.tDesce + 1.5);
+        % Onda lenta (ex.: ressonância da carroçaria): meia velocidade
+        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 1, ...
+                      "tLentoInicio", estrada.tSobe - 0.5, "tLentoFim", estrada.tDesce + 1.5, ...
+                      "velocidadeLenta", 0.5, "tFim", estrada.tDesce + 1.5);
     else
-        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 0.1, ...
-                      "tInicio", estrada.tSobe - 0.5, "tFim", estrada.tSobe + 2.5);
+        anim = struct("velocidadeVisual", estrada.v, "velocidadeReproducao", 1, ...
+                      "tLentoInicio", estrada.tSobe - 0.5, "tLentoFim", estrada.tSobe + 2.5, ...
+                      "velocidadeLenta", 0.1, "tFim", estrada.tSobe + 2.5);
     end
     anim.gravarVideo = gravar;
 
     % Mesma escala vertical nas duas animações, para se poderem comparar lado a
-    % lado. Calculada a partir da resposta passiva (a que se mexe mais na
-    % ressonância), a partir do equilíbrio estático, como em simularSistema.
-    Bma = B(:, [1 3]);
-    [~, ~, xEsc] = lsim(ss(A, Bma, eye(4), 0), u, t, -A \ (Bma * u(1, :).'));
-    desvMax = max(abs([xEsc(:,1) - xEsc(1,1); xEsc(:,2) - xEsc(1,2); zE - zE(1)]));
+    % lado. Calculada a partir da resposta passiva com a queda inicial (é a que
+    % se mexe mais), medida em relação ao equilíbrio estático.
+    Bma   = B(:, [1 3]);
+    xEqMA = -A \ (Bma * u(1, :).');
+    [~, ~, xEsc] = lsim(ss(A, Bma, eye(4), 0), u, t, simul.x0);
+    desvMax = max(abs([xEsc(:,1) - xEqMA(1); xEsc(:,2) - xEqMA(2); zE - zE(1)]));
     anim.escala = max(1, round(0.35 / max(desvMax, 1e-3)));
 
     % O nome do vídeo inclui o tipo de estrada: suspensao_MA_lombas.mp4, etc.
@@ -192,3 +294,7 @@ if animar
     anim.ficheiroVideo = "suspensao_MF_" + estrada.tipo + ".mp4";
     simularSistema(sys, simul, "fechada", K, anim);
 end
+% Os interruptores "animar" e "guardarGraficos" só valem para esta execução
+% (senão, depois de correr o gerarFiguras.m, ficavam a false no workspace
+% e o TP.m deixava de animar)
+clear animar guardarGraficos

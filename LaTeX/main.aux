@@ -8,6 +8,7 @@
 \providecommand\@newglossary[4]{}
 \@newglossary{main}{glg}{gls}{glo}
 \@newglossary{acronym}{alg}{acr}{acn}
+\ifx\qr@savematrix\@undefined\def\qr@savematrix{\begingroup\let\do\@makeother\dospecials\catcode`\{=1\catcode`\}=2\relax \qr@savematrix@int}\def\qr@savematrix@int#1#2#3#4{\endgroup}\fi
 \providecommand\@glsorder[1]{}
 \providecommand\@istfilename[1]{}
 \@istfilename{main.ist}
@@ -19,211 +20,223 @@
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \newlabel{ch:intro}{{1}{1}{Introdução}{chapter.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {1.1}Enquadramento e objetivos}{1}{section.1.1}\protected@file@percent }
-\newlabel{sec:enq-e-obj}{{1.1}{1}{Enquadramento e objetivos}{section.1.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {1.2}Fundamentos da suspensão ativa}{2}{section.1.2}\protected@file@percent }
-\newlabel{sec:fundamentos}{{1.2}{2}{Fundamentos da suspensão ativa}{section.1.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.2.1}Modelo de um quarto de veículo}{3}{subsection.1.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {1.3}Organização do relatório}{3}{section.1.3}\protected@file@percent }
-\newlabel{sec:organizacao}{{1.3}{3}{Organização do relatório}{section.1.3}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {2}Sistema em malha aberta}{4}{chapter.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1.1}Objetivos}{1}{section.1.1}\protected@file@percent }
+\newlabel{sec:enq-e-obj}{{1.1}{1}{Objetivos}{section.1.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.2}Organização do relatório}{2}{section.1.2}\protected@file@percent }
+\newlabel{sec:organizacao}{{1.2}{2}{Organização do relatório}{section.1.2}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {2}Sistema em malha aberta}{3}{chapter.2}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:malha_aberta}{{2}{4}{Sistema em malha aberta}{chapter.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Representação esquemática do modelo de suspensão de um quarto de veículo.}}{5}{figure.caption.5}\protected@file@percent }
+\newlabel{chap:malha_aberta}{{2}{3}{Sistema em malha aberta}{chapter.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Representação esquemática do modelo de suspensão de um quarto de veículo.}}{4}{figure.caption.5}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:quarto_veiculo}{{2.1}{5}{Representação esquemática do modelo de suspensão de um quarto de veículo}{figure.caption.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.1}Modelo físico}{5}{section.2.1}\protected@file@percent }
-\newlabel{sec:modelo_fisico}{{2.1}{5}{Modelo físico}{section.2.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Diagrama de corpo livre da carroçaria e da roda, com o sentido positivo para cima. Somando as forças em cada massa obtêm-se as equações do movimento, as mesmas que resultam das equações de Euler--Lagrange.}}{5}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:corpo-livre}{{2.2}{5}{Diagrama de corpo livre da carroçaria e da roda, com o sentido positivo para cima. Somando as forças em cada massa obtêm-se as equações do movimento, as mesmas que resultam das equações de Euler--Lagrange}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}Energias do sistema}{6}{subsection.2.1.1}\protected@file@percent }
-\newlabel{eq:energia_cinetica}{{2.1}{6}{Energias do sistema}{equation.2.1}{}}
-\newlabel{eq:energia_potencial}{{2.2}{6}{Energias do sistema}{equation.2.2}{}}
-\newlabel{eq:funcao_rayleigh}{{2.3}{6}{Energias do sistema}{equation.2.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}Equações do movimento}{6}{subsection.2.1.2}\protected@file@percent }
-\newlabel{eq:euler_lagrange}{{2.4}{6}{Equações do movimento}{equation.2.4}{}}
-\newlabel{eq:eq_mov_zc}{{2.6}{6}{Equações do movimento}{equation.2.6}{}}
-\newlabel{eq:eq_mov_zr}{{2.8}{7}{Equações do movimento}{equation.2.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.2}Modelação em espaço de estados}{7}{section.2.2}\protected@file@percent }
-\newlabel{sec:espaco_estados}{{2.2}{7}{Modelação em espaço de estados}{section.2.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2.1}Definição das variáveis de estado e entradas}{7}{subsection.2.2.1}\protected@file@percent }
-\newlabel{eq:def_estados}{{2.10}{7}{Definição das variáveis de estado e entradas}{equation.2.10}{}}
-\newlabel{eq:def_entradas_saida}{{2.11}{7}{Definição das variáveis de estado e entradas}{equation.2.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2.2}Dedução das equações de estado e matrizes}{8}{subsection.2.2.2}\protected@file@percent }
+\newlabel{fig:quarto_veiculo}{{2.1}{4}{Representação esquemática do modelo de suspensão de um quarto de veículo}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}Modelo físico}{4}{section.2.1}\protected@file@percent }
+\newlabel{sec:modelo_fisico}{{2.1}{4}{Modelo físico}{section.2.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Diagrama de corpo livre da carroçaria e da roda, com o sentido positivo para cima. Somando as forças em cada massa obtêm-se as equações do movimento, as mesmas que resultam das equações de Euler--Lagrange.}}{4}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:corpo-livre}{{2.2}{4}{Diagrama de corpo livre da carroçaria e da roda, com o sentido positivo para cima. Somando as forças em cada massa obtêm-se as equações do movimento, as mesmas que resultam das equações de Euler--Lagrange}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}Energias do sistema}{5}{subsection.2.1.1}\protected@file@percent }
+\newlabel{eq:energia_cinetica}{{2.1}{5}{Energias do sistema}{equation.2.1}{}}
+\newlabel{eq:energia_potencial}{{2.2}{5}{Energias do sistema}{equation.2.2}{}}
+\newlabel{eq:funcao_rayleigh}{{2.3}{5}{Energias do sistema}{equation.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}Equações do movimento}{5}{subsection.2.1.2}\protected@file@percent }
+\newlabel{eq:euler_lagrange}{{2.4}{5}{Equações do movimento}{equation.2.4}{}}
+\newlabel{eq:eq_mov_zc}{{2.6}{5}{Equações do movimento}{equation.2.6}{}}
+\newlabel{eq:eq_mov_zr}{{2.8}{6}{Equações do movimento}{equation.2.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Modelação em espaço de estados}{6}{section.2.2}\protected@file@percent }
+\newlabel{sec:espaco_estados}{{2.2}{6}{Modelação em espaço de estados}{section.2.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2.1}Definição das variáveis de estado e entradas}{6}{subsection.2.2.1}\protected@file@percent }
+\newlabel{eq:def_estados}{{2.10}{6}{Definição das variáveis de estado e entradas}{equation.2.10}{}}
+\newlabel{eq:def_entradas_saida}{{2.11}{6}{Definição das variáveis de estado e entradas}{equation.2.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2.2}Dedução das equações de estado e matrizes}{7}{subsection.2.2.2}\protected@file@percent }
 \newlabel{eq:espaco_estados_completo}{{2.16}{8}{Dedução das equações de estado e matrizes}{equation.2.16}{}}
-\newlabel{eq:saida_completa}{{2.17}{9}{Dedução das equações de estado e matrizes}{equation.2.17}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2.3}Matrizes numéricas}{9}{subsection.2.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2.3}Parâmetros do sistema e validação em regime estacionário}{9}{section.2.3}\protected@file@percent }
-\newlabel{sec:parametros_validacao}{{2.3}{9}{Parâmetros do sistema e validação em regime estacionário}{section.2.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}Parâmetros físicos e retificação do modelo de referência}{9}{subsection.2.3.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações.}}{10}{table.caption.7}\protected@file@percent }
-\newlabel{tab:parametros_suspensao}{{2.1}{10}{Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações}{table.caption.7}{}}
-\newlabel{eq:matrizes_numericas_val}{{2.19}{10}{Parâmetros físicos e retificação do modelo de referência}{equation.2.19}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}Cálculo analítico e validação do equilíbrio estático}{10}{subsection.2.3.2}\protected@file@percent }
-\newlabel{eq:equilibrio_matricial}{{2.20}{11}{Cálculo analítico e validação do equilíbrio estático}{equation.2.20}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces Diagrama de blocos do modelo em espaço de estados. As três entradas (força do atuador, estrada e gravidade) entram pelas matrizes $B_1$, $B_2$ e $B_3$; a saída é a posição da carroçaria $z_C$.}}{11}{figure.caption.8}\protected@file@percent }
-\newlabel{fig:blocos-espaco-estados}{{2.3}{11}{Diagrama de blocos do modelo em espaço de estados. As três entradas (força do atuador, estrada e gravidade) entram pelas matrizes $B_1$, $B_2$ e $B_3$; a saída é a posição da carroçaria $z_C$}{figure.caption.8}{}}
-\newlabel{eq:equilibrio_fisico}{{2.21}{11}{Cálculo analítico e validação do equilíbrio estático}{equation.2.21}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Validação das posições de equilíbrio estático em malha aberta ($F = 0\text  { N}$).}}{11}{table.caption.9}\protected@file@percent }
-\newlabel{tab:validacao_equilibrio}{{2.2}{11}{Validação das posições de equilíbrio estático em malha aberta ($F = 0\text { N}$)}{table.caption.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.4}Análise de polos e modos de vibração}{12}{section.2.4}\protected@file@percent }
-\newlabel{sec:polos-ma}{{2.4}{12}{Análise de polos e modos de vibração}{section.2.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2.3}{\ignorespaces Modos de vibração do sistema em malha aberta.}}{12}{table.caption.10}\protected@file@percent }
-\newlabel{tab:polos-ma}{{2.3}{12}{Modos de vibração do sistema em malha aberta}{table.caption.10}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.5}Simulação temporal em malha aberta}{13}{section.2.5}\protected@file@percent }
-\newlabel{sec:simulacao_ma}{{2.5}{13}{Simulação temporal em malha aberta}{section.2.5}{}}
-\newlabel{eq:sistema_ma_sim}{{2.23}{13}{Simulação temporal em malha aberta}{equation.2.23}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.1}Modelação dos perfis de excitação da estrada}{13}{subsection.2.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.2}Discussão dos resultados e limitações da suspensão passiva}{14}{subsection.2.5.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces Evolução temporal da posição vertical da carroçaria $z_C(t)$ em malha aberta para excitação em degrau de $5\text  { cm}$ ($t \in [5, 10]\text  { s}$).}}{14}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:resposta_ma_degrau}{{2.4}{14}{Evolução temporal da posição vertical da carroçaria $z_C(t)$ em malha aberta para excitação em degrau de $5\text { cm}$ ($t \in [5, 10]\text { s}$)}{figure.caption.11}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {3}Algoritmos de controlo e sistema em malha fechada}{16}{chapter.3}\protected@file@percent }
+\newlabel{eq:saida_completa}{{2.17}{8}{Dedução das equações de estado e matrizes}{equation.2.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Parâmetros do sistema e validação em regime estacionário}{8}{section.2.3}\protected@file@percent }
+\newlabel{sec:parametros_validacao}{{2.3}{8}{Parâmetros do sistema e validação em regime estacionário}{section.2.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.1}Parâmetros físicos e retificação do modelo de referência}{8}{subsection.2.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações.}}{9}{table.caption.7}\protected@file@percent }
+\newlabel{tab:parametros_suspensao}{{2.1}{9}{Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações}{table.caption.7}{}}
+\newlabel{eq:matrizes_numericas_val}{{2.18}{9}{Parâmetros físicos e retificação do modelo de referência}{equation.2.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3.2}Cálculo analítico e validação do equilíbrio estático}{9}{subsection.2.3.2}\protected@file@percent }
+\newlabel{eq:equilibrio_matricial}{{2.19}{9}{Cálculo analítico e validação do equilíbrio estático}{equation.2.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces Diagrama de blocos do modelo em espaço de estados. As três entradas (força do atuador, estrada e gravidade) entram pelas matrizes $B_1$, $B_2$ e $B_3$; a saída é a posição da carroçaria $z_C$.}}{10}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:blocos-espaco-estados}{{2.3}{10}{Diagrama de blocos do modelo em espaço de estados. As três entradas (força do atuador, estrada e gravidade) entram pelas matrizes $B_1$, $B_2$ e $B_3$; a saída é a posição da carroçaria $z_C$}{figure.caption.8}{}}
+\newlabel{eq:equilibrio_fisico}{{2.20}{10}{Cálculo analítico e validação do equilíbrio estático}{equation.2.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Validação das posições de equilíbrio estático em malha aberta ($F = 0\text  { N}$).}}{10}{table.caption.9}\protected@file@percent }
+\newlabel{tab:validacao_equilibrio}{{2.2}{10}{Validação das posições de equilíbrio estático em malha aberta ($F = 0\text { N}$)}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Análise de polos e modos de vibração}{11}{section.2.4}\protected@file@percent }
+\newlabel{sec:polos-ma}{{2.4}{11}{Análise de polos e modos de vibração}{section.2.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2.3}{\ignorespaces Modos de vibração do sistema em malha aberta.}}{11}{table.caption.10}\protected@file@percent }
+\newlabel{tab:polos-ma}{{2.3}{11}{Modos de vibração do sistema em malha aberta}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Algoritmos de controlo e sistema em malha fechada}{12}{chapter.3}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:malha_fechada}{{3}{16}{Algoritmos de controlo e sistema em malha fechada}{chapter.3}{}}
-\newlabel{eq:lei_controlo_mf}{{3.1}{16}{Algoritmos de controlo e sistema em malha fechada}{equation.3.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.1}Análise de controlabilidade}{17}{section.3.1}\protected@file@percent }
-\newlabel{sec:controlabilidade}{{3.1}{17}{Análise de controlabilidade}{section.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.1}Critério algébrico de Kalman}{17}{subsection.3.1.1}\protected@file@percent }
-\newlabel{eq:vetor_B2}{{3.2}{17}{Critério algébrico de Kalman}{equation.3.2}{}}
-\newlabel{eq:matriz_controlabilidade}{{3.3}{17}{Critério algébrico de Kalman}{equation.3.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.2}Cálculo numérico e interpretação física}{17}{subsection.3.1.2}\protected@file@percent }
-\newlabel{eq:mc_numerica}{{3.4}{17}{Cálculo numérico e interpretação física}{equation.3.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.2}Projeto do controlador contínuo por colocação de polos}{18}{section.3.2}\protected@file@percent }
-\newlabel{sec:colocacao_polos_continuo}{{3.2}{18}{Projeto do controlador contínuo por colocação de polos}{section.3.2}{}}
-\newlabel{eq:dinamica_mf_continua}{{3.5}{18}{Projeto do controlador contínuo por colocação de polos}{equation.3.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.1}Critério de seleção dos polos desejados}{18}{subsection.3.2.1}\protected@file@percent }
-\newlabel{eq:polos_desejados_s}{{3.6}{18}{Critério de seleção dos polos desejados}{equation.3.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Realimentação de estado. A força do atuador é calculada a partir dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos da malha fechada $A - B_1 K$.}}{19}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:realimentacao}{{3.1}{19}{Realimentação de estado. A força do atuador é calculada a partir dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos da malha fechada $A - B_1 K$}{figure.caption.12}{}}
-\newlabel{eq:polinomio_desejado}{{3.7}{19}{Critério de seleção dos polos desejados}{equation.3.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.2}Cálculo do vetor de ganhos pela fórmula de Ackermann}{19}{subsection.3.2.2}\protected@file@percent }
-\newlabel{eq:ackermann}{{3.8}{19}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.8}{}}
-\newlabel{eq:phi_A}{{3.9}{20}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.9}{}}
-\newlabel{eq:ganhos_K_continuo}{{3.10}{20}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.3}Interpretação física dos ganhos e verificação dos polos}{20}{subsection.3.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.3}Discretização e projeto do controlador digital}{20}{section.3.3}\protected@file@percent }
-\newlabel{sec:discretizacao_controlador}{{3.3}{20}{Discretização e projeto do controlador digital}{section.3.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Critério de seleção do período de amostragem ($T_s$)}{20}{subsection.3.3.1}\protected@file@percent }
-\newlabel{eq:constante_tempo_min}{{3.11}{21}{Critério de seleção do período de amostragem ($T_s$)}{equation.3.11}{}}
-\newlabel{eq:criterio_Ts}{{3.12}{21}{Critério de seleção do período de amostragem ($T_s$)}{equation.3.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}Discretização do modelo por retenção de ordem zero (ZOH)}{21}{subsection.3.3.2}\protected@file@percent }
-\newlabel{eq:espaco_estados_discreto}{{3.13}{21}{Discretização do modelo por retenção de ordem zero (ZOH)}{equation.3.13}{}}
-\newlabel{eq:matrizes_Ad_Bd}{{3.14}{21}{Discretização do modelo por retenção de ordem zero (ZOH)}{equation.3.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{21}{subsection.3.3.3}\protected@file@percent }
-\newlabel{eq:polos_desejados_z}{{3.15}{22}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.15}{}}
-\newlabel{eq:ganhos_Kd_discreto}{{3.16}{22}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.16}{}}
-\newlabel{eq:lei_controlo_discreta}{{3.17}{22}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.17}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3.4}Resumo}{22}{section.3.4}\protected@file@percent }
-\newlabel{sec:ik_resumo}{{3.4}{22}{Resumo}{section.3.4}{}}
-\newlabel{eq:ik_final}{{3.18}{23}{}{equation.3.18}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {4}Simulação e análise dos resultados}{25}{chapter.4}\protected@file@percent }
+\newlabel{chap:algoritmo}{{3}{12}{Algoritmos de controlo e sistema em malha fechada}{chapter.3}{}}
+\newlabel{eq:lei_controlo_mf}{{3.1}{12}{Algoritmos de controlo e sistema em malha fechada}{equation.3.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}Análise de controlabilidade}{13}{section.3.1}\protected@file@percent }
+\newlabel{sec:controlabilidade}{{3.1}{13}{Análise de controlabilidade}{section.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.1}Critério algébrico de Kalman}{13}{subsection.3.1.1}\protected@file@percent }
+\newlabel{eq:vetor_B2}{{3.2}{13}{Critério algébrico de Kalman}{equation.3.2}{}}
+\newlabel{eq:matriz_controlabilidade}{{3.3}{13}{Critério algébrico de Kalman}{equation.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.2}Cálculo numérico e interpretação física}{13}{subsection.3.1.2}\protected@file@percent }
+\newlabel{eq:mc_numerica}{{3.4}{13}{Cálculo numérico e interpretação física}{equation.3.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Projeto do controlador contínuo por colocação de polos}{14}{section.3.2}\protected@file@percent }
+\newlabel{sec:colocacao_polos_continuo}{{3.2}{14}{Projeto do controlador contínuo por colocação de polos}{section.3.2}{}}
+\newlabel{eq:dinamica_mf_continua}{{3.5}{14}{Projeto do controlador contínuo por colocação de polos}{equation.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.1}Critério de seleção dos polos desejados}{14}{subsection.3.2.1}\protected@file@percent }
+\newlabel{eq:polos_desejados_s}{{3.6}{14}{Critério de seleção dos polos desejados}{equation.3.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Realimentação de estado. A força do atuador é calculada a partir dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos da malha fechada $A - B_1 K$.}}{15}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:realimentacao}{{3.1}{15}{Realimentação de estado. A força do atuador é calculada a partir dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos da malha fechada $A - B_1 K$}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Mapa de polos do sistema em malha aberta no plano complexo. O polo mais próximo do eixo imaginário corresponde ao modo da carroçaria}}{15}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:ma_polos}{{3.2}{15}{Mapa de polos do sistema em malha aberta no plano complexo. O polo mais próximo do eixo imaginário corresponde ao modo da carroçaria}{figure.caption.12}{}}
+\newlabel{eq:polinomio_desejado}{{3.7}{16}{Critério de seleção dos polos desejados}{equation.3.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.2}Cálculo do vetor de ganhos pela fórmula de Ackermann}{16}{subsection.3.2.2}\protected@file@percent }
+\newlabel{eq:ackermann}{{3.8}{16}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.8}{}}
+\newlabel{eq:phi_A}{{3.9}{16}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.9}{}}
+\newlabel{eq:ganhos_K_continuo}{{3.10}{16}{Cálculo do vetor de ganhos pela fórmula de Ackermann}{equation.3.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.3}Interpretação física dos ganhos e verificação dos polos}{16}{subsection.3.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Discretização e projeto do controlador digital}{17}{section.3.3}\protected@file@percent }
+\newlabel{sec:discretizacao_controlador}{{3.3}{17}{Discretização e projeto do controlador digital}{section.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Critério de seleção do período de amostragem ($T_s$)}{17}{subsection.3.3.1}\protected@file@percent }
+\newlabel{eq:constante_tempo_min}{{3.11}{17}{Critério de seleção do período de amostragem ($T_s$)}{equation.3.11}{}}
+\newlabel{eq:criterio_Ts}{{3.12}{17}{Critério de seleção do período de amostragem ($T_s$)}{equation.3.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}Discretização do modelo por retenção de ordem zero (ZOH)}{17}{subsection.3.3.2}\protected@file@percent }
+\newlabel{eq:espaco_estados_discreto}{{3.13}{17}{Discretização do modelo por retenção de ordem zero (ZOH)}{equation.3.13}{}}
+\newlabel{eq:matrizes_Ad_Bd}{{3.14}{17}{Discretização do modelo por retenção de ordem zero (ZOH)}{equation.3.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{18}{subsection.3.3.3}\protected@file@percent }
+\newlabel{eq:polos_desejados_z}{{3.15}{18}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.15}{}}
+\newlabel{eq:ganhos_Kd_discreto}{{3.16}{18}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.16}{}}
+\newlabel{eq:lei_controlo_discreta}{{3.17}{18}{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{equation.3.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Síntese do algoritmo de controlo}{18}{section.3.4}\protected@file@percent }
+\newlabel{sec:resumo_algoritmo}{{3.4}{18}{Síntese do algoritmo de controlo}{section.3.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Síntese comparativa entre o controlador contínuo e o controlador discreto.}}{19}{table.caption.13}\protected@file@percent }
+\newlabel{tab:resumo_controladores}{{3.1}{19}{Síntese comparativa entre o controlador contínuo e o controlador discreto}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}Fluxo de execução do algoritmo em tempo discreto}{19}{subsection.3.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Simulação e análise dos resultados}{20}{chapter.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:simulacao}{{4}{25}{Simulação e análise dos resultados}{chapter.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.1}Condições de simulação}{25}{section.4.1}\protected@file@percent }
-\newlabel{sec:condicoes}{{4.1}{25}{Condições de simulação}{section.4.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Organização do código Matlab. As setas indicam que ficheiro chama qual; os retângulos a tracejado são os resultados gerados.}}{25}{figure.caption.13}\protected@file@percent }
-\newlabel{fig:codigo}{{4.1}{25}{Organização do código Matlab. As setas indicam que ficheiro chama qual; os retângulos a tracejado são os resultados gerados}{figure.caption.13}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Métricas de desempenho}{25}{subsection.4.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Perfis de estrada}{26}{subsection.4.1.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Perfis de estrada simulados.}}{26}{table.caption.14}\protected@file@percent }
-\newlabel{tab:perfis}{{4.1}{26}{Perfis de estrada simulados}{table.caption.14}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.2}Resposta ao degrau: malha aberta e malha fechada}{26}{section.4.2}\protected@file@percent }
-\newlabel{sec:degrau}{{4.2}{26}{Resposta ao degrau: malha aberta e malha fechada}{section.4.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Lomba de 50~mm entre os 5 e os 10~s. Em malha fechada a carroçaria segue a estrada sem oscilar, estabilizando 2,5~mm abaixo (erro em regime por falta de ação integral); a força do atuador atinge cerca de 7~kN no impacto.}}{27}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:degrau}{{4.2}{27}{Lomba de 50~mm entre os 5 e os 10~s. Em malha fechada a carroçaria segue a estrada sem oscilar, estabilizando 2,5~mm abaixo (erro em regime por falta de ação integral); a força do atuador atinge cerca de 7~kN no impacto}{figure.caption.15}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.3}Ressonância da carroçaria}{27}{section.4.3}\protected@file@percent }
-\newlabel{sec:ressonancia}{{4.3}{27}{Ressonância da carroçaria}{section.4.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Estrada ondulada com 1~cm de amplitude a 1,35~Hz (ressonância da carroçaria). A carroçaria passiva chega a cerca de $\pm 60$~mm, seis vezes a estrada; com o controlador fica perto da amplitude da estrada, com uma força que varia apenas entre 2,3 e 2,7~kN.}}{28}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:ressonancia}{{4.3}{28}{Estrada ondulada com 1~cm de amplitude a 1,35~Hz (ressonância da carroçaria). A carroçaria passiva chega a cerca de $\pm 60$~mm, seis vezes a estrada; com o controlador fica perto da amplitude da estrada, com uma força que varia apenas entre 2,3 e 2,7~kN}{figure.caption.16}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.4}Excitações rápidas}{28}{section.4.4}\protected@file@percent }
-\newlabel{sec:rapidas}{{4.4}{28}{Excitações rápidas}{section.4.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Cinco lombas curtas (2~cm de altura, 30~cm de comprimento, a 36~km/h). O controlador reduz o curso da suspensão, mas os picos de aceleração da carroçaria são cerca de três vezes maiores do que na suspensão passiva.}}{29}{figure.caption.17}\protected@file@percent }
-\newlabel{fig:lombas}{{4.4}{29}{Cinco lombas curtas (2~cm de altura, 30~cm de comprimento, a 36~km/h). O controlador reduz o curso da suspensão, mas os picos de aceleração da carroçaria são cerca de três vezes maiores do que na suspensão passiva}{figure.caption.17}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.5}Síntese do desempenho}{29}{section.4.5}\protected@file@percent }
-\newlabel{sec:sintese}{{4.5}{29}{Síntese do desempenho}{section.4.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s.}}{30}{table.caption.18}\protected@file@percent }
-\newlabel{tab:metricas}{{4.2}{30}{Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s}{table.caption.18}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Aceleração RMS da carroçaria por tipo de estrada. O controlador por colocação de polos melhora o conforto em excitações lentas (ressonância da carroçaria: de 2,46 para 0,50~m/s$^2$) e piora-o em excitações rápidas (lombas curtas e onda a 11,6~Hz).}}{30}{figure.caption.19}\protected@file@percent }
-\newlabel{fig:conforto}{{4.5}{30}{Aceleração RMS da carroçaria por tipo de estrada. O controlador por colocação de polos melhora o conforto em excitações lentas (ressonância da carroçaria: de 2,46 para 0,50~m/s$^2$) e piora-o em excitações rápidas (lombas curtas e onda a 11,6~Hz)}{figure.caption.19}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.6}Testes com diferentes parâmetros}{30}{section.4.6}\protected@file@percent }
-\newlabel{sec:parametros}{{4.6}{30}{Testes com diferentes parâmetros}{section.4.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.1}Parâmetros do modelo: massa da carroçaria}{30}{subsection.4.6.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces Robustez à massa da carroçaria (de 250 a 450~kg), com $K$ projetado para 290~kg, numa rampa de 50~mm em 0,2~s. A resposta da carroçaria quase não se altera (pico de 47,5 a 49,4~mm); a força máxima sobe de 3,1 para 5,1~kN, sobretudo para suportar o peso adicional.}}{31}{figure.caption.20}\protected@file@percent }
-\newlabel{fig:robustez-massa}{{4.6}{31}{Robustez à massa da carroçaria (de 250 a 450~kg), com $K$ projetado para 290~kg, numa rampa de 50~mm em 0,2~s. A resposta da carroçaria quase não se altera (pico de 47,5 a 49,4~mm); a força máxima sobe de 3,1 para 5,1~kN, sobretudo para suportar o peso adicional}{figure.caption.20}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.2}Parâmetros do controlador: polos e período de amostragem}{31}{subsection.4.6.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Efeito dos parâmetros do controlador (degrau de 50~mm na estrada).}}{31}{table.caption.21}\protected@file@percent }
-\newlabel{tab:param-controlo}{{4.3}{31}{Efeito dos parâmetros do controlador (degrau de 50~mm na estrada)}{table.caption.21}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.7}Animação do sistema}{32}{section.4.7}\protected@file@percent }
-\newlabel{sec:animacao}{{4.7}{32}{Animação do sistema}{section.4.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.7}{\ignorespaces Animação na ressonância da carroçaria (onda de 1~cm a 1,35~Hz), no mesmo instante: à esquerda a suspensão passiva, à direita a suspensão ativa.}}{32}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:animacao}{{4.7}{32}{Animação na ressonância da carroçaria (onda de 1~cm a 1,35~Hz), no mesmo instante: à esquerda a suspensão passiva, à direita a suspensão ativa}{figure.caption.22}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.8}Comparação com o artigo base}{32}{section.4.8}\protected@file@percent }
-\newlabel{sec:comparacao-artigo}{{4.8}{32}{Comparação com o artigo base}{section.4.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Comparação com o artigo base.}}{33}{table.caption.23}\protected@file@percent }
-\newlabel{tab:comparacao-artigo}{{4.4}{33}{Comparação com o artigo base}{table.caption.23}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.9}Discussão e limitações}{33}{section.4.9}\protected@file@percent }
-\newlabel{sec:discussao}{{4.9}{33}{Discussão e limitações}{section.4.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.9.1}Compromisso entre conforto e curso da suspensão}{33}{subsection.4.9.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.9.2}Ausência de ação integral}{33}{subsection.4.9.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.9.3}Esforço do atuador}{34}{subsection.4.9.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.9.4}Limitações do modelo}{34}{subsection.4.9.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {5}Live script}{35}{chapter.5}\protected@file@percent }
+\newlabel{chap:simulacao}{{4}{20}{Simulação e análise dos resultados}{chapter.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Organização do código Matlab. As setas indicam que ficheiro chama qual; os retângulos a tracejado são os resultados gerados.}}{20}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:codigo}{{4.1}{20}{Organização do código Matlab. As setas indicam que ficheiro chama qual; os retângulos a tracejado são os resultados gerados}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Simulação temporal em malha aberta}{20}{section.4.1}\protected@file@percent }
+\newlabel{sec:simulacao_ma}{{4.1}{20}{Simulação temporal em malha aberta}{section.4.1}{}}
+\newlabel{eq:sistema_ma_sim}{{4.1}{20}{Simulação temporal em malha aberta}{equation.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Modelação dos perfis de excitação da estrada}{20}{subsection.4.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Discussão dos resultados e limitações da suspensão passiva}{22}{subsection.4.1.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Evolução temporal da posição vertical da carroçaria $z_C(t)$ em malha aberta para excitação em degrau de $5\text  { cm}$ ($t \in [5, 10]\text  { s}$).}}{22}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:resposta_ma_degrau}{{4.2}{22}{Evolução temporal da posição vertical da carroçaria $z_C(t)$ em malha aberta para excitação em degrau de $5\text { cm}$ ($t \in [5, 10]\text { s}$)}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Condições de simulação}{23}{section.4.2}\protected@file@percent }
+\newlabel{sec:condicoes}{{4.2}{23}{Condições de simulação}{section.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Métricas de desempenho}{23}{subsection.4.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Perfis de estrada}{23}{subsection.4.2.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Perfis de estrada simulados.}}{24}{table.caption.16}\protected@file@percent }
+\newlabel{tab:perfis}{{4.1}{24}{Perfis de estrada simulados}{table.caption.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Resposta ao degrau: malha aberta e malha fechada}{24}{section.4.3}\protected@file@percent }
+\newlabel{sec:degrau}{{4.3}{24}{Resposta ao degrau: malha aberta e malha fechada}{section.4.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Lomba de 50~mm entre os 5 e os 10~s. Em malha fechada a carroçaria segue a estrada sem oscilar, estabilizando 2,5~mm abaixo (erro em regime por falta de ação integral); a força do atuador atinge cerca de 7~kN no impacto.}}{25}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:degrau}{{4.3}{25}{Lomba de 50~mm entre os 5 e os 10~s. Em malha fechada a carroçaria segue a estrada sem oscilar, estabilizando 2,5~mm abaixo (erro em regime por falta de ação integral); a força do atuador atinge cerca de 7~kN no impacto}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Ressonância da carroçaria}{25}{section.4.4}\protected@file@percent }
+\newlabel{sec:ressonancia}{{4.4}{25}{Ressonância da carroçaria}{section.4.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Estrada ondulada com 1~cm de amplitude a 1,35~Hz (ressonância da carroçaria). A carroçaria passiva chega a cerca de $\pm 60$~mm, seis vezes a estrada; com o controlador fica perto da amplitude da estrada, com uma força que varia apenas entre 2,3 e 2,7~kN.}}{26}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:ressonancia}{{4.4}{26}{Estrada ondulada com 1~cm de amplitude a 1,35~Hz (ressonância da carroçaria). A carroçaria passiva chega a cerca de $\pm 60$~mm, seis vezes a estrada; com o controlador fica perto da amplitude da estrada, com uma força que varia apenas entre 2,3 e 2,7~kN}{figure.caption.18}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Excitações rápidas}{26}{section.4.5}\protected@file@percent }
+\newlabel{sec:rapidas}{{4.5}{26}{Excitações rápidas}{section.4.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Cinco lombas curtas (2~cm de altura, 30~cm de comprimento, a 36~km/h). O controlador reduz o curso da suspensão, mas os picos de aceleração da carroçaria são cerca de três vezes maiores do que na suspensão passiva.}}{27}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:lombas}{{4.5}{27}{Cinco lombas curtas (2~cm de altura, 30~cm de comprimento, a 36~km/h). O controlador reduz o curso da suspensão, mas os picos de aceleração da carroçaria são cerca de três vezes maiores do que na suspensão passiva}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.6}Síntese do desempenho}{27}{section.4.6}\protected@file@percent }
+\newlabel{sec:sintese}{{4.6}{27}{Síntese do desempenho}{section.4.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s.}}{28}{table.caption.20}\protected@file@percent }
+\newlabel{tab:metricas}{{4.2}{28}{Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s}{table.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces Aceleração RMS da carroçaria por tipo de estrada. O controlador por colocação de polos melhora o conforto em excitações lentas (ressonância da carroçaria: de 2,46 para 0,50~m/s$^2$) e piora-o em excitações rápidas (lombas curtas e onda a 11,6~Hz).}}{28}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:conforto}{{4.6}{28}{Aceleração RMS da carroçaria por tipo de estrada. O controlador por colocação de polos melhora o conforto em excitações lentas (ressonância da carroçaria: de 2,46 para 0,50~m/s$^2$) e piora-o em excitações rápidas (lombas curtas e onda a 11,6~Hz)}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.7}Testes com diferentes parâmetros}{28}{section.4.7}\protected@file@percent }
+\newlabel{sec:parametros}{{4.7}{28}{Testes com diferentes parâmetros}{section.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7.1}Parâmetros do modelo: massa da carroçaria}{28}{subsection.4.7.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.7}{\ignorespaces Robustez à massa da carroçaria (de 250 a 450~kg), com $K$ projetado para 290~kg, numa rampa de 50~mm em 0,2~s. A resposta da carroçaria quase não se altera (pico de 47,5 a 49,4~mm); a força máxima sobe de 3,1 para 5,1~kN, sobretudo para suportar o peso adicional.}}{29}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:robustez-massa}{{4.7}{29}{Robustez à massa da carroçaria (de 250 a 450~kg), com $K$ projetado para 290~kg, numa rampa de 50~mm em 0,2~s. A resposta da carroçaria quase não se altera (pico de 47,5 a 49,4~mm); a força máxima sobe de 3,1 para 5,1~kN, sobretudo para suportar o peso adicional}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7.2}Parâmetros do controlador: polos e período de amostragem}{29}{subsection.4.7.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Efeito dos parâmetros do controlador (degrau de 50~mm na estrada).}}{29}{table.caption.23}\protected@file@percent }
+\newlabel{tab:param-controlo}{{4.3}{29}{Efeito dos parâmetros do controlador (degrau de 50~mm na estrada)}{table.caption.23}{}}
+\citation{weber2019}
+\@writefile{toc}{\contentsline {section}{\numberline {4.8}Animações da suspensão}{30}{section.4.8}\protected@file@percent }
+\newlabel{sec:animacao}{{4.8}{30}{Animações da suspensão}{section.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8.1}Funcionamento}{30}{subsection.4.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8.2}Resultados observados}{31}{subsection.4.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ressalto inicial.}{31}{subsection.4.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Caso do artigo.}{31}{subsection.4.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ressonância da carroçaria.}{31}{figure.caption.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lombas curtas.}{31}{figure.caption.25}\protected@file@percent }
+\qr@savematrix{https://LIGACAO_A_INSERIR/artigo}{3}{3}{1111111000001010000000111111110000010010111111101001000001101110101100000001100010111011011101001110011011000101110110111010101100101011001011101100000101001110111110010000011111111010101010101010111111100000000001001000100000000000010010101101010001001101101001111010110011010100001011001101101110101010011100110001101011111010110110011111100010111100001110010110100010010110101010100010011100011001010110100110111100100111100110100011001100001100101110011010100111111010001011110100110010000110001001111110000101001110010000011110000101000000001100100111001110100100111000101011110010110101110110011111111000000000010001000111110001010011111110011000010100101010001100000100010100001111000110001011101011100011010111111001110111010000110111010000100001101110100100101101011100001111000001010000100011101010101111111110010000000000110010110}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.8}{\ignorespaces Caso do artigo: molas sem deformação em $t=0$ e degrau permanente de 5~cm aos 10~s. Posição da carroçaria (em cima) e força do atuador (em baixo).}}{32}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:anim-artigo}{{4.8}{32}{Caso do artigo: molas sem deformação em $t=0$ e degrau permanente de 5~cm aos 10~s. Posição da carroçaria (em cima) e força do atuador (em baixo)}{figure.caption.24}{}}
+\qr@savematrix{https://LIGACAO_A_INSERIR/sinusoide}{3}{0}{1111111000100010000000111111110000010001100001000101000001101110100101101101101010111011011101001000100011100101110110111010001010000111001011101100000101111000110010010000011111111010101010101010111111100000000000111010111000000000100101101111001011001101000001001110001011100111111000100111000010101111100111100111110011101010010110110000010001100011111110110010111111101101101111001111011100000111000000101010111000011000001010011111100100110100001011100000101001010110101111010100110010010011111001011011010110101010011011001100101010011001011001100010100010000100111100110011101010110111000110011111101000000000010010010100010001011111111110000010001011101010010100000101110001000101000111011011101001010000010011111000110111010100010000001001101110101110100010011000000110111011000001001110101110100110001011111110101000101100111101110}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.9}{\ignorespaces Estrada ondulada de 7,4~m a 10~m/s (1,35~Hz, ressonância da carroçaria) entre os 5 e os 10~s: a oscilação passiva cresce de ciclo para ciclo, a ativa mantém-se pequena.}}{33}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:anim-sinusoide}{{4.9}{33}{Estrada ondulada de 7,4~m a 10~m/s (1,35~Hz, ressonância da carroçaria) entre os 5 e os 10~s: a oscilação passiva cresce de ciclo para ciclo, a ativa mantém-se pequena}{figure.caption.25}{}}
+\qr@savematrix{https://LIGACAO_A_INSERIR/lombas}{3}{3}{1111111001011010111000111111110000010110001111101101000001101110100100110110011010111011011101010101001000110101110110111010111000111010001011101100000100010110100001010000011111111010101010101010111111100000000110110011001100000000010111101011110101000110110101000100110001100001101111101011010111100010100110011011000111011011010110101011000110011101111111110110010011100111001010100000010100111001010110110101101011010110010111010010010000011111010100000001111101100011010101000001100111010111111010110000011110010101001111011000001011001110000010111110100001111010000111010100110100101010111100011111110110000000011101000001010001110111111110011010111010101010100100000101000011101111000110101011101010111000000111111000010111010100010011010000100001101110100101111100101101111111000001011011110100110001110111111110000101010101100111100}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.10}{\ignorespaces Cinco lombas curtas de 2~cm (30~ms cada), a partir dos 5~s: a carroçaria quase não se mexe, mas a força do atuador tem um pico a cada lomba.}}{34}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:anim-lombas}{{4.10}{34}{Cinco lombas curtas de 2~cm (30~ms cada), a partir dos 5~s: a carroçaria quase não se mexe, mas a força do atuador tem um pico a cada lomba}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outros perfis.}{34}{figure.caption.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8.3}Conclusões das animações}{34}{subsection.4.8.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Vídeos das animações (cada ligação contém o par passiva/ativa).}}{35}{table.caption.27}\protected@file@percent }
+\newlabel{tab:videos}{{4.4}{35}{Vídeos das animações (cada ligação contém o par passiva/ativa)}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.9}Comparação com o artigo base}{35}{section.4.9}\protected@file@percent }
+\newlabel{sec:comparacao-artigo}{{4.9}{35}{Comparação com o artigo base}{section.4.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces Comparação com o artigo base.}}{36}{table.caption.28}\protected@file@percent }
+\newlabel{tab:comparacao-artigo}{{4.5}{36}{Comparação com o artigo base}{table.caption.28}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.10}Discussão e limitações}{36}{section.4.10}\protected@file@percent }
+\newlabel{sec:discussao}{{4.10}{36}{Discussão e limitações}{section.4.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10.1}Compromisso entre conforto e curso da suspensão}{36}{subsection.4.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10.2}Ausência de ação integral}{36}{subsection.4.10.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10.3}Esforço do atuador}{37}{subsection.4.10.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10.4}Limitações do modelo}{37}{subsection.4.10.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Live script}{38}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:livescript}{{5}{35}{Live script}{chapter.5}{}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Utilização do Copilot e análise crítica}{42}{chapter.6}\protected@file@percent }
+\newlabel{chap:livescript}{{5}{38}{Live script}{chapter.5}{}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Utilização do Copilot e análise crítica}{48}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:copilot}{{6}{42}{Utilização do Copilot e análise crítica}{chapter.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Resumo das interações}{42}{section.6.1}\protected@file@percent }
-\newlabel{sec:resumo-interacoes}{{6.1}{42}{Resumo das interações}{section.6.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Resumo das interações com o Copilot.}}{42}{table.caption.24}\protected@file@percent }
-\newlabel{tab:resumo-copilot}{{6.1}{42}{Resumo das interações com o Copilot}{table.caption.24}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Interações detalhadas}{43}{section.6.2}\protected@file@percent }
-\newlabel{sec:interacoes}{{6.2}{43}{Interações detalhadas}{section.6.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Interação 1 --- Erro na tabela de polos}{43}{subsection.6.2.1}\protected@file@percent }
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.1}{\ignorespaces Código e erro enviados ao Copilot (interação 1).}}{43}{lstlisting.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Interação 2 --- Função de simulação}{43}{subsection.6.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Interação 3 --- Receber o modelo como argumento}{44}{subsection.6.2.3}\protected@file@percent }
-\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.2}{\ignorespaces Verificações desfasadas geradas na interação 3.}}{44}{lstlisting.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.4}Interação 4 --- Simulação simples do sistema}{45}{subsection.6.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.5}Interação 5 --- Erro ``\emph  {Reference to a cleared variable}''}{45}{subsection.6.2.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.6}Interação 6 --- Animação do sistema}{45}{subsection.6.2.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.7}Interação 7 --- Animação repetida e eixo instável}{46}{subsection.6.2.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.8}Interação 8 --- Animação salta para os 30~s}{46}{subsection.6.2.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Melhoramento final da animação}{47}{section.6.3}\protected@file@percent }
-\newlabel{sec:melhoramento-animacao}{{6.3}{47}{Melhoramento final da animação}{section.6.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Comparação entre a animação gerada pelo Copilot e a versão final.}}{47}{table.caption.25}\protected@file@percent }
-\newlabel{tab:animacao-comparacao}{{6.2}{47}{Comparação entre a animação gerada pelo Copilot e a versão final}{table.caption.25}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Utilização de outras ferramentas de IA}{47}{section.6.4}\protected@file@percent }
-\newlabel{sec:outras-ia}{{6.4}{47}{Utilização de outras ferramentas de IA}{section.6.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Erros detetados na revisão do código.}}{48}{table.caption.26}\protected@file@percent }
-\newlabel{tab:erros-detetados}{{6.3}{48}{Erros detetados na revisão do código}{table.caption.26}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.5}Reflexão final}{48}{section.6.5}\protected@file@percent }
-\newlabel{sec:reflexao-ia}{{6.5}{48}{Reflexão final}{section.6.5}{}}
-\@writefile{toc}{\contentsline {subsubsection}{O que o Copilot ajudou a acelerar}{48}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Onde falhou}{48}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Como o grupo corrigiu e melhorou a solução}{49}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{O papel da IA na engenharia de controlo}{49}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Riscos de dependência crítica}{49}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Conclusão}{50}{chapter.7}\protected@file@percent }
+\newlabel{chap:copilot}{{6}{48}{Utilização do Copilot e análise crítica}{chapter.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Resumo das interações}{48}{section.6.1}\protected@file@percent }
+\newlabel{sec:resumo-interacoes}{{6.1}{48}{Resumo das interações}{section.6.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Resumo das interações com o Copilot.}}{48}{table.caption.29}\protected@file@percent }
+\newlabel{tab:resumo-copilot}{{6.1}{48}{Resumo das interações com o Copilot}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Interações detalhadas}{49}{section.6.2}\protected@file@percent }
+\newlabel{sec:interacoes}{{6.2}{49}{Interações detalhadas}{section.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Interação 1 --- Erro na tabela de polos}{49}{subsection.6.2.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.1}{\ignorespaces Código e erro enviados ao Copilot (interação 1).}}{49}{lstlisting.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Interação 2 --- Função de simulação}{49}{subsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Interação 3 --- Receber o modelo como argumento}{50}{subsection.6.2.3}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {6.2}{\ignorespaces Verificações desfasadas geradas na interação 3.}}{50}{lstlisting.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.4}Interação 4 --- Simulação simples do sistema}{51}{subsection.6.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.5}Interação 5 --- Erro ``\emph  {Reference to a cleared variable}''}{51}{subsection.6.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.6}Interação 6 --- Animação do sistema}{51}{subsection.6.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.7}Interação 7 --- Animação repetida e eixo instável}{52}{subsection.6.2.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.8}Interação 8 --- Animação salta para os 30~s}{52}{subsection.6.2.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Melhoramento final da animação}{53}{section.6.3}\protected@file@percent }
+\newlabel{sec:melhoramento-animacao}{{6.3}{53}{Melhoramento final da animação}{section.6.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Comparação entre a animação gerada pelo Copilot e a versão final.}}{53}{table.caption.30}\protected@file@percent }
+\newlabel{tab:animacao-comparacao}{{6.2}{53}{Comparação entre a animação gerada pelo Copilot e a versão final}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Utilização de outras ferramentas de IA}{53}{section.6.4}\protected@file@percent }
+\newlabel{sec:outras-ia}{{6.4}{53}{Utilização de outras ferramentas de IA}{section.6.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Erros detetados na revisão do código.}}{54}{table.caption.31}\protected@file@percent }
+\newlabel{tab:erros-detetados}{{6.3}{54}{Erros detetados na revisão do código}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}Reflexão final}{54}{section.6.5}\protected@file@percent }
+\newlabel{sec:reflexao-ia}{{6.5}{54}{Reflexão final}{section.6.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{O que o Copilot ajudou a acelerar}{54}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Onde falhou}{54}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Como o grupo corrigiu e melhorou a solução}{55}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{O papel da IA na engenharia de controlo}{55}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Riscos de dependência crítica}{55}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Conclusão}{56}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:conclusao}{{7}{50}{Conclusão}{chapter.7}{}}
-\@writefile{toc}{\contentsline {chapter}{Contribuição de cada elemento}{52}{chapter*.27}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Contribuição de cada elemento do grupo.}}{52}{table.caption.28}\protected@file@percent }
-\newlabel{tab:contribuicao}{{7.1}{52}{Contribuição de cada elemento do grupo}{table.caption.28}{}}
-\bibcite{bicho_2dof}{{1}{}{{}}{{}}}
-\bibcite{bicho_3dof}{{2}{}{{}}{{}}}
-\bibcite{louro_coppelia}{{3}{}{{}}{{}}}
-\bibcite{louro_matlab}{{4}{}{{}}{{}}}
-\bibcite{louro_codigo}{{5}{}{{}}{{}}}
-\bibcite{coppelia_zmq}{{6}{}{{}}{{}}}
-\bibcite{elephant}{{7}{}{{}}{{}}}
-\bibcite{coppelia_manual}{{8}{}{{}}{{}}}
-\bibcite{matlab}{{9}{}{{}}{{}}}
+\newlabel{chap:conclusao}{{7}{56}{Conclusão}{chapter.7}{}}
+\bibcite{weber2019}{{1}{}{{}}{{}}}
+\bibcite{soares_polos}{{2}{}{{}}{{}}}
+\bibcite{oh_lab5}{{3}{}{{}}{{}}}
+\bibcite{matlab}{{4}{}{{}}{{}}}
+\bibcite{uminhoia}{{5}{}{{}}{{}}}
+\bibcite{uminhoetica}{{6}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\gdef \@abspage@last{59}
+\gdef \@abspage@last{64}

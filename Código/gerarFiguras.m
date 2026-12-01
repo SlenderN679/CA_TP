@@ -5,14 +5,20 @@
 % (vetorial, para o LaTeX) e em PNG (para os slides). No fim imprime os
 % valores citados no texto do relatório.
 %
-% Uso: na pasta do projeto (com TP.m, perfilEstrada.m, simularSistema.m e
-% exemploSimulacao.m), correr   gerarFiguras
+% Uso: na pasta do projeto (com TP.m, perfilEstrada.m, simularSistema.m,
+% exemploSimulacao.m e guardarFigura.m), correr   gerarFiguras
+%
+% Formato para impressão: PDF vetorial, fundo branco, tamanho real em cm
+% (16 cm = largura do texto numa página A4) e cores que continuam
+% distinguíveis impressas a preto e branco (o azul é escuro e o laranja
+% claro, e as linhas têm estilos diferentes).
 % Requer: Control System Toolbox e Matlab R2020a ou mais recente.
 %
 % No LaTeX:  \includegraphics[width=\textwidth]{img/fig_4_1_degrau.pdf}
 
 clear; close all;
 animar = false;          % o TP.m salta as animações
+guardarGraficos = false; % ... e não guarda os seus próprios gráficos
 TP;                      % cria A, B, K, p, Eq0, Eq5, estrada, t, dt, mc, mr, ...
 close all;               % fecha as figuras do próprio TP.m
 
@@ -20,8 +26,8 @@ pasta = "img";
 if ~isfolder(pasta), mkdir(pasta); end
 
 % ---------------------------------------------------------------- estilo
-cMA  = [0.145 0.490 0.878];   % passiva  (#257DE0)
-cMF  = [0.957 0.447 0.188];   % ativa    (#F47230)
+cMA  = [0.12 0.35 0.70];      % passiva  (azul escuro: ~32 % de cinzento)
+cMF  = [0.957 0.447 0.188];   % ativa    (laranja: ~57 % de cinzento)
 c3   = [0.000 0.722 0.580];   % 3.ª série (#00B894)
 c4   = [0.416 0.298 0.886];   % 4.ª série (#6A4CE2)
 cEst = [0.40 0.40 0.40];      % estrada / referências
@@ -33,8 +39,9 @@ L = 16;                        % largura das figuras [cm] (~ largura do texto)
 % ------------------------------------------------- dados vindos do TP.m
 p0   = struct("mc", mc, "mr", mr, "ks", ks, "kp", kp, "bs", bs, "bp", bp, "g", g);
 pArt = p;                % polos desejados do TP.m
-t15  = t;                % vetor de tempo do TP.m (0 a tFim, passo dt)
+t15  = (0:dt:15)';       % 15 s (os perfis de estrada do cap. 4)
 est  = estrada;          % perfil de estrada do TP.m (o tipo é mudado em cada figura)
+est.tSobe = 5;  est.tDesce = 10;  est.altura = 0.05;   % mesmo que o TP.m esteja no caso "artigo"
 
 %% ===================== Capítulo 2 =====================
 % Fig. 2.1 - validação da malha aberta (a partir das molas sem deformação)
@@ -151,6 +158,54 @@ legend(ax1, ["Passiva", nomes], "Location", "southoutside", "NumColumns", 2, "Bo
 guardar(fig, pasta, "fig_3_3_escolha_polos");
 
 %% ===================== Capítulo 4 =====================
+% Fig. 4.0 - caso do artigo: molas sem deformação em t = 0, degrau
+% permanente de 5 cm aos 10 s, 20 s de simulação; malha aberta, malha
+% fechada contínua (K) e discreta (Kd, Ts do TP.m)
+t20  = (0:dt:20)';
+zEa  = 0.05 * (t20 >= 10);
+Bs   = B(:, [1 3]);
+ua   = [zEa ones(size(t20))];
+[~, ~, xA] = lsim(ss(A, Bs, eye(4), 0), ua, t20);              % malha aberta
+Acl  = A - B(:,2)*K;
+[~, ~, xF] = lsim(ss(Acl, Bs, eye(4), 0), ua, t20);            % MF contínua
+FF   = -xF*K.';
+sd   = c2d(ss(A, B, eye(4), 0), Ts, "zoh");                    % MF discreta
+KdA  = acker(sd.A, sd.B(:,2), exp(pArt*Ts));
+tdA  = (0:Ts:20)';
+udA  = interp1(t20, ua, tdA, "previous");
+xD   = zeros(4, numel(tdA));  FD = zeros(numel(tdA), 1);
+for k = 1:numel(tdA)
+    FD(k) = -KdA*xD(:,k);
+    if k < numel(tdA)
+        xD(:,k+1) = sd.A*xD(:,k) + sd.B(:,2)*FD(k) + sd.B(:,[1 3])*udA(k,:).';
+    end
+end
+fig = novaFigura(L, 11);
+tl = tiledlayout(fig, 2, 1, "TileSpacing", "compact", "Padding", "compact");
+ax = nexttile(tl); hold(ax, "on");
+plot(ax, t20, 100*xA(:,1), "Color", cMA);
+plot(ax, t20, 100*xF(:,1), "Color", cMF, "LineWidth", 1.6);
+plot(ax, tdA, 100*xD(1,:), "k--", "LineWidth", 0.9);
+plot(ax, t20, 100*zEa, ":", "Color", cEst, "LineWidth", 1.1);
+yline(ax, 100*eq0(1), "--", "artigo: −13,8 cm", "Color", cEst, "LineWidth", 0.7, ...
+      "LabelHorizontalAlignment", "right", "HandleVisibility", "off");
+yline(ax, 100*eq5(1), "--", "artigo: −8,8 cm", "Color", cEst, "LineWidth", 0.7, ...
+      "LabelHorizontalAlignment", "right", "HandleVisibility", "off");
+xlim(ax, [0 20]); ylim(ax, [-27 8]); xticklabels(ax, {});
+ylabel(ax, "Posição z_C [cm]");
+legend(ax, ["Passiva", "Ativa, contínua (K)", "Ativa, discreta (K_d, T_s = " + num(1000*Ts,0) + " ms)", ...
+            "Estrada z_E"], "Location", "southeast", "NumColumns", 2, "Box", "off");
+ax = nexttile(tl); hold(ax, "on");
+plot(ax, t20, FF/1000, "Color", cMF, "LineWidth", 1.6);
+plot(ax, tdA, FD/1000, "k--", "LineWidth", 0.9);
+xlim(ax, [0 20]);
+xlabel(ax, "Tempo [s]"); ylabel(ax, "Força F [kN]");
+legend(ax, ["Contínua", "Discreta"], "Location", "northwest", "Box", "off");
+guardar(fig, pasta, "fig_4_0_caso_artigo");
+iAntA = find(t20 < 10, 1, "last");
+artigo = [100*xA(iAntA,1) 100*xA(end,1) 100*xF(iAntA,1) 100*xF(end,1) ...
+          min(FF)/1000 max(FF)/1000 1000*max(abs(interp1(t20, xF(:,1), tdA) - xD(1,:).'))];
+
 resposta(A, B, K, perfilEstrada(t15, setfield(est, "tipo", "degrau")), t15, [4.5 12], false, ...
     cMA, cMF, cEst, L, pasta, "fig_4_1_degrau"); %#ok<SFLD>
 resposta(A, B, K, perfilEstrada(t15, setfield(est, "tipo", "sinusoide")), t15, [4.5 11.5], false, ...
@@ -232,6 +287,7 @@ fprintf("Equilíbrios MA: %.2f cm (sem estrada) | %.2f cm (após degrau)\n", 100
 eqF0 = -(A - B(:,2)*K) \ B(:,3);  eqF5 = -(A - B(:,2)*K) \ (B(:,3) + 0.05*B(:,1));
 fprintf("Equilíbrios MF: %.2f cm | %.2f cm | força em repouso %.2f kN\n", 100*eqF0(1), 100*eqF5(1), -K*eqF0/1000);
 fprintf("K = [%.2f  %.2f  %.2f  %.2f]\n", K);
+fprintf("Caso do artigo: MA %.2f -> %.2f cm | MF %.2f -> %.2f cm | F %.2f a %.2f kN | dif. contínuo-discreto %.3f mm\n", artigo);
 fprintf("Ts crítico da emulação: %.2f ms\n", 1000*TsCrit);
 fprintf("\nEscolha de polos (degrau): pico [mm] | zC aos 9,9 s [mm] | max |dF| [kN]\n");
 for k = 1:3, fprintf("  %-40s %7.1f %8.1f %7.2f\n", nomes(k), res33(k, :)); end
@@ -337,24 +393,8 @@ try, theme(fig, "light"); catch, end   % Matlab em modo escuro (R2025a+)
 end
 
 function guardar(fig, pasta, nome)
-% Vírgula decimal nos eixos e exportação em PDF vetorial
-for ax = findall(fig, "Type", "axes").'
-    virgula(ax);
-end
-exportgraphics(fig, fullfile(pasta, nome + ".pdf"), "ContentType", "vector");
-exportgraphics(fig, fullfile(pasta, nome + ".png"), "Resolution", 300);
-fprintf("ok %s\n", nome);
-end
-
-function virgula(ax)
-% Troca o ponto decimal por vírgula nas etiquetas dos eixos (fixa os ticks)
-for eixo = ["X" "Y"]
-    lab = ax.(eixo + "TickLabel");
-    if ~isempty(lab) && ~all(cellfun(@isempty, cellstr(lab)))
-        ax.(eixo + "TickLabelMode") = "manual";
-        ax.(eixo + "TickLabel") = strrep(cellstr(lab), ".", ",");
-    end
-end
+% PDF vetorial + PNG 300 dpi, fundo branco, vírgula decimal (guardarFigura.m)
+guardarFigura(fig, nome, pasta);
 end
 
 function s = num(v, d)

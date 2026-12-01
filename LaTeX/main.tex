@@ -20,8 +20,14 @@
 \usepackage{tabularx}
 \usepackage{paracol}
 \usepackage{pdfpages}
+\usepackage{graphicx,hyperref,booktabs}  
+\usepackage{qrcode}
 
 \definecolor{titulo}{RGB}{0,70,120}   % cor dos títulos 
+\definecolor{corEstado}{RGB}{0,90,180}    % azul: variáveis de estado
+\definecolor{corEntrada}{RGB}{200,80,0}   % laranja: entradas
+\newcommand{\xs}[1]{\textcolor{corEstado}{x_{#1}}}
+\newcommand{\us}[1]{\textcolor{corEntrada}{u_{#1}}}
 
 % Secção (3.4): maior, a cor, com uma linha por baixo
 \titleformat{\section}
@@ -121,7 +127,7 @@
 \setcounter{table}{0}
 \setcounter{figure}{0}
 
-\input{tex/Chap/3-Algoritmo/malha_fechada}
+\input{tex/Chap/3-Algoritmo/ALG}
 \setcounter{table}{0}
 \setcounter{figure}{0}
 
