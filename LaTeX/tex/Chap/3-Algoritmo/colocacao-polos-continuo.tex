@@ -1,91 +1,92 @@
 \section{Projeto do controlador contínuo por colocação de polos}
 \label{sec:colocacao_polos_continuo}
 
-Confirmada a controlabilidade completa do par $(A, B_2)$ na Secção~\ref{sec:controlabilidade}, garante-se que é possível projetar uma lei de controlo por realimentação linear completa do vetor de estado, $F(t) = -K\,x(t)$, capaz de impor arbitrariamente a localização dos quatro polos do sistema em malha fechada.
-
-Substituindo a lei de controlo $u_2(t) = F(t) = -K\,x(t)$ na equação de estado contínua deduzida no Capítulo~\ref{ch:malha_aberta}, obtém-se a dinâmica do sistema em malha fechada:
+Confirmada a controlabilidade do par $(A, B_2)$ na Secção~\ref{sec:controlabilidade}, é possível projetar uma lei de controlo $F(t) = -K\,x(t)$ capaz de impor a localização dos quatro polos em malha fechada. Substituindo esta lei na equação de estado do Capítulo~\ref{chap:malha_aberta}, obtém-se:
 
 \begin{equation}
-    \dot{x}(t) = \left(A - B_2 K\right) x(t) + B_{:,1}\,z_E(t) + B_{:,3}
+    \dot{x}(t) = \left(A - B_2 K\right) x(t) + B_1\,z_E(t) + B_3
     \label{eq:dinamica_mf_continua}
 \end{equation}
 
-onde $A_{\text{mf}} = A - B_2 K$ representa a nova matriz de estado do sistema controlado, cujos valores próprios determinam integralmente a estabilidade e a resposta transitória da suspensão.
+onde $A_{\text{mf}} = A - B_2 K$ é a matriz de estado do sistema controlado, cujos valores próprios determinam a estabilidade e a resposta transitória da suspensão (Figura~\ref{fig:realimentacao}).
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.45\textwidth}{!}{\input{graph/realimentacao.tex}}
+  \caption{Realimentação de estado. A força do atuador é calculada a partir
+  dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos
+  da malha fechada $A - B_2 K$.}
+  \label{fig:realimentacao}
+\end{figure}
 
 \subsection{Critério de seleção dos polos desejados}
 
-Em malha aberta, o sistema apresentava dois pares de polos complexos conjugados muito subamortecidos, em particular o modo dominante da carroçaria ($s_{1,2} = -0{,}704 \pm j\,8{,}46\text{ rad/s}$, com $\zeta_1 = 0{,}0829$ e $t_s \approx 5{,}68\text{ s}$). Para eliminar as oscilações livres e acelerar significativamente a estabilização do veículo, selecionam-se quatro polos reais negativos no semiplano esquerdo do plano complexo $s$:
+Em malha aberta, o modo dominante da carroçaria ($s = -0{,}704 \pm j\,8{,}46\text{ rad/s}$, com $\zeta = 0{,}083$ e $t_s \approx 5{,}68\text{ s}$) é muito pouco amortecido. Para eliminar as oscilações e acelerar a estabilização, adotam-se os polos do artigo, todos reais e negativos:
 
 \begin{equation}
     p = \begin{bmatrix} -200 & -30 & -30 & -30 \end{bmatrix}\text{ rad/s}
     \label{eq:polos_desejados_s}
 \end{equation}
 
-\begin{figure}[H]
-  \centering
-  \resizebox{0.45\textwidth}{!}{\input{graph/realimentacao.tex}}
-  \caption{Realimentação de estado. A força do atuador é calculada a partir
-  dos quatro estados, $F = -Kx$; o ganho $K$ é escolhido para impor os polos
-  da malha fechada $A - B_1 K$.}
-  \label{fig:realimentacao}
-\end{figure}
-
-Esta alocação no plano $s$ fundamenta-se em três critérios de projeto:
+Esta escolha fundamenta-se em três critérios:
 
 \begin{itemize}
-    \item \textbf{Amortecimento crítico ($\zeta = 1$):} ao posicionar todos os polos sobre o eixo real negativo ($\text{Im}(s_i) = 0$), suprime-se completamente o comportamento oscilatório da carroçaria e da roda após qualquer irregularidade do pavimento;
-    \item \textbf{Polo triplo dominante em $s_{2,3,4} = -30\text{ rad/s}$:} impõe uma constante de tempo dominante $\tau_{\text{dom}} = 1/30 \approx 33{,}3\text{ ms}$, reduzindo o tempo de estabelecimento da suspensão para menos de $0{,}20\text{ s}$ (cerca de trinta vezes mais rápido do que em malha aberta);
-    \item \textbf{Polo rápido em $s_1 = -200\text{ rad/s}$:} proporciona uma resposta inicial imediata do atuador ($\tau_{\text{ráp}} = 1/200 = 5\text{ ms}$) face a perturbações abruptas, sem deslocar os polos para valores excessivamente elevados que exigiriam forças de atuação irrealistas.
+    \item \textbf{Ausência de oscilação:} com todos os polos sobre o eixo real negativo ($\text{Im}(s_i) = 0$), a resposta da carroçaria e da roda não oscila após uma irregularidade do pavimento;
+    \item \textbf{Polo triplo dominante em $-30\text{ rad/s}$:} impõe uma constante de tempo $\tau_{\text{dom}} = 1/30 \approx 33{,}3\text{ ms}$ e um tempo de estabelecimento de cerca de $0{,}25\text{ s}$, mais de vinte vezes inferior ao de malha aberta;
+    \item \textbf{Polo rápido em $-200\text{ rad/s}$:} proporciona uma resposta inicial rápida do atuador ($\tau = 1/200 = 5\text{ ms}$) face a perturbações abruptas.
 \end{itemize}
 
+A Figura~\ref{fig:ma_polos} compara a posição dos polos em malha aberta com a dos polos impostos em malha fechada.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\textwidth]{img/fig_3_1_mapa_polos.pdf}
-  \caption{Mapa de polos do sistema em malha aberta no plano complexo. O polo mais próximo do eixo imaginário corresponde ao modo da carroçaria}
+  \caption{Mapa de polos no plano complexo: polos em malha aberta e polos impostos em malha fechada ($-200$ e $-30$ triplo).}
   \label{fig:ma_polos}
 \end{figure}
 
-
-A partir do conjunto de polos desejados~\eqref{eq:polos_desejados_s}, o polinómio característico alvo em malha fechada define-se por:
+O polinómio característico desejado em malha fechada é:
 
 \begin{equation}
-    \phi(s) = \prod_{i=1}^{4} (s - p_i) = (s + 200)(s + 30)^3 = s^4 + 290 s^3 + 20\,700 s^2 + 459\,000 s + 5\,400\,000
+    \begin{aligned}
+        \phi(s) &= (s + 200)(s + 30)^3 \\
+        &= s^4 + 290 s^3 + 20\,700 s^2 + 567\,000 s + 5\,400\,000
+    \end{aligned}
     \label{eq:polinomio_desejado}
 \end{equation}
 
 \subsection{Cálculo do vetor de ganhos pela fórmula de Ackermann}
 
-Para determinar o vetor de ganhos $K = \begin{bmatrix} k_1 & k_2 & k_3 & k_4 \end{bmatrix} \in \mathbb{R}^{1 \times 4}$ que garante $\det(sI - A + B_2 K) = \phi(s)$, utiliza-se a fórmula de Ackermann:
+O vetor de ganhos $K = \begin{bmatrix} k_1 & k_2 & k_3 & k_4 \end{bmatrix}$ que garante $\det(sI - A + B_2 K) = \phi(s)$ obtém-se pela fórmula de Ackermann:
 
 \begin{equation}
     K = \begin{bmatrix} 0 & 0 & 0 & 1 \end{bmatrix} \mathcal{M}_c^{-1} \phi(A)
     \label{eq:ackermann}
 \end{equation}
 
-em que $\mathcal{M}_c$ é a matriz de controlabilidade definida na equação~\eqref{eq:matriz_controlabilidade} e $\phi(A)$ corresponde à avaliação matricial do polinómio característico desejado~\eqref{eq:polinomio_desejado} na matriz de estado $A$ (calculada em MATLAB através de \texttt{polyvalm(PhiA, A)}):
+em que $\mathcal{M}_c$ é a matriz de controlabilidade~\eqref{eq:matriz_controlabilidade} e $\phi(A)$ é o polinómio desejado avaliado na matriz $A$ (em MATLAB, \texttt{polyvalm(PhiA, A)}):
 
 \begin{equation}
-    \phi(A) = A^4 + 290 A^3 + 20\,700 A^2 + 459\,000 A + 5\,400\,000 I_4
+    \phi(A) = A^4 + 290 A^3 + 20\,700 A^2 + 567\,000 A + 5\,400\,000 I_4
     \label{eq:phi_A}
 \end{equation}
 
-Tanto o cálculo matricial direto pela equação~\eqref{eq:ackermann} como a invocação da função nativa \texttt{acker(A, B(:,2), p)} do MATLAB produzem o mesmo vetor de ganhos contínuo, coincidente com a equação~(22) do artigo de referência:
+Tanto o cálculo direto por~\eqref{eq:ackermann} como a função \texttt{acker(A, B(:,2), p)} do MATLAB produzem o mesmo vetor de ganhos, coincidente com a equação~(22) do artigo de referência:
 
 \begin{equation}
     K = \begin{bmatrix}
-        7{,}2346 \times 10^5 & -1{,}3630 \times 10^5 & 6{,}4794 \times 10^4 & -2{,}2720 \times 10^3
+        2{,}3777 \times 10^5 & -2{,}2117 \times 10^5 & 3{,}2173 \times 10^4 & -5{,}4733 \times 10^3
     \end{bmatrix}
     \label{eq:ganhos_K_continuo}
 \end{equation}
 
 \subsection{Interpretação física dos ganhos e verificação dos polos}
 
-Na lei de controlo $F = -(k_1 x_1 + k_2 x_2 + k_3 x_3 + k_4 x_4)$, cada elemento de $K$ introduz uma ação física equivalente na suspensão:
+Na lei de controlo $F = -(k_1 x_1 + k_2 x_2 + k_3 x_3 + k_4 x_4)$, cada ganho tem uma interpretação física:
 
 \begin{itemize}
-    \item $k_1 = 7{,}2346 \times 10^5\text{ N/m}$ e $k_2 = -1{,}3630 \times 10^5\text{ N/m}$ atuam como \textbf{rigidezes virtuais} proporcionais aos deslocamentos da carroçaria ($z_C$) e da roda ($z_R$), opondo-se ao afundamento estático e às variações de nível da carroçaria;
-    \item $k_3 = 6{,}4794 \times 10^4\text{ N}\cdot\text{s/m}$ e $k_4 = -2{,}2720 \times 10^3\text{ N}\cdot\text{s/m}$ atuam como \textbf{amortecedores virtuais} (\textit{skyhook} e \textit{groundhook}), dissipando rapidamente a energia cinética vertical sem comprometer o isolamento a altas frequências.
+    \item $k_1 = 2{,}3777 \times 10^5\text{ N/m}$ e $k_2 = -2{,}2117 \times 10^5\text{ N/m}$ atuam como \textbf{rigidezes virtuais} sobre os deslocamentos da carroçaria ($z_C$) e da roda ($z_R$), opondo-se ao afundamento estático e às variações de nível da carroçaria;
+    \item $k_3 = 3{,}2173 \times 10^4\text{ N}\cdot\text{s/m}$ e $k_4 = -5{,}4733 \times 10^3\text{ N}\cdot\text{s/m}$ atuam como \textbf{amortecedores virtuais}: $k_3$ sobre a velocidade da carroçaria (efeito \textit{skyhook}) e $k_4$ sobre a variável auxiliar $x_4$. Estes ganhos elevados dissipam rapidamente as oscilações lentas, mas transmitem à carroçaria as excitações rápidas da estrada (Capítulo~\ref{chap:simulacao}).
 \end{itemize}
 
-Por fim, o cálculo numérico dos valores próprios da matriz em malha fechada, $\operatorname{eig}(A - B_2 K)$, confirma que os quatro polos do sistema controlado coincidem exatamente com o vetor especificado em~\eqref{eq:polos_desejados_s}, validando o projeto do controlador contínuo.
+Por fim, os valores próprios de $A - B_2 K$, calculados com \texttt{eig}, coincidem com os polos especificados em~\eqref{eq:polos_desejados_s}, o que valida o projeto do controlador contínuo.

@@ -1,79 +1,73 @@
 \babel@toc {portuguese}{}\relax 
 \contentsline {chapter}{\numberline {1}Introdução}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Objetivos}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.1}Objetivos}{2}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Organização do relatório}{2}{section.1.2}%
 \contentsline {chapter}{\numberline {2}Sistema em malha aberta}{3}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Modelo físico}{4}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Energias do sistema}{5}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Equações do movimento}{5}{subsection.2.1.2}%
-\contentsline {section}{\numberline {2.2}Modelação em espaço de estados}{6}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Definição das variáveis de estado e entradas}{6}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Dedução das equações de estado e matrizes}{7}{subsection.2.2.2}%
-\contentsline {section}{\numberline {2.3}Parâmetros do sistema e validação em regime estacionário}{8}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Parâmetros físicos e retificação do modelo de referência}{8}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Cálculo analítico e validação do equilíbrio estático}{9}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Análise de polos e modos de vibração}{11}{section.2.4}%
-\contentsline {chapter}{\numberline {3}Algoritmos de controlo e sistema em malha fechada}{12}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Análise de controlabilidade}{13}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Critério algébrico de Kalman}{13}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Cálculo numérico e interpretação física}{13}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Projeto do controlador contínuo por colocação de polos}{14}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Critério de seleção dos polos desejados}{14}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Cálculo do vetor de ganhos pela fórmula de Ackermann}{16}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Interpretação física dos ganhos e verificação dos polos}{16}{subsection.3.2.3}%
-\contentsline {section}{\numberline {3.3}Discretização e projeto do controlador digital}{17}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Critério de seleção do período de amostragem ($T_s$)}{17}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Discretização do modelo por retenção de ordem zero (ZOH)}{17}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{18}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Síntese do algoritmo de controlo}{18}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Fluxo de execução do algoritmo em tempo discreto}{19}{subsection.3.4.1}%
-\contentsline {chapter}{\numberline {4}Simulação e análise dos resultados}{20}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Simulação temporal em malha aberta}{20}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Modelação dos perfis de excitação da estrada}{20}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Discussão dos resultados e limitações da suspensão passiva}{22}{subsection.4.1.2}%
-\contentsline {section}{\numberline {4.2}Condições de simulação}{23}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Métricas de desempenho}{23}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Perfis de estrada}{23}{subsection.4.2.2}%
-\contentsline {section}{\numberline {4.3}Resposta ao degrau: malha aberta e malha fechada}{24}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Ressonância da carroçaria}{25}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Excitações rápidas}{26}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Síntese do desempenho}{27}{section.4.6}%
-\contentsline {section}{\numberline {4.7}Testes com diferentes parâmetros}{28}{section.4.7}%
-\contentsline {subsection}{\numberline {4.7.1}Parâmetros do modelo: massa da carroçaria}{28}{subsection.4.7.1}%
-\contentsline {subsection}{\numberline {4.7.2}Parâmetros do controlador: polos e período de amostragem}{29}{subsection.4.7.2}%
-\contentsline {section}{\numberline {4.8}Animações da suspensão}{30}{section.4.8}%
-\contentsline {subsection}{\numberline {4.8.1}Funcionamento}{30}{subsection.4.8.1}%
-\contentsline {subsection}{\numberline {4.8.2}Resultados observados}{31}{subsection.4.8.2}%
-\contentsline {paragraph}{Ressalto inicial.}{31}{subsection.4.8.2}%
-\contentsline {paragraph}{Caso do artigo.}{31}{subsection.4.8.2}%
-\contentsline {paragraph}{Ressonância da carroçaria.}{31}{figure.caption.24}%
-\contentsline {paragraph}{Lombas curtas.}{31}{figure.caption.25}%
-\contentsline {paragraph}{Outros perfis.}{34}{figure.caption.26}%
-\contentsline {subsection}{\numberline {4.8.3}Conclusões das animações}{34}{subsection.4.8.3}%
-\contentsline {section}{\numberline {4.9}Comparação com o artigo base}{35}{section.4.9}%
-\contentsline {section}{\numberline {4.10}Discussão e limitações}{36}{section.4.10}%
-\contentsline {subsection}{\numberline {4.10.1}Compromisso entre conforto e curso da suspensão}{36}{subsection.4.10.1}%
-\contentsline {subsection}{\numberline {4.10.2}Ausência de ação integral}{36}{subsection.4.10.2}%
-\contentsline {subsection}{\numberline {4.10.3}Esforço do atuador}{37}{subsection.4.10.3}%
-\contentsline {subsection}{\numberline {4.10.4}Limitações do modelo}{37}{subsection.4.10.4}%
-\contentsline {chapter}{\numberline {5}Live script}{38}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Utilização do Copilot e análise crítica}{48}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Resumo das interações}{48}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Interações detalhadas}{49}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Interação 1 --- Erro na tabela de polos}{49}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Interação 2 --- Função de simulação}{49}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}Interação 3 --- Receber o modelo como argumento}{50}{subsection.6.2.3}%
-\contentsline {subsection}{\numberline {6.2.4}Interação 4 --- Simulação simples do sistema}{51}{subsection.6.2.4}%
-\contentsline {subsection}{\numberline {6.2.5}Interação 5 --- Erro ``\emph {Reference to a cleared variable}''}{51}{subsection.6.2.5}%
-\contentsline {subsection}{\numberline {6.2.6}Interação 6 --- Animação do sistema}{51}{subsection.6.2.6}%
-\contentsline {subsection}{\numberline {6.2.7}Interação 7 --- Animação repetida e eixo instável}{52}{subsection.6.2.7}%
-\contentsline {subsection}{\numberline {6.2.8}Interação 8 --- Animação salta para os 30~s}{52}{subsection.6.2.8}%
-\contentsline {section}{\numberline {6.3}Melhoramento final da animação}{53}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Utilização de outras ferramentas de IA}{53}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Reflexão final}{54}{section.6.5}%
-\contentsline {subsubsection}{O que o Copilot ajudou a acelerar}{54}{section.6.5}%
-\contentsline {subsubsection}{Onde falhou}{54}{section.6.5}%
-\contentsline {subsubsection}{Como o grupo corrigiu e melhorou a solução}{55}{section.6.5}%
-\contentsline {subsubsection}{O papel da IA na engenharia de controlo}{55}{section.6.5}%
-\contentsline {subsubsection}{Riscos de dependência crítica}{55}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Conclusão}{56}{chapter.7}%
+\contentsline {section}{\numberline {2.1}Modelo físico}{3}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Energias do sistema}{3}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Equações do movimento}{4}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Modelação em espaço de estados}{5}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Definição das variáveis de estado e entradas}{5}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Dedução das equações de estado e matrizes}{6}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}Parâmetros do sistema e validação em regime estacionário}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Parâmetros físicos e retificação do modelo de referência}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Cálculo analítico e validação do equilíbrio estático}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Análise de polos e modos de vibração}{9}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Algoritmos de controlo e sistema em malha fechada}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Análise de controlabilidade}{12}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Critério algébrico de Kalman}{12}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Cálculo numérico e interpretação física}{12}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Projeto do controlador contínuo por colocação de polos}{13}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Critério de seleção dos polos desejados}{13}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Cálculo do vetor de ganhos pela fórmula de Ackermann}{14}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Interpretação física dos ganhos e verificação dos polos}{14}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Discretização e projeto do controlador digital}{15}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Critério de seleção do período de amostragem ($T_s$)}{15}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Discretização do modelo por retenção de ordem zero (ZOH)}{15}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}{16}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Síntese do algoritmo de controlo}{16}{section.3.4}%
+\contentsline {chapter}{\numberline {4}Simulação e análise dos resultados}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Condições de simulação}{18}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Métricas de desempenho}{18}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Perfis de estrada}{19}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Simulação temporal em malha aberta}{19}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Modelação dos perfis de excitação da estrada}{19}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Discussão dos resultados e limitações da suspensão passiva}{20}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Resposta ao degrau: malha aberta e malha fechada}{21}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Ressonância da carroçaria}{22}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Excitações rápidas}{22}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Síntese do desempenho}{23}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Testes com diferentes parâmetros}{24}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Parâmetros do modelo: massa da carroçaria}{24}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Parâmetros do controlador: polos e período de amostragem}{24}{subsection.4.7.2}%
+\contentsline {section}{\numberline {4.8}Animações da suspensão}{26}{section.4.8}%
+\contentsline {subsection}{\numberline {4.8.1}Funcionamento}{26}{subsection.4.8.1}%
+\contentsline {subsection}{\numberline {4.8.2}Resultados observados}{26}{subsection.4.8.2}%
+\contentsline {section}{\numberline {4.9}Comparação com o artigo base}{28}{section.4.9}%
+\contentsline {section}{\numberline {4.10}Discussão e limitações}{28}{section.4.10}%
+\contentsline {subsection}{\numberline {4.10.1}Compromisso entre conforto e curso da suspensão}{28}{subsection.4.10.1}%
+\contentsline {subsection}{\numberline {4.10.2}Ausência de ação integral}{29}{subsection.4.10.2}%
+\contentsline {subsection}{\numberline {4.10.3}Esforço do atuador}{29}{subsection.4.10.3}%
+\contentsline {subsection}{\numberline {4.10.4}Limitações do modelo}{29}{subsection.4.10.4}%
+\contentsline {chapter}{\numberline {5}Live script}{30}{chapter.5}%
+\contentsline {chapter}{\numberline {6}Utilização do Copilot e análise crítica}{40}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Resumo das interações}{40}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Interações detalhadas}{41}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Interação 1 --- Erro na tabela de polos}{41}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Interação 2 --- Função de simulação}{41}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}Interação 3 --- Receber o modelo como argumento}{42}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.4}Interação 4 --- Simulação simples do sistema}{43}{subsection.6.2.4}%
+\contentsline {subsection}{\numberline {6.2.5}Interação 5 --- Erro ``\emph {Reference to a cleared variable}''}{43}{subsection.6.2.5}%
+\contentsline {subsection}{\numberline {6.2.6}Interação 6 --- Animação do sistema}{44}{subsection.6.2.6}%
+\contentsline {subsection}{\numberline {6.2.7}Interação 7 --- Animação repetida e eixo instável}{44}{subsection.6.2.7}%
+\contentsline {subsection}{\numberline {6.2.8}Interação 8 --- Animação salta para os 30~s}{45}{subsection.6.2.8}%
+\contentsline {section}{\numberline {6.3}Melhoramento final da animação}{45}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Utilização de outras ferramentas de IA}{46}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Reflexão final}{46}{section.6.5}%
+\contentsline {subsubsection}{O que o Copilot ajudou a acelerar}{46}{section.6.5}%
+\contentsline {subsubsection}{Onde falhou}{47}{section.6.5}%
+\contentsline {subsubsection}{Como o grupo corrigiu e melhorou a solução}{47}{section.6.5}%
+\contentsline {subsubsection}{O papel da IA na engenharia de controlo}{47}{section.6.5}%
+\contentsline {subsubsection}{Riscos de dependência crítica}{48}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Conclusão}{49}{chapter.7}%
+\contentsline {chapter}{Contribuição de cada elemento}{51}{chapter*.28}%

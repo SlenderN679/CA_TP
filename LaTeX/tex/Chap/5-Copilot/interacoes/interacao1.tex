@@ -1,9 +1,9 @@
 % ----------------------------- 1 -------------------------------------
 \subsection{Interação 1 --- Erro na tabela de polos}
 
-\textbf{Prompt.} Foi colado o código da análise de polos com a mensagem de erro
-do Matlab:
+Foi colado o código da análise de polos com a mensagem de erro do Matlab:
 
+\begin{promptbox}
 \begin{lstlisting}[language=Matlab, caption={Código e erro enviados ao Copilot (interação 1).}]
 [wn, zeta] = damp(sys);
 f = wn/(2*pi);
@@ -12,11 +12,14 @@ ts = 4 ./ (-real(polos));
 disp(table(polos, wn, zeta, f, T, ts, ...))
 % Error using table: All table variables must have the same number of rows.
 \end{lstlisting}
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Identificou que \texttt{/} é a divisão matricial
-à direita e não a divisão elemento a elemento: \texttt{1/f} não devolve um vetor
-$4\times1$, por isso a tabela recebe variáveis com números de linhas diferentes.
-Propôs \texttt{f = wn ./ (2*pi)} e \texttt{T = 1 ./ f}.
+\begin{copilotbox}
+O operador \texttt{/} é a divisão matricial à direita e não a divisão elemento a
+elemento: \texttt{1/f} não devolve um vetor $4\times1$, por isso a tabela recebe
+variáveis com números de linhas diferentes. Solução proposta:
+\texttt{f = wn ./ (2*pi)} e \texttt{T = 1 ./ f}.
+\end{copilotbox}
 
 \textbf{Análise crítica.}
 \begin{itemize}
@@ -25,8 +28,9 @@ Propôs \texttt{f = wn ./ (2*pi)} e \texttt{T = 1 ./ f}.
     Não reparou que \texttt{damp} devolve \texttt{wn} e \texttt{zeta} ordenados
     por frequência, enquanto \texttt{eig(A)} não. Depois da correção, a tabela
     corria sem erros mas emparelhava cada polo com a frequência de outro modo
-    (por exemplo, o polo $-21{,}7 \pm 69{,}8j$ aparecia com
-    $\omega_n = 8{,}49$~rad/s, que é a frequência da carroçaria).
+    (por exemplo, o polo $-21{,}7 \pm 69{,}8j$, obtido ainda com
+    $b_p = 1220$~Ns/m, aparecia com $\omega_n = 8{,}49$~rad/s, que é a
+    frequência da carroçaria).
   \item \emph{Qualidade do código:} renomeou os cabeçalhos da tabela para
     identificadores válidos, o que é uma boa prática.
   \item \emph{Coerência com o artigo:} o código enviado tinha

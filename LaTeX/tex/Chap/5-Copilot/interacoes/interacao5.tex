@@ -1,15 +1,22 @@
 % ----------------------------- 5 -------------------------------------
 \subsection{Interação 5 --- Erro ``\emph{Reference to a cleared variable}''}
 
-\textbf{Prompt.} Mensagem de erro do Matlab (\texttt{Reference to a cleared
-variable points}) e a pergunta ``Qual o erro''.
+\begin{promptbox}
+\texttt{Reference to a cleared variable points}\\
+Qual o erro
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Identificou duas causas: o \texttt{clear} no
-início de \texttt{exemploSimulacao} apagava o argumento de entrada; e
-\texttt{exemploSimulacao([y, t, x, u])} concatenava os vetores numa matriz
-numérica, quando a função esperava uma estrutura com os campos \texttt{t},
-\texttt{u} e \texttt{y}. Corrigiu para \texttt{struct("t", t, "y", y, "x", x,
-"u", u)}.
+\begin{copilotbox}
+Há duas causas:
+\begin{enumerate}
+  \item o \texttt{clear} no início de \texttt{exemploSimulacao} apaga o
+    argumento de entrada;
+  \item \texttt{exemploSimulacao([y, t, x, u])} concatena os vetores numa
+    matriz numérica, mas a função espera uma estrutura com os campos
+    \texttt{t}, \texttt{u} e \texttt{y}.
+\end{enumerate}
+Correção: \texttt{struct("t", t, "y", y, "x", x, "u", u)}.
+\end{copilotbox}
 
 \textbf{Análise crítica.} Diagnóstico correto e explicação clara: um bom
 exemplo de depuração útil. As duas causas vinham, no entanto, de código gerado

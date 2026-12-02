@@ -1,21 +1,24 @@
 % ----------------------------- 2 -------------------------------------
 \subsection{Interação 2 --- Função de simulação}
 
-\textbf{Prompt.} Foi enviado o bloco de definição da simulação com o pedido:
-\begin{quote}
-``gera uma função para simular o sistema com estes parâmetros e escolha entre
-malha aberta e fechada''
-\end{quote}
-O bloco incluía a linha \texttt{zE = 0.05*(t >= 10 \&\& t < 20);}.
+Foi enviado o bloco de definição da simulação, que incluía a linha
+\texttt{zE = 0.05*(t >= 10 \&\& t < 20);}, com o pedido:
 
-\textbf{Resposta do Copilot.} Criou a função \texttt{simularSistema(modo, K)}.
-Em malha fechada a força do atuador é calculada internamente, $F = -Kx$, e só a
-estrada e a gravidade entram como entradas. Corrigiu também \texttt{\&\&} para
-\texttt{\&}, porque \texttt{t} é um vetor.
+\begin{promptbox}
+gera uma função para simular o sistema com estes parâmetros e escolha entre
+malha aberta e fechada
+\end{promptbox}
+
+\begin{copilotbox}
+Criada a função \texttt{simularSistema(modo, K)}. Em malha fechada, a força do
+atuador é calculada internamente, $F = -Kx$, e só a estrada e a gravidade
+entram como entradas. Corrigido também \texttt{\&\&} para \texttt{\&}, porque
+\texttt{t} é um vetor.
+\end{copilotbox}
 
 \textbf{Análise crítica.}
 \begin{itemize}
-  \item \emph{Correção matemática:} a malha fechada $A - B_F K$ está correta, e
+  \item \emph{Correção matemática:} a malha fechada $A - B_2 K$ está correta, e
     a correção de \texttt{\&\&} para \texttt{\&} também.
   \item \emph{Adequação ao sistema:} a função voltava a definir dentro de si
     todos os parâmetros físicos, as matrizes e o vetor de tempo. Uma alteração

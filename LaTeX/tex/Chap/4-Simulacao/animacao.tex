@@ -1,9 +1,7 @@
 % =====================================================================
 %  Secção: Animações da suspensão
 %  Preâmbulo: \usepackage{graphicx,hyperref,booktabs}  \usepackage{qrcode}
-%  Figuras (geradas pelo TP.m em img/):
-%    TP_caso_artigo.pdf, TP_malha_fechada_sinusoide.pdf,
-%    TP_malha_fechada_lombas.pdf
+%             \usepackage{placeins}
 % =====================================================================
 
 % --- Ligações para os vídeos (substituir pelos links reais) ----------
@@ -22,87 +20,26 @@
     Animação (passiva e ativa): \href{#1}{\nolinkurl{#1}}
   \end{minipage}}
 
+\FloatBarrier
 \section{Animações da suspensão}
 \label{sec:animacao}
 
-Os gráficos mostram com rigor o que acontece à suspensão, mas não tornam
-evidente, à primeira vista, a diferença entre a suspensão passiva e a ativa.
-Por isso, além das simulações, foi desenvolvida uma animação do modelo de
-1/4 de veículo, com gráficos sincronizados, que permite ver o carro a passar
-sobre cada perfil de estrada. Foram gravados vídeos para todos os perfis
-estudados, sempre aos pares: um em malha aberta (suspensão passiva) e outro
-em malha fechada (suspensão ativa).
+Para tornar visível a diferença entre a suspensão passiva e a ativa, foi desenvolvida uma animação do modelo de 1/4 de veículo, com gráficos sincronizados, gravada em vídeo para todos os perfis de estrada, sempre aos pares (passiva e ativa).
 
 \subsection{Funcionamento}
 
-A animação é produzida por duas funções. A função \texttt{simularSistema}
-recebe o modelo em espaço de estados e o perfil da estrada, simula o sistema
-em malha aberta ou em malha fechada (com $F = -Kx$) através de \texttt{lsim}
-e calcula a força do atuador. A função \texttt{exemploSimulacao} desenha o
-resultado, imagem a imagem. Cada vídeo tem duas partes:
+A função \texttt{simularSistema} simula o sistema em malha aberta ou fechada e calcula a força do atuador; a função \texttt{exemploSimulacao} desenha o resultado, imagem a imagem. Cada vídeo mostra, à esquerda, a carroçaria, a roda, a mola, o amortecedor e a estrada a desfilar por baixo do carro e, à direita, os deslocamentos, o curso da suspensão e a força do atuador, desenhados ao mesmo ritmo. Foram adotadas as seguintes convenções:
 
 \begin{itemize}
-  \item \textbf{Animação (à esquerda):} a carroçaria, a roda, a mola, o
-  amortecedor e a estrada, que desfila por baixo do carro. A mola muda de
-  cor com o curso da suspensão (vermelho quando comprimida, azul quando
-  distendida). Na suspensão ativa, uma seta verde mostra o sentido e o valor
-  da força $F$. No canto superior esquerdo são indicados o instante e os
-  valores de $z_E$, $z_R$, $z_C$ e do curso.
-  \item \textbf{Gráficos (à direita):} os deslocamentos, o curso da
-  suspensão e a força do atuador (ou, na passiva, a deflexão do pneu), que
-  vão sendo desenhados ao mesmo ritmo da animação, com um cursor no instante
-  atual.
+  \item a mola muda de cor com o curso da suspensão (vermelho quando comprimida, azul quando distendida) e, na suspensão ativa, uma seta verde mostra o sentido e o valor da força $F$;
+  \item as posições são desenhadas em desvio do equilíbrio estático e ampliadas verticalmente (cerca de $\times 3$), com a mesma escala nos dois vídeos de cada par;
+  \item ao contrário das restantes simulações deste capítulo, as animações começam com as molas sem deformação, como no artigo~\cite{weber2019}, para mostrar o efeito do controlador no assentamento inicial;
+  \item nas perturbações rápidas, a passagem pela perturbação é mostrada em câmara lenta ($\times 0{,}5$ na ondulação e $\times 0{,}1$ nas lombas e na estrada aleatória).
 \end{itemize}
-
-Para que a animação seja legível e comparável, foram adotadas as seguintes
-convenções:
-
-\begin{itemize}
-  \item \textbf{Posições em desvio do equilíbrio.} As posições são desenhadas
-  em relação ao equilíbrio estático, assinalado pela linha \emph{repouso}.
-  Assim, o carro não aparece afundado pelo próprio peso.
-  \item \textbf{Exagero vertical.} Os deslocamentos são de poucos
-  centímetros, pelo que são ampliados verticalmente (cerca de $\times 3$).
-  A escala é calculada a partir da resposta passiva, que é a que mais se
-  desloca, e é a mesma nos dois vídeos de cada par, para que possam ser
-  comparados lado a lado.
-  \item \textbf{Estado inicial.} Tal como no artigo~\cite{weber2019}, todas
-  as simulações começam com as molas sem deformação. O carro cai sob o
-  próprio peso e ressalta antes de assentar, o que permite ver logo no
-  início o efeito do controlador.
-  \item \textbf{Câmara lenta.} As lombas curtas duram cerca de 30~ms e
-  passariam despercebidas num vídeo de 30 imagens por segundo. Nesses casos,
-  a queda inicial corre em tempo real e só a passagem pela perturbação é
-  mostrada em câmara lenta ($\times 0{,}5$ na ondulação lenta e
-  $\times 0{,}1$ nas lombas e na estrada aleatória).
-\end{itemize}
-
-Como um documento impresso não reproduz vídeo, os resultados de cada
-animação são apresentados a seguir através dos gráficos da mesma simulação,
-obtidos com o \texttt{TP.m}. Cada gráfico compara a suspensão passiva (malha
-aberta) com a ativa, com o controlador contínuo ($K$) e com o discreto
-($K_d$, $T_s = 1$~ms), e mostra a força do atuador. Por baixo de cada figura
-há uma ligação e um código QR para o vídeo correspondente.
 
 \subsection{Resultados observados}
 
-\paragraph{Ressalto inicial.} Em todos os gráficos, os primeiros segundos
-mostram o carro a assentar a partir das molas sem deformação. Na suspensão
-passiva, a carroçaria desce até cerca de $-24{,}5$~cm e oscila durante cerca
-de 6~s até assentar em $-13{,}8$~cm. Na ativa, desce até $-3{,}3$~cm em
-poucas décimas de segundo, sem oscilar, com um pico de força de cerca de
-3,4~kN. Depois de assentar, o atuador mantém uma força constante de
-2,48~kN, porque sustenta parte do peso da carroçaria. Na animação, isto vê-se
-na seta da força, que nunca desaparece, mesmo com o carro parado.
-
-\paragraph{Caso do artigo.} A Figura~\ref{fig:anim-artigo} reproduz as
-condições do artigo: molas sem deformação em $t = 0$ e um degrau permanente
-de 5~cm aos 10~s. A suspensão passiva assenta em $-13{,}8$~cm e, após o
-degrau, volta a oscilar antes de assentar em $-8{,}8$~cm, os valores
-indicados no artigo. A suspensão ativa passa de $-3{,}3$ para $+1{,}5$~cm
-sem oscilação, com um pico de força de cerca de 7~kN no instante do degrau.
-As respostas com o controlador contínuo e com o discreto praticamente
-coincidem.
+A Figura~\ref{fig:anim-artigo} reproduz as condições do artigo: molas sem deformação em $t = 0$ e degrau permanente de 5~cm aos 10~s, com o controlador contínuo ($K$) e o discreto ($K_d$, $T_s = 1$~ms). Na suspensão passiva, a carroçaria desce até cerca de $-24{,}5$~cm e oscila durante cerca de 6~s até assentar em $-13{,}8$~cm; após o degrau, volta a oscilar antes de assentar em $-8{,}8$~cm, os valores do artigo. Na ativa, assenta em $-3{,}3$~cm em poucas décimas de segundo, sem oscilar, e passa para $+1{,}5$~cm após o degrau, com um pico de força de cerca de 7~kN. As respostas com o controlador contínuo e com o discreto praticamente coincidem.
 
 \begin{figure}[htbp]
   \centering
@@ -114,53 +51,7 @@ coincidem.
   \label{fig:anim-artigo}
 \end{figure}
 
-\paragraph{Ressonância da carroçaria.} Na estrada ondulada com comprimento de
-onda de 7,4~m, a 10~m/s, a excitação tem 1,35~Hz, a frequência natural da
-carroçaria. Na Figura~\ref{fig:anim-sinusoide}, entre os 5 e os 10~s, a
-oscilação da carroçaria passiva cresce de ciclo para ciclo até cerca de
-$\pm 6$~cm, muito mais do que a própria ondulação da estrada ($\pm 1$~cm).
-Na animação, a mola alterna entre vermelho e azul cada vez com mais
-intensidade. Na suspensão ativa, a carroçaria oscila menos de 1~cm e a força
-varia suavemente em torno dos 2,48~kN. É o caso em que o controlador mais
-melhora o conforto: a aceleração RMS da carroçaria desce de 2,46 para
-0,50~m/s$^2$.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{img/TP_malha_fechada_sinusoide.pdf}
-  \linhavideo{\urlSinusoide}
-  \caption{Estrada ondulada de 7,4~m a 10~m/s (1,35~Hz, ressonância da
-  carroçaria) entre os 5 e os 10~s: a oscilação passiva cresce de ciclo para
-  ciclo, a ativa mantém-se pequena.}
-  \label{fig:anim-sinusoide}
-\end{figure}
-
-\paragraph{Lombas curtas.} Nas cinco lombas de 2~cm, cada uma com 30~ms
-(Figura~\ref{fig:anim-lombas}), a posição da carroçaria quase não se altera
-em nenhum dos casos: as lombas são demasiado rápidas para a carroçaria as
-acompanhar. A diferença está na força: na suspensão ativa, cada lomba provoca
-um pico de força entre 1,3 e 4,1~kN. Como os polos escolhidos são muito
-rápidos, o atuador reage à excitação de alta frequência e transmite-a à
-carroçaria. Na animação, a seta da força salta a cada lomba. Por isso, a
-aceleração RMS da carroçaria aumenta de 0,31 para 0,91~m/s$^2$, apesar de
-o curso da suspensão diminuir.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{img/TP_malha_fechada_lombas.pdf}
-  \linhavideo{\urlLombas}
-  \caption{Cinco lombas curtas de 2~cm (30~ms cada), a partir dos 5~s: a
-  carroçaria quase não se mexe, mas a força do atuador tem um pico a cada
-  lomba.}
-  \label{fig:anim-lombas}
-\end{figure}
-
-\paragraph{Outros perfis.} Os vídeos dos restantes perfis estão indicados na
-Tabela~\ref{tab:videos}. No lancil (degrau) e na rampa, a suspensão ativa
-acompanha a estrada sem oscilar, mas com um erro de cerca de 2,5~mm em
-regime, por não ter ação integral. Na estrada aleatória ISO~8608 de
-classe~B, o comportamento é intermédio: o curso diminui, mas a aceleração
-aumenta ligeiramente, porque a estrada combina componentes lentas e rápidas.
+Nas animações dos restantes perfis (Tabela~\ref{tab:videos}) observa-se o mesmo que nas Secções~\ref{sec:degrau} a~\ref{sec:rapidas}: na ressonância da carroçaria, a mola passiva alterna entre vermelho e azul com intensidade crescente, enquanto a ativa quase não se mexe; nas lombas curtas, a carroçaria quase não se altera, mas a seta da força salta a cada lomba. Em todos os vídeos da suspensão ativa, a seta da força nunca desaparece, mesmo com o carro parado: o atuador exerce permanentemente cerca de 2,5~kN para sustentar parte do peso da carroçaria, o que teria custos energéticos num sistema real.
 
 \begin{table}[htbp]
   \centering
@@ -179,15 +70,3 @@ aumenta ligeiramente, porque a estrada combina componentes lentas e rápidas.
     \bottomrule
   \end{tabular}
 \end{table}
-
-\subsection{Conclusões das animações}
-
-As animações confirmam, de forma visual, as conclusões das simulações. A
-suspensão ativa elimina o ressalto inicial e as oscilações lentas da
-carroçaria, que são as mais desconfortáveis para os passageiros e as que o
-artigo procurava eliminar. Em excitações rápidas, como as lombas curtas,
-mostram também o custo dessa escolha: forças do atuador que variam
-bruscamente e uma carroçaria mais agitada do que na suspensão passiva. Além
-disso, a seta da força evidencia um aspeto que os gráficos de posição
-escondem: mesmo em repouso, o atuador tem de exercer cerca de 2,5~kN, o que
-teria custos energéticos num sistema real.

@@ -117,7 +117,8 @@ if guardarGraficos
 end
 
 %% Controlabilidade
-Mc = ctrb(A, B(:,2));
+Mc = ctrb(A, B(:,2))
+det(Mc)   % deve ser diferente de zero
 fprintf('\n--- Controlabilidade ---\n');
 fprintf('rank(Mc) = %d (precisa de ser 4)\n', rank(Mc));
 
@@ -127,6 +128,9 @@ PhiA = real(poly(p));                   % polinómio característico desejado
 phi  = polyvalm(PhiA, A);               % phi(A)
 K_manual = [0 0 0 1] / Mc * phi;        % fórmula de Ackermann "à mão"
 K = acker(A, B(:,2), p);                % o mesmo com acker
+
+s = tf('s');
+stepinfo(1/((s/200+1)*(s/30+1)^3))   % SettlingTime ≈ 0,25 s
 
 fprintf('\n--- Colocação de polos (contínuo) ---\n');
 disp('Polinómio desejado phi(s):'); disp(PhiA);

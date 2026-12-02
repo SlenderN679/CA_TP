@@ -11,6 +11,7 @@ explicitamente a aceleração, o curso da suspensão, a deflexão do pneu e a
 força, e escolher este compromisso de forma justificada.
 
 \subsection{Ausência de ação integral}
+\label{sec:acao_integral}
 Sem ação integral, o equilíbrio em malha fechada depende de $K$: com os polos
 do artigo fica um erro de 2,5~mm, mas com polos mais lentos a carroçaria chega
 a descer 25~cm quando a estrada sobe. Acrescentar um integrador sobre o curso
@@ -32,7 +33,7 @@ contínuo e um atuador dimensionado para esses picos.
   \item \textbf{Atuador ideal.} Não se modelou a saturação, a dinâmica nem o
     atraso do atuador.
   \item \textbf{Estado completo medido.} A lei $F = -Kx$ assume que os quatro
-    estados são medidos. O estado $x_4$ é uma variável auxiliar sem
-    significado físico direto, pelo que, na prática, seria necessário um
-    observador de estado.
+    estados são medidos. O estado $x_4$ não tem significado físico direto e
+    depende do perfil da estrada $z_E$, que não é medido, pelo que, na prática,
+    seria necessário um observador de estado.
 \end{itemize}

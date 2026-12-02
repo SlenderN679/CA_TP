@@ -207,10 +207,9 @@ fprintf('rank(Mc) = %d (precisa de ser 4)\n', rank(Mc));
 
 %% Colocação de polos (contínuo)
 % Com a realimentação $F = -K x$, a malha fechada é $\dot x = (A - B_1 K) x$.
-% Escolhem-se os polos do artigo, $-200$ e $-30$ (triplo), que dão um tempo de
-% estabelecimento de cerca de 4/30 ≈ 0,13 s sem sobre-elevação. O
-% polinómio característico desejado é
-%
+% Escolhem-se os polos do artigo, $-200$ e $-30$ (triplo), para um polo triplo, 
+% $t_s \approx 7{,}5/|p| \approx 0{,}25$ s, valor confirmado com |stepinfo|. 
+% O polinómio característico desejado é
 % $$\varphi(s) = (s + 200)(s + 30)^3$$
 %
 % e a fórmula de Ackermann dá o ganho

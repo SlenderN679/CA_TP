@@ -1,14 +1,14 @@
 % ----------------------------- 8 -------------------------------------
 \subsection{Interação 8 --- Animação salta para os 30~s}
 
-\textbf{Prompt.}
-\begin{quote}
-``A simulação salta de imediato para os 30s''
-\end{quote}
+\begin{promptbox}
+A simulação salta de imediato para os 30s
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Atribuiu o problema a \texttt{drawnow limitrate}
-e substituiu-o por \texttt{drawnow} seguido de \texttt{pause} com o intervalo
-entre frames.
+\begin{copilotbox}
+O problema está no \texttt{drawnow limitrate}. Substituído por
+\texttt{drawnow} seguido de \texttt{pause} com o intervalo entre frames.
+\end{copilotbox}
 
 \textbf{Análise crítica.} O diagnóstico estava parcialmente certo: sem pausa, o
 ciclo corre muito mais depressa do que o tempo real e \texttt{limitrate} salta

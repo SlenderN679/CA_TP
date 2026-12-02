@@ -1,25 +1,26 @@
 % ----------------------------- 3 -------------------------------------
 \subsection{Interação 3 --- Receber o modelo como argumento}
 
-\textbf{Prompt.}
-\begin{quote}
-``usa valores por defeito quando devia receber do sistema''
-\end{quote}
+\begin{promptbox}
+usa valores por defeito quando devia receber do sistema
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Alterou a assinatura para
-\texttt{simularSistema(sys, simul, modo, K)}, passando a usar \texttt{sys.A},
-\texttt{sys.B} e \texttt{simul.u}.
+\begin{copilotbox}
+Assinatura alterada para \texttt{simularSistema(sys, simul, modo, K)}, passando
+a usar \texttt{sys.A}, \texttt{sys.B} e \texttt{simul.u}. Excerto do código
+gerado:
+\begin{lstlisting}[language=Matlab, caption={Verificações desfasadas geradas na interação 3.}, label=lst:nargin]
+if nargin < 1 || isempty(modo)   % modo e o 3.o argumento
+...
+if nargin < 2 || isempty(K)      % K e o 4.o argumento
+\end{lstlisting}
+\end{copilotbox}
 
 \textbf{Análise crítica.}
 \begin{itemize}
   \item \emph{Correção matemática:} sem alterações ao cálculo.
   \item \emph{Qualidade do código:} as verificações dos argumentos não foram
-    atualizadas para a nova posição dos argumentos:
-\begin{lstlisting}[language=Matlab, caption={Verificações desfasadas geradas na interação 3.}]
-if nargin < 1 || isempty(modo)   % modo e o 3.o argumento
-...
-if nargin < 2 || isempty(K)      % K e o 4.o argumento
-\end{lstlisting}
+    atualizadas para a nova posição dos argumentos (Código~\ref{lst:nargin}).
     Chamar \texttt{simularSistema(sys, simul, "fechada")} sem \texttt{K} dava um
     erro do Matlab em vez da mensagem prevista. Os exemplos de utilização no
     cabeçalho também ficaram desatualizados.

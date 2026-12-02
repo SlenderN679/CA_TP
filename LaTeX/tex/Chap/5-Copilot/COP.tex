@@ -1,9 +1,30 @@
 % =====================================================================
-%  Capítulo 5 - Utilização do Copilot e análise crítica
+%  Capítulo 6 - Utilização do Copilot e análise crítica
 %  Estrutura segundo o guia do módulo (Avalia3, secções 3.4 a 3.7):
 %  prompt -> resposta -> análise crítica -> melhoramento -> reflexão
+%  Preâmbulo: \usepackage[most]{tcolorbox}
 % =====================================================================
 \begingroup\sloppy   % evita linhas longas com nomes de funções em \texttt
+
+% --- Caixas estilo "interface de chat" -------------------------------
+% Prompt enviado pelo grupo (à direita, cinzento)
+\newtcolorbox{promptbox}{enhanced, breakable,
+  colback=gray!8, colframe=gray!45, boxrule=0.5pt, arc=2mm,
+  left skip=2cm, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\sffamily\bfseries\footnotesize, coltitle=black,
+  colbacktitle=gray!20, title={Prompt do grupo},
+  attach boxed title to top right={yshift=-2mm, xshift=-3mm},
+  boxed title style={boxrule=0.4pt, colframe=gray!45, arc=1mm}}
+
+% Resposta do Copilot (à esquerda, azul)
+\newtcolorbox{copilotbox}{enhanced, breakable,
+  colback=blue!3, colframe=blue!55!black, boxrule=0.5pt, arc=2mm,
+  right skip=2cm, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\sffamily\bfseries\footnotesize, coltitle=white,
+  colbacktitle=blue!55!black, title={MATLAB Copilot},
+  attach boxed title to top left={yshift=-2mm, xshift=3mm},
+  boxed title style={boxrule=0pt, arc=1mm}}
+
 \chapter{Utilização do Copilot e análise crítica}
 \label{chap:copilot}
 
@@ -13,7 +34,7 @@ módulo: o \emph{prompt} utilizado, a resposta do Copilot, uma análise crítica
 segundo quatro critérios (correção matemática, adequação ao sistema, qualidade
 do código e coerência com o artigo base) e o melhoramento feito pelo grupo.
 
-Ao longo do trabalho usou-se também o Claude (Anthropic). Essa utilização está
+Ao longo do trabalho usou-se também o Claude. Essa utilização está
 declarada na Secção~\ref{sec:outras-ia}, por transparência, como pedem as
 Recomendações Gerais da Universidade do Minho para o uso de IA.
 

@@ -1,40 +1,34 @@
 \section{Síntese do algoritmo de controlo}
 \label{sec:resumo_algoritmo}
 
-O desenvolvimento realizado ao longo deste capítulo permitiu conceber e parametrizar um controlador ativo por realimentação completa de estado para a suspensão de um quarto de veículo, tanto no domínio contínuo como na sua versão digital para implementação em tempo real.
-
-A Tabela~\ref{tab:resumo_controladores} sintetiza os parâmetros de projeto, os polos impostos e os vetores de ganhos obtidos para ambas as formulações.
+A Tabela~\ref{tab:resumo_controladores} resume os parâmetros de projeto, os polos impostos e os vetores de ganhos obtidos para o controlador contínuo e para o controlador discreto.
 
 \begin{table}[htbp]
     \centering
+    \small
     \caption{Síntese comparativa entre o controlador contínuo e o controlador discreto.}
     \label{tab:resumo_controladores}
     \begin{tabular}{lcc}
         \hline
-        Parâmetro / Característica & Controlador Contínuo & Controlador Discreto ($T_s = 1\text{ ms}$) \\
+        Parâmetro & Contínuo & Discreto ($T_s = 1\text{ ms}$) \\
         \hline
-        Domínio de projeto & Plano complexo $s$ & Plano complexo $z$ ($z = e^{s T_s}$) \\
+        Domínio de projeto & Plano $s$ & Plano $z$ ($z = e^{s T_s}$) \\
         Polos em malha fechada & $\{-200,\,-30,\,-30,\,-30\}\text{ rad/s}$ & $\{0{,}8187,\,0{,}9704,\,0{,}9704,\,0{,}9704\}$ \\
-        Ganho $k_1$ (posição $z_C$) & $+7{,}2346 \times 10^5\text{ N/m}$ & $+6{,}7414 \times 10^5\text{ N/m}$ \\
-        Ganho $k_2$ (posição $z_R$) & $-1{,}3630 \times 10^5\text{ N/m}$ & $-1{,}2163 \times 10^5\text{ N/m}$ \\
-        Ganho $k_3$ (velocidade $\dot{z}_C$) & $+6{,}4794 \times 10^4\text{ N}\cdot\text{s/m}$ & $+6{,}0312 \times 10^4\text{ N}\cdot\text{s/m}$ \\
-        Ganho $k_4$ (estado aux. $x_4$) & $-2{,}2720 \times 10^3\text{ N}\cdot\text{s/m}$ & $-2{,}1420 \times 10^3\text{ N}\cdot\text{s/m}$ \\
-        Lei de atuação & $F(t) = -K\,x(t)$ & $F_d[k] = -K_d\,x[k]$ \\
+        $k_1$ (posição $z_C$) [N/m] & $2{,}3777 \times 10^5$ & $2{,}0691 \times 10^5$ \\
+        $k_2$ (posição $z_R$) [N/m] & $-2{,}2117 \times 10^5$ & $-1{,}7812 \times 10^5$ \\
+        $k_3$ (velocidade $\dot{z}_C$) [N$\cdot$s/m] & $3{,}2173 \times 10^4$ & $2{,}8569 \times 10^4$ \\
+        $k_4$ (estado aux. $x_4$) [N$\cdot$s/m] & $-5{,}4733 \times 10^3$ & $-4{,}9192 \times 10^3$ \\
+        Lei de controlo & $F(t) = -K\,x(t)$ & $F_d[k] = -K_d\,x[k]$ \\
         \hline
     \end{tabular}
 \end{table}
 
-\subsection{Fluxo de execução do algoritmo em tempo discreto}
-
-Para a execução em ambiente computacional ou num sistema embebido (microcontrolador) com período de amostragem $T_s = 1\text{ ms}$, o ciclo de controlo em malha fechada obedece à seguinte sequência de passos a cada instante de amostragem $k$:
+Num microcontrolador com $T_s = 1\text{ ms}$, o ciclo de controlo repete, em cada instante de amostragem $k$, três passos:
 
 \begin{enumerate}
-    \item \textbf{Aquisição e estimação do estado ($x[k]$):} leitura das grandezas cinemáticas do sistema ($z_C[k]$, $z_R[k]$, $\dot{z}_C[k]$ e $\dot{z}_R[k]$) e cálculo da quarta variável de estado auxiliar $x_4[k]$;
-    \item \textbf{Cálculo da ação de controlo ($F_d[k]$):} avaliação imediata do produto interno entre o vetor de ganhos discretos $K_d$ e o vetor de estado atual:
-    \begin{equation}
-        F_d[k] = -\left( k_{d,1}\,x_1[k] + k_{d,2}\,x_2[k] + k_{d,3}\,x_3[k] + k_{d,4}\,x_4[k] \right)
-    \end{equation}
-    \item \textbf{Atuação com retenção de ordem zero (ZOH):} aplicação do comando $F_d[k]$ ao atuador hidráulico/eletromagnético, mantendo a força constante durante todo o intervalo $k T_s \le t < (k+1) T_s$ até à leitura da amostra seguinte ($k+1$).
+    \item \textbf{Aquisição do estado:} leitura de $z_C[k]$, $z_R[k]$, $\dot{z}_C[k]$ e $\dot{z}_R[k]$ e cálculo da variável auxiliar $x_4[k]$. Como $x_4$ depende também do perfil da estrada $z_E$, que não é medido diretamente, na prática seria necessário estimá-lo com um observador de estado;
+    \item \textbf{Cálculo da força:} $F_d[k] = -K_d\,x[k]$;
+    \item \textbf{Atuação:} aplicação de $F_d[k]$ ao atuador, mantida constante (ZOH) até ao instante de amostragem seguinte.
 \end{enumerate}
 
-Com a formulação analítica e os ganhos dos controladores devidamente estabelecidos, o Capítulo 4 apresenta a validação numérica e a análise comparativa detalhada do desempenho da suspensão em malha aberta e em malha fechada para os diferentes perfis de irregularidade da estrada.
+O desempenho dos dois controladores em simulação, para diferentes perfis de estrada, é analisado no Capítulo~\ref{chap:simulacao}.

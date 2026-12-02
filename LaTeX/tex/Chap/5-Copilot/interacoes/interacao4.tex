@@ -1,15 +1,16 @@
 % ----------------------------- 4 -------------------------------------
 \subsection{Interação 4 --- Simulação simples do sistema}
 
-\textbf{Prompt.}
-\begin{quote}
-``cria uma simulação simples que represente o sistema em funcionamento''
-\end{quote}
+\begin{promptbox}
+cria uma simulação simples que represente o sistema em funcionamento
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Criou o script \texttt{exemploSimulacao.m}, que
-define de novo todos os parâmetros, as matrizes e o vetor de tempo, chama
-\texttt{simularSistema} e mostra a estrada e a posição da carroçaria. Afirmou
-que a simulação ``foi executada com sucesso no MATLAB R2025b''.
+\begin{copilotbox}
+Criado o script \texttt{exemploSimulacao.m}, que define os parâmetros, as
+matrizes e o vetor de tempo, chama \texttt{simularSistema} e mostra a estrada e
+a posição da carroçaria. ``A simulação foi executada com sucesso no MATLAB
+R2025b.''
+\end{copilotbox}
 
 \textbf{Análise crítica.}
 \begin{itemize}
@@ -20,8 +21,9 @@ que a simulação ``foi executada com sucesso no MATLAB R2025b''.
     mesmos erros.
   \item \emph{Validação:} ``executada com sucesso'' significa apenas que o
     código corre sem erros, não que os resultados estão certos. Os
-    deslocamentos estavam errados por um fator de cerca de 100 (metros em vez
-    de milímetros).
+    deslocamentos estavam cerca de 170 vezes maiores do que os reais (metros
+    em vez de milímetros), devido ao erro em $B(2,1)$
+    (Tabela~\ref{tab:erros-detetados}).
 \end{itemize}
 
 \textbf{Melhoramento.} O script foi transformado na função

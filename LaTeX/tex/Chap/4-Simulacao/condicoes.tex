@@ -3,15 +3,18 @@
 \label{sec:condicoes}
 
 Todas as simulações usam o modelo em espaço de estados do
-Capítulo~\ref{chap:malha-aberta}, integrado com \texttt{lsim} com passo de
-1~ms durante 15~s. Cada simulação começa no equilíbrio estático, com a
-gravidade já aplicada e a estrada no nível inicial:
+Capítulo~\ref{chap:malha_aberta}, integrado com \texttt{lsim} com passo de
+1~ms durante 15~s. Salvo indicação em contrário, cada simulação começa no
+equilíbrio estático, com a gravidade já aplicada e a estrada no nível inicial:
 \begin{equation}
-  x_0 = -\left(A - B_1 K\right)^{-1}\left(B_3 + B_2\, z_E(0)\right),
+  x_0 = -\left(A - B_2 K\right)^{-1}\left(B_3 + B_1\, z_E(0)\right),
+  \label{eq:x0_equilibrio}
 \end{equation}
 com $K = 0$ em malha aberta. Assim, os desvios mostrados nas figuras
 representam apenas a resposta à estrada, e não o assentamento do carro sob o
-seu peso.
+seu peso. As exceções são a validação em malha aberta
+(Secção~\ref{sec:simulacao_ma}) e as animações, que partem das molas sem
+deformação, como no artigo.
 
 A malha fechada usa o ganho contínuo $K$ da eq.~(22) do artigo. O controlador
 discreto com $T_s = 1$~ms dá respostas muito próximas: as diferenças máximas
@@ -40,7 +43,7 @@ A Tabela~\ref{tab:perfis} resume os perfis usados. A velocidade do carro é de
 10~m/s (36~km/h); a frequência a que cada perfil excita a suspensão é
 $f = v/\lambda$, em que $\lambda$ é o comprimento de onda da estrada.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Perfis de estrada simulados.}
 \label{tab:perfis}
@@ -57,8 +60,3 @@ Estrada aleatória & Norma ISO~8608, classe B & Estrada real irregular \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-Os gráficos deste capítulo foram produzidos com um \emph{script} em Python que
-implementa o mesmo modelo e os mesmos parâmetros do \texttt{TP.m}; os valores
-coincidem com os obtidos no Matlab (equilíbrios, ganhos $K$ e força em
-repouso).

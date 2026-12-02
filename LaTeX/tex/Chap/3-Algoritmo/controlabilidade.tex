@@ -1,14 +1,12 @@
 \section{Análise de controlabilidade}
 \label{sec:controlabilidade}
 
-Antes de proceder ao projeto de uma lei de controlo por realimentação do vetor de estado, é imprescindível verificar se o sistema dinâmico é \textbf{completamente controlável}. Na teoria do controlo moderno, um sistema linear invariante no tempo (LTI) de ordem $n$ diz-se completamente controlável se existir um sinal de controlo admissível capaz de transferir o vetor de estado $x(t)$ de qualquer estado inicial $x(t_0)$ para qualquer estado final desejado $x(t_1)$ num intervalo de tempo finito.
-
 \subsection{Critério algébrico de Kalman}
 
-No modelo da suspensão de um quarto de veículo ($n = 4$ variáveis de estado), a única entrada manipulada pelo controlador é a força vertical exercida pelo atuador ativo, $u_2(t) = F(t)$. A forma como esta força atua diretamente sobre as derivadas dos estados é descrita pela segunda coluna da matriz de entradas $B$:
+Antes de projetar a lei de controlo, verifica-se se o sistema é \textbf{completamente controlável}, isto é, se a força do atuador consegue levar o estado de qualquer valor inicial a qualquer valor final num tempo finito. No modelo da suspensão ($n = 4$ variáveis de estado), a única entrada manipulada pelo controlador é a força do atuador, $u_2(t) = F(t)$, que atua sobre os estados através da segunda coluna da matriz $B$:
 
 \begin{equation}
-    B_2 = B_{:,2} = \begin{bmatrix}
+    B_2 = \begin{bmatrix}
         0 \\[4pt]
         0 \\[4pt]
         \dfrac{1}{m_c} \\[10pt]
@@ -24,31 +22,29 @@ No modelo da suspensão de um quarto de veículo ($n = 4$ variáveis de estado),
     \label{eq:vetor_B2}
 \end{equation}
 
-Segundo o critério algébrico de Kalman, o par $(A, B_2)$ é completamente controlável se e só se a matriz de controlabilidade $\mathcal{M}_c$, de dimensão $4 \times 4$, tiver característica (\textit{rank}) máxima, igual à ordem do sistema:
+Segundo o critério de Kalman, o par $(A, B_2)$ é completamente controlável se e só se a matriz de controlabilidade $\mathcal{M}_c$ tiver característica (\textit{rank}) igual à ordem do sistema:
 
 \begin{equation}
     \mathcal{M}_c = \begin{bmatrix} B_2 & A B_2 & A^2 B_2 & A^3 B_2 \end{bmatrix}, \qquad \text{rank}(\mathcal{M}_c) = 4
     \label{eq:matriz_controlabilidade}
 \end{equation}
 
-Esta condição equivale a exigir que as quatro colunas de $\mathcal{M}_c$ sejam linearmente independentes, ou seja, que a matriz seja não singular ($\det(\mathcal{M}_c) \neq 0$).
+Como $\mathcal{M}_c$ é quadrada ($4 \times 4$), esta condição equivale a $\det(\mathcal{M}_c) \neq 0$.
 
 \subsection{Cálculo numérico e interpretação física}
 
-Avaliando a matriz de controlabilidade em MATLAB através da instrução \texttt{Mc = ctrb(A, B(:,2))}, obtém-se a seguinte matriz numérica:
+Avaliando a matriz de controlabilidade em MATLAB através da instrução \texttt{Mc = ctrb(A, B(:,2))}, obtém-se:
 
 \begin{equation}
     \mathcal{M}_c = \begin{bmatrix}
-        0 & 0{,}00345 & -0{,}04905 & 2{,}8110 \\
-        0 & -0{,}02500 & 1{,}05560 & 90{,}282 \\
-        0{,}00345 & -0{,}04905 & 2{,}81100 & -275{,}54 \\
-        -0{,}02500 & 1{,}05560 & 90{,}2820 & -5579{,}4
+        0 & 0{,}00345 & -0{,}04905 & -0{,}4007 \\
+        0 & -0{,}02500 & 1{,}0556 & 92{,}098 \\
+        0{,}00345 & -0{,}04905 & -0{,}4007 & 249{,}00 \\
+        -0{,}02500 & 0 & 135{,}46 & -5663{,}1
     \end{bmatrix}
     \label{eq:mc_numerica}
 \end{equation}
 
-O cálculo da característica através do comando \texttt{rank(Mc)} devolve o valor $4$, confirmando que a matriz $\mathcal{M}_c$ possui característica completa e é invertível ($\det(\mathcal{M}_c) \approx -1{,}34 \times 10^{-3} \neq 0$).
+O comando \texttt{rank(Mc)} devolve o valor $4$, e $\det(\mathcal{M}_c) \approx -0{,}168 \neq 0$, pelo que o sistema é completamente controlável.
 
-Do ponto de vista físico e mecânico, este resultado possui um significado relevante: embora o sistema disponha de apenas um atuador montado entre a massa não suspensa e a massa suspensa (sistema subatuado em número de entradas face aos dois graus de liberdade), o acoplamento dinâmico introduzido pela mola ($k_s$) e pelo amortecedor ($b_s$) transmite a ação de controlo a todas as variáveis internas. Consequentemente, a força $F(t)$ permite governar simultaneamente o deslocamento e a velocidade da carroçaria ($x_1, x_3$) bem como a dinâmica da roda ($x_2, x_4$).
-
-A verificação de $\text{rank}(\mathcal{M}_c) = 4$ assegura, portanto, que não existem modos internos não controláveis e garante a existência e unicidade da solução para o problema de colocação arbitrária de polos abordado na secção seguinte.
+Do ponto de vista físico, embora exista apenas um atuador para dois graus de liberdade, a força $F$ atua diretamente sobre as duas massas e o acoplamento introduzido pela mola ($k_s$) e pelo amortecedor ($b_s$) transmite a ação de controlo a todas as variáveis de estado. Não existem, portanto, modos não controláveis, o que garante que os quatro polos em malha fechada podem ser colocados em qualquer posição desejada (Secção~\ref{sec:colocacao_polos_continuo}).

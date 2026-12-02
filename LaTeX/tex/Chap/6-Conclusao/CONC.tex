@@ -9,9 +9,9 @@ Os objetivos definidos foram cumpridos, desde a formulação matemática da susp
 
 A modelação física foi desenvolvida através das equações de Euler-Lagrange para um sistema mecânico de dois graus de liberdade, representando a massa suspensa da carroçaria e a massa não suspensa da roda. A partir das equações diferenciais do movimento, obteve-se a representação linear em espaço de estados com quatro variáveis de estado, incluindo a força da gravidade e a força vertical do atuador ativo.
 
-A análise estacionária e modal em malha aberta confirmou a consistência do modelo com o artigo de referência de Wéber e Kuczmann (2019), permitindo identificar a gralha no coeficiente de amortecimento do pneu ($b_p = 1120\text{ N}\cdot\text{s/m}$) e caracterizar os dois modos naturais subamortecidos do veículo: o modo dominante da carroçaria a $1{,}35\text{ Hz}$ e o modo da roda a $11{,}6\text{ Hz}$.
+A análise estacionária e modal em malha aberta confirmou a consistência do modelo com o artigo de referência de Wéber e Kuczmann (2019), permitindo identificar uma gralha no coeficiente de amortecimento do pneu (1220 em vez de $b_p = 1120\text{ N}\cdot\text{s/m}$) e caracterizar os dois modos naturais subamortecidos do veículo: o modo dominante da carroçaria a $1{,}35\text{ Hz}$ e o modo da roda a $11{,}6\text{ Hz}$.
 
-Para o projeto do controlo ativo, verificou-se a controlabilidade completa do sistema e aplicou-se a fórmula de Ackermann para alocar os polos em malha fechada nas posições $p = \{-200, -30, -30, -30\}\text{ rad/s}$, impondo um regime criticamente amortecido.
+Para o projeto do controlo ativo, verificou-se a controlabilidade completa do sistema e aplicou-se a fórmula de Ackermann para alocar os polos em malha fechada nas posições $p = \{-200, -30, -30, -30\}\text{ rad/s}$, eliminando as oscilações da resposta.
 
 Por fim, o sistema foi discretizado por retenção de ordem zero com um período de amostragem de $T_s = 1\text{ ms}$, escolhido em função da constante de tempo do polo mais rápido ($\tau_{\text{min}} = 5\text{ ms}$), obtendo-se o vetor de ganhos discreto $K_d$ diretamente no plano complexo $z$.
 
@@ -19,7 +19,7 @@ Por fim, o sistema foi discretizado por retenção de ordem zero com um período
 
 Os modelos e algoritmos foram implementados em MATLAB, integrando a resposta temporal, a análise modal e a animação visual sincronizada do veículo sobre diferentes perfis de pavimento.
 
-Nas simulações realizadas, o controlador ativo eliminou por completo as oscilações livres da carroçaria, reduzindo o tempo de estabelecimento de cerca de $5{,}68\text{ s}$ para menos de $0{,}20\text{ s}$ e diminuindo o curso máximo da suspensão em todos os perfis testados.
+Nas simulações realizadas, o controlador ativo eliminou por completo as oscilações livres da carroçaria, reduzindo o tempo de estabelecimento de cerca de $5{,}68\text{ s}$ para cerca de $0{,}25\text{ s}$ e diminuindo o curso máximo da suspensão em todos os perfis testados.
 
 O melhor desempenho verificou-se na frequência de ressonância da carroçaria ($1{,}35\text{ Hz}$), onde a amplitude de oscilação desceu de $\pm 60\text{ mm}$ para $\pm 8{,}7\text{ mm}$ e a aceleração eficaz foi reduzida em $80\%$. Os testes de robustez confirmaram ainda que a trajetória da carroçaria permanece praticamente inalterada para variações de massa entre $250$ e $450\text{ kg}$.
 
@@ -29,12 +29,14 @@ Por outro lado, os resultados mostraram que a colocação direta de polos degrad
 
 \section*{Limitações}
 
-Apesar dos resultados obtidos, foram identificadas algumas limitações inerentes ao modelo e à estratégia de controlo adotada. A ausência de ação integral na realimentação de estado origina um erro estacionário de posicionamento de $-2{,}5\text{ mm}$ após o degrau e exige uma força permanente de $2{,}48\text{ kN}$ ao atuador para sustentar parte do peso do veículo, atingindo picos de $7{,}0\text{ kN}$ em impactos bruscos.
+Apesar dos resultados obtidos, foram identificadas algumas limitações inerentes ao modelo e à estratégia de controlo adotada. A ausência de ação integral na realimentação de estado origina um erro em regime de cerca de $2{,}5\text{ mm}$ após o degrau. Além disso, o atuador tem de exercer uma força permanente de $2{,}48\text{ kN}$ para sustentar parte do peso do veículo, com picos de $7{,}0\text{ kN}$ em impactos bruscos.
 
 O modelo linear com contacto pontual do pneu permite ainda que a roda exerça forças de tração sobre a estrada em degraus ou lombas acentuadas, não representando a perda real de contacto com o pavimento.
 
-Por fim, o controlador assume a medição direta das quatro variáveis de estado, incluindo a variável auxiliar $x_4$ sem significado físico direto, e considera um atuador ideal sem limites de saturação nem atrasos dinâmicos.
+Por fim, o controlador assume a medição direta das quatro variáveis de estado, incluindo a variável auxiliar $x_4$, que depende do perfil da estrada e exigiria na prática um observador de estado, e considera um atuador ideal sem limites de saturação nem atrasos dinâmicos.
 
 \section*{Considerações finais}
 
 Em suma, o trabalho permitiu consolidar a ligação entre a modelação física em espaço de estados, o projeto de controladores por colocação de polos e a discretização de sistemas digitais aplicada a um problema clássico de engenharia automóvel. Os resultados obtidos demonstram que o controlo ativo suprime eficazmente a ressonância e estabiliza rapidamente a carroçaria, evidenciando simultaneamente os compromissos físicos entre conforto, aderência e esforço de atuação inerentes a este tipo de sistemas.
+
+\input{tex/Chap/6-Conclusao/contribuicoes}

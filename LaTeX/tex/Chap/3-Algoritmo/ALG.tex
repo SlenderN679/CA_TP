@@ -1,29 +1,29 @@
 \chapter{Algoritmos de controlo e sistema em malha fechada}
 \label{chap:algoritmo}
 
-O projeto de um sistema de controlo ativo para a suspensão de um quarto de veículo visa superar as limitações estruturais do regime passivo analisadas no Capítulo~\ref{chap:malha_aberta}, nomeadamente o elevado tempo de estabelecimento da carroçaria e a amplificação vibratória na frequência de ressonância. Para alcançar este objetivo, introduz-se um atuador ativo montado em paralelo com a mola e o amortecedor da suspensão, comandado por uma lei de controlo por \textbf{realimentação completa do vetor de estado}.
+O projeto de um sistema de controlo ativo para a suspensão de um quarto de veículo visa superar as limitações do regime passivo analisadas no Capítulo~\ref{chap:malha_aberta}, nomeadamente o elevado tempo de estabelecimento da carroçaria e a amplificação vibratória na frequência de ressonância. Para tal, introduz-se um atuador montado em paralelo com a mola e o amortecedor da suspensão, comandado por uma lei de controlo por \textbf{realimentação completa do vetor de estado}.
 
-Nesta arquitetura de controlo, a força vertical $F(t)$ exercida pelo atuador é calculada a cada instante como uma combinação linear das quatro variáveis de estado do sistema ($x_1 = z_C$, $x_2 = z_R$, $x_3 = \dot{z}_C$ e $x_4$), ponderadas por um vetor de ganhos $K$:
+Nesta arquitetura, a força vertical $F(t)$ exercida pelo atuador é calculada a cada instante como uma combinação linear das quatro variáveis de estado do sistema ($x_1 = z_C$, $x_2 = z_R$, $x_3 = \dot{z}_C$ e $x_4$), ponderadas por um vetor de ganhos $K$:
 
 \begin{equation}
     F(t) = -K\,x(t) = -\begin{bmatrix} k_1 & k_2 & k_3 & k_4 \end{bmatrix} \begin{bmatrix} x_1(t) \\ x_2(t) \\ x_3(t) \\ x_4(t) \end{bmatrix}
     \label{eq:lei_controlo_mf}
 \end{equation}
 
-Ao fechar a malha de controlo através da relação~\eqref{eq:lei_controlo_mf}, a dinâmica do sistema passa a ser governada pela matriz de estado modificada $A_{\text{mf}} = A - B_2 K$, permitindo reposicionar arbitrariamente os polos em malha fechada no semiplano esquerdo do plano complexo $s$ e impor um comportamento criticamente amortecido e rápido.
+Ao fechar a malha através da relação~\eqref{eq:lei_controlo_mf}, a dinâmica do sistema passa a ser governada pela matriz de estado $A_{\text{mf}} = A - B_2 K$, o que permite reposicionar os polos em malha fechada no semiplano esquerdo do plano complexo $s$ e impor um comportamento rápido e sem oscilações.
 
-O desenvolvimento, a discretização e a validação dos algoritmos de controlo encontram-se organizados em quatro etapas sequenciais:
+O projeto do controlador organiza-se em três etapas:
 
 \begin{itemize}
-    \item \textbf{Análise de controlabilidade:} verificação do critério algébrico de Kalman para garantir que todos os modos internos do sistema podem ser influenciados exclusivamente pela força do atuador;
+    \item \textbf{Análise de controlabilidade:} verificação do critério de Kalman, para garantir que todos os modos do sistema podem ser influenciados pela força do atuador;
 
-    \item \textbf{Projeto do controlador contínuo por colocação de polos:} determinação analítica (fórmula de Ackermann) e numérica do vetor de ganhos $K$ no plano $s$, alocando os polos em malha fechada nas posições desejadas;
+    \item \textbf{Projeto do controlador contínuo por colocação de polos:} cálculo do vetor de ganhos $K$ pela fórmula de Ackermann, colocando os polos em malha fechada nas posições desejadas;
 
-    \item \textbf{Discretização e projeto do controlador digital:} conversão do modelo contínuo para tempo discreto por retenção de ordem zero (ZOH) com seleção fundamentada do período de amostragem $T_s$, seguida do mapeamento dos polos para o plano $z$ e obtenção do vetor de ganhos discreto;
-
-    \item \textbf{Simulação e análise comparativa em malha fechada:} avaliação comparativa do desempenho temporal da suspensão em malha aberta, malha fechada contínua ($K$) e malha fechada discreta ($K_d$), analisando a atenuação das oscilações da carroçaria e o esforço exigido ao atuador.
+    \item \textbf{Discretização e projeto do controlador digital:} conversão do modelo para tempo discreto por retenção de ordem zero (ZOH), escolha do período de amostragem $T_s$ e cálculo do vetor de ganhos discreto $K_d$.
 \end{itemize}
 
+A simulação e a comparação entre malha aberta e malha fechada são apresentadas no Capítulo~\ref{chap:simulacao}.
+\clearpage
 \input{tex/Chap/3-Algoritmo/controlabilidade}
 \input{tex/Chap/3-Algoritmo/colocacao-polos-continuo}
 \input{tex/Chap/3-Algoritmo/discretizacao}

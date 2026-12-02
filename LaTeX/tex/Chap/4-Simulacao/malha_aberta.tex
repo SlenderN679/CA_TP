@@ -1,49 +1,29 @@
 \section{Simulação temporal em malha aberta}
 \label{sec:simulacao_ma}
 
-Para avaliar o desempenho dinâmico da suspensão passiva ($F = 0\text{ N}$) em condições realistas de circulação, realizou-se um conjunto de simulações temporais no ambiente MATLAB recorrendo à função \texttt{lsim} sobre o modelo contínuo em espaço de estados:
-
-\begin{equation}
-    \dot{x}(t) = A\,x(t) + \begin{bmatrix} B_{:,1} & B_{:,3} \end{bmatrix} \begin{bmatrix} z_E(t) \\ 1 \end{bmatrix}, \qquad y(t) = C\,x(t)
-    \label{eq:sistema_ma_sim}
-\end{equation}
-
-As simulações foram executadas durante um horizonte temporal de $t_{\text{fim}} = 15\text{ s}$ com um passo de integração fixo de $\Delta t = 0{,}001\text{ s}$ ($1\text{ ms}$), garantindo resolução temporal suficiente para captar tanto o modo lento da carroçaria ($T_1 \approx 0{,}74\text{ s}$) como as oscilações rápidas da roda ($T_2 \approx 0{,}086\text{ s}$). Na animação gráfica sincronizada (\texttt{simularSistema}), o estado inicial é definido diretamente no ponto de equilíbrio estático $x_0 = -A^{-1}(B_{:,1}\,z_E(0) + B_{:,3})$, evitando o transitório inicial artificial provocado pela compressão gravítica das molas.
+Esta secção descreve os perfis de estrada usados nas simulações e valida o comportamento da suspensão passiva ($F = 0\text{ N}$).
 
 \subsection{Modelação dos perfis de excitação da estrada}
 
-A função auxiliar \texttt{perfilEstrada} implementa cinco perfis distintos de irregularidade do pavimento $z_E(t)$, parametrizados para uma velocidade longitudinal de referência do veículo $v = 10\text{ m/s}$ ($36\text{ km/h}$):
+A função \texttt{perfilEstrada} gera os cinco perfis da Tabela~\ref{tab:perfis}, para uma velocidade do veículo $v = 10\text{ m/s}$ (36~km/h):
 
 \begin{enumerate}
-    \item \textbf{Degrau (\textit{lancil}):} representa uma descontinuidade vertical abrupta de altura $h = 0{,}05\text{ m}$ ($5\text{ cm}$), aplicada entre $t_{\text{sobe}} = 5\text{ s}$ e $t_{\text{desce}} = 10\text{ s}$:
-    \begin{equation}
-        z_E(t) = \begin{cases}
-            0{,}05\text{ m}, & 5 \le t < 10\text{ s} \\
-            0\text{ m}, & \text{restantes instantes}
-        \end{cases}
-    \end{equation}
-    Este perfil permite validar diretamente a resposta transitória face à Figura~4 do artigo de referência, apesar de constituir uma idealização matemática com derivada infinita nas transições.
+    \item \textbf{Degrau (lancil):} subida de 5~cm entre $t_{\text{sobe}} = 5\text{ s}$ e $t_{\text{desce}} = 10\text{ s}$. Permite a comparação direta com o artigo, mas é uma idealização com derivada infinita nas transições.
 
-    \item \textbf{Rampa suave (meio cosseno):} substitui os saltos instantâneos do degrau por transições contínuas em posição e velocidade de duração $T_r = 0{,}2\text{ s}$ e amplitude $h = 0{,}05\text{ m}$, utilizando a função de suavização:
+    \item \textbf{Rampa suave:} a mesma variação de 5~cm, com transições em meio cosseno de duração $T_r = 0{,}2\text{ s}$, contínuas em posição e velocidade:
     \begin{equation}
         s(\tau) = \frac{1}{2}\left[1 - \cos\left(\frac{\pi \tau}{T_r}\right)\right], \qquad 0 \le \tau \le T_r
     \end{equation}
-    Este perfil elimina excitações impulsivas não físicas mantendo a mesma variação total de cota ($5\text{ cm}$).
 
-    \item \textbf{Sequência de lombas curtas:} modela uma sucessão de $N = 5$ lombas periódicas de perfil sinusoidal com altura $h_l = 0{,}02\text{ m}$ ($2\text{ cm}$) e comprimento espacial $L_l = 0{,}3\text{ m}$, espaçadas temporalmente de $0{,}5\text{ s}$ a partir de $t = 5\text{ s}$. À velocidade de $10\text{ m/s}$, cada lomba possui uma duração de apenas $T_l = L_l / v = 30\text{ ms}$, funcionando como uma excitação impulsiva de alta frequência sobre o conjunto da roda.
+    \item \textbf{Lombas curtas:} cinco lombas de 2~cm de altura e $L_l = 0{,}3\text{ m}$ de comprimento, espaçadas de 0,5~s a partir de $t = 5\text{ s}$. Cada lomba dura apenas $T_l = L_l / v = 30\text{ ms}$, o que a torna uma excitação rápida.
 
-    \item \textbf{Estrada sinusoidal (análise de ressonância):} impõe uma ondulação harmónica de amplitude $A_{\text{onda}} = 0{,}01\text{ m}$ ($1\text{ cm}$) e comprimento de onda $\lambda$, cuja frequência temporal de excitação é dada por $f = v / \lambda$:
+    \item \textbf{Estrada sinusoidal:} ondulação de amplitude $A_{\text{onda}} = 1\text{ cm}$ e comprimento de onda $\lambda$, com frequência de excitação $f = v/\lambda$:
     \begin{equation}
         z_E(t) = A_{\text{onda}} \sin\left(2\pi \frac{v}{\lambda}(t - t_{\text{sobe}})\right), \qquad t_{\text{sobe}} \le t < t_{\text{desce}}
     \end{equation}
-    Ajustando o comprimento de onda $\lambda$, é possível excitar seletivamente cada um dos modos naturais identificados na análise modal:
-    \begin{itemize}
-        \item Para $\lambda = 7{,}4\text{ m}$, resulta $f \approx 1{,}35\text{ Hz}$, coincidindo com a frequência natural da carroçaria ($f_1 = 1{,}35\text{ Hz}$) e provocando a sua ressonância;
-        \item Para $\lambda = 0{,}86\text{ m}$, resulta $f \approx 11{,}6\text{ Hz}$, excitando a ressonância da massa não suspensa ($f_2 = 11{,}6\text{ Hz}$);
-        \item Para ondas muito curtas ($\lambda < 0{,}5\text{ m}$, $f > 20\text{ Hz}$), a suspensão atua como um filtro passa-baixo, atenuando quase integralmente as oscilações transmitidas à carroçaria.
-    \end{itemize}
+    Com $\lambda = 7{,}4\text{ m}$ ($f \approx 1{,}35\text{ Hz}$) excita-se a ressonância da carroçaria; com $\lambda = 0{,}86\text{ m}$ ($f \approx 11{,}6\text{ Hz}$), a da roda.
 
-    \item \textbf{Estrada aleatória (norma ISO~8608):} gera um perfil estocástico realista por filtragem passa-baixo de ruído branco gaussiano $w(t)$, de acordo com a densidade espetral de potência definida pela norma ISO~8608 para a classe de pavimento~B (rugosidade $G_d(n_0) = 64 \times 10^{-6}\text{ m}^3$ à frequência espacial de referência $n_0 = 0{,}1\text{ ciclos/m}$ e frequência espacial de corte $n_{00} = 0{,}011\text{ ciclos/m}$):
+    \item \textbf{Estrada aleatória (ISO~8608, classe~B):} ruído branco $w(t)$ filtrado de acordo com a norma, com rugosidade $G_d(n_0) = 64 \times 10^{-6}\text{ m}^3$, $n_0 = 0{,}1\text{ ciclos/m}$ e $n_{00} = 0{,}011\text{ ciclos/m}$:
     \begin{equation}
         \dot{z}_E(t) = -2\pi n_{00} v\, z_E(t) + 2\pi n_0 \sqrt{G_d(n_0)\, v}\, w(t)
     \end{equation}
@@ -51,21 +31,12 @@ A função auxiliar \texttt{perfilEstrada} implementa cinco perfis distintos de 
 
 \subsection{Discussão dos resultados e limitações da suspensão passiva}
 
-A Figura~\ref{fig:resposta_ma_degrau} ilustra a evolução temporal do deslocamento vertical da carroçaria $z_C(t)$ em malha aberta para o ensaio de validação ao degrau, partindo das condições iniciais nulas ($x(0) = 0$) até ao final da simulação.
-
-\begin{figure}[H]
-    \centering
-    %\includegraphics[width=0.82\textwidth]{./img/malha_aberta_degrau.png}
-    \caption{Evolução temporal da posição vertical da carroçaria $z_C(t)$ em malha aberta para excitação em degrau de $5\text{ cm}$ ($t \in [5, 10]\text{ s}$).}
-    \label{fig:resposta_ma_degrau}
-\end{figure}
-
-A observação conjunta da Figura~\ref{fig:resposta_ma_degrau} e das simulações realizadas para os restantes perfis de estrada permite extrair três conclusões fundamentais sobre o comportamento do sistema em malha aberta:
+A Figura~\ref{fig:anim-artigo} reproduz as condições do artigo: simulação a partir das molas sem deformação ($x(0) = 0$) e degrau permanente de 5~cm aos 10~s. Em malha aberta, observa-se que:
 
 \begin{itemize}
-    \item \textbf{Transitório inicial e validação estacionária:} partindo de $z_C(0) = 0$, a carroçaria afunda sob o efeito da gravidade e oscila em torno da posição de equilíbrio estático $\bar{z}_C = -13{,}81\text{ cm}$, estabilizando antes de $t = 5\text{ s}$. Após a subida do degrau de $5\text{ cm}$, o sistema oscila em torno do novo patamar $\bar{z}_C = -8{,}81\text{ cm}$, reproduzindo fielmente o comportamento reportado na literatura;
+    \item \textbf{Validação:} a carroçaria afunda sob o efeito da gravidade e oscila durante cerca de 6~s até assentar em $\bar{z}_C = -13{,}81\text{ cm}$; após o degrau, volta a oscilar antes de assentar em $\bar{z}_C = -8{,}81\text{ cm}$. Estes valores coincidem com os do artigo (Tabela~\ref{tab:validacao_equilibrio});
 
-    \item \textbf{Elevado tempo de estabelecimento e sobre-elevação:} devido ao reduzido coeficiente de amortecimento do modo da carroçaria ($\zeta_1 = 0{,}0829$), cada perturbação no pavimento desencadeia uma resposta fortemente subamortecida, com sobre-elevação acentuada e oscilações persistentes durante aproximadamente $5{,}7\text{ s}$ ($t_s \approx 5{,}68\text{ s}$), degradando significativamente o conforto dos passageiros;
+    \item \textbf{Oscilações prolongadas:} devido ao baixo amortecimento do modo da carroçaria ($\zeta = 0{,}083$), cada perturbação provoca uma resposta muito subamortecida, com oscilações durante cerca de 5,7~s, o que degrada o conforto dos passageiros;
 
-    \item \textbf{Compromisso estrutural da suspensão passiva:} em regime passivo, os coeficientes $k_s$ e $b_s$ são fixos. Aumentar $b_s$ para amortecer rapidamente as oscilações lentas da carroçaria e reduzir o pico de ressonância a $1{,}35\text{ Hz}$ tornaria a suspensão excessivamente rígida a altas frequências (como nas lombas curtas), transmitindo impactos bruscos ao habitáculo. Esta limitação física justifica a introdução de um atuador ativo e o projeto de um controlador por realimentação de estado em malha fechada, desenvolvido no Capítulo~\ref{ch:malha_fechada}.
+    \item \textbf{Compromisso da suspensão passiva:} como $k_s$ e $b_s$ são fixos, aumentar $b_s$ para amortecer as oscilações lentas da carroçaria tornaria a suspensão mais rígida a altas frequências (como nas lombas curtas), transmitindo mais impactos ao habitáculo. Esta limitação justifica a introdução de um atuador ativo e do controlador projetado no Capítulo~\ref{chap:algoritmo}.
 \end{itemize}

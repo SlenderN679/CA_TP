@@ -1,15 +1,16 @@
 % ----------------------------- 7 -------------------------------------
 \subsection{Interação 7 --- Animação repetida e eixo instável}
 
-\textbf{Prompt.}
-\begin{quote}
-``A simulação é repetida 3 vezes e o eixo vertical está constantemente a
-alterar os seus limites, dificultando a leitura''
-\end{quote}
+\begin{promptbox}
+A simulação é repetida 3 vezes e o eixo vertical está constantemente a
+alterar os seus limites, dificultando a leitura
+\end{promptbox}
 
-\textbf{Resposta do Copilot.} Passou a criar os objetos gráficos uma só vez e
-a atualizá-los com \texttt{set}, fixou os limites verticais e fecha as figuras
-anteriores antes de abrir novas.
+\begin{copilotbox}
+Os objetos gráficos passam a ser criados uma só vez e atualizados com
+\texttt{set}; os limites verticais ficam fixos e as figuras anteriores são
+fechadas antes de abrir novas.
+\end{copilotbox}
 
 \textbf{Análise crítica.} Atualizar os objetos com \texttt{set} é a técnica
 correta e melhorou o desempenho. O eixo instável foi resolvido fixando os

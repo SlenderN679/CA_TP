@@ -2,13 +2,13 @@
 \section{Síntese do desempenho}
 \label{sec:sintese}
 
-A Tabela~\ref{tab:metricas} e a Figura~\ref{fig:conforto} resumem os seis
-perfis. O controlador reduz o curso da suspensão em todos os casos, mas só
-melhora o conforto nas excitações lentas (rampa e ressonância da carroçaria).
-Nas excitações rápidas e na estrada aleatória, a aceleração da carroçaria
-aumenta.
+A Tabela~\ref{tab:metricas} resume os seis perfis. O controlador reduz o curso
+da suspensão em todos os casos, mas só melhora o conforto nas excitações lentas
+(rampa e ressonância da carroçaria, onde a aceleração eficaz desce até 80\%).
+Nas excitações rápidas (lombas curtas e onda a 11,6~Hz) e na estrada aleatória,
+a aceleração da carroçaria aumenta.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Métricas de desempenho por perfil de estrada (suspensão passiva
 $\rightarrow$ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s.}
@@ -33,13 +33,3 @@ Os valores do degrau servem apenas para comparar com o artigo: um degrau
 vertical é uma idealização que provoca acelerações e deflexões do pneu
 irrealistas (50,0~mm, quase três vezes a deflexão estática). Para avaliar o
 conforto, a rampa de 0,2~s é a referência mais realista.
-
-\begin{figure}[H]
-  \centering
-  %\input{fig/fig_4_4_conforto_por_estrada}
-  \caption{Aceleração RMS da carroçaria por tipo de estrada. O controlador por
-  colocação de polos melhora o conforto em excitações lentas (ressonância da
-  carroçaria: de 2,46 para 0,50~m/s$^2$) e piora-o em excitações rápidas
-  (lombas curtas e onda a 11,6~Hz).}
-  \label{fig:conforto}
-\end{figure}

@@ -14,16 +14,16 @@ sensibilidade a parâmetros do modelo e do controlador e compara os resultados
 com o artigo base. O resultado principal é que o controlador reduz sempre o
 curso da suspensão, mas só melhora o conforto em excitações lentas.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \resizebox{\textwidth}{!}{\input{graph/codigo.tex}}
- \caption{Organização do código Matlab. As setas indicam que ficheiro chama
+  \caption{Organização do código Matlab. As setas indicam que ficheiro chama
   qual; os retângulos a tracejado são os resultados gerados.}
   \label{fig:codigo}
 \end{figure}
 
-\input{tex/Chap/4-Simulacao/malha_aberta}
 \input{tex/Chap/4-Simulacao/condicoes}
+\input{tex/Chap/4-Simulacao/malha_aberta}
 \input{tex/Chap/4-Simulacao/degrau}
 \input{tex/Chap/4-Simulacao/ressonancia}
 \input{tex/Chap/4-Simulacao/rapidas}
@@ -37,4 +37,5 @@ curso da suspensão, mas só melhora o conforto em excitações lentas.
   pagecommand={\chapter{Live script}\label{chap:livescript}}]{img/TP_live.pdf}
 \includepdf[pages=2-, scale=0.9, trim=0 2cm 0 0, clip,
   pagecommand={\thispagestyle{plain}}]{img/TP_live.pdf}
+  
 \endgroup
