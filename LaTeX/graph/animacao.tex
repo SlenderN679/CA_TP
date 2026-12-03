@@ -1,0 +1,37 @@
+% Fig. - Imagem de um dos vídeos da animação, com os elementos numerados
+% Requer: \usetikzlibrary{arrows.meta} e img/anim_exemplo.png
+%   (frame de suspensao_MF_artigo.mp4 em t = 10,07 s, logo após o degrau)
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  marca/.style={circle, fill=corMF, draw=white, thick, text=white,
+                font=\scriptsize\bfseries, inner sep=1pt, minimum size=4.6mm},
+  nota/.style={font=\footnotesize, align=left, text width=0.48\textwidth}]
+  \node[anchor=south west, inner sep=0] (img) at (0,0)
+       {\includegraphics[width=\textwidth]{img/anim_exemplo.png}};
+  \draw[gray!60] ([shift={(0.25pt,0.25pt)}]img.south west) rectangle ([shift={(-0.25pt,-0.25pt)}]img.north east);
+  % coordenadas relativas à imagem: (0,0) canto inferior esquerdo, (1,1) superior direito
+  \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+    \node[marca] at (0.31,0.315) {1};
+    \node[marca] at (0.19,0.50) {2};
+    \node[marca] at (0.50,0.61) {3};
+    \node[marca] at (0.10,0.585) {4};
+    \node[marca] at (0.12,0.78) {5};
+    \node[marca] at (0.975,0.95) {6};
+  \end{scope}
+  % legenda das marcas
+  \node[nota, anchor=north west] at ([yshift=-2mm]img.south west) {
+    \textcolor{corMF}{\textbf{1}} estrada que desfila por baixo do carro (degrau de 5~cm)\\
+    \textcolor{corMF}{\textbf{2}} mola: vermelha comprimida, azul distendida\\
+    \textcolor{corMF}{\textbf{3}} seta e valor da força $F$ (só na suspensão ativa)};
+  \node[nota, anchor=north east] at ([yshift=-2mm]img.south east) {
+    \textcolor{corMF}{\textbf{4}} posição de repouso (equilíbrio estático)\\
+    \textcolor{corMF}{\textbf{5}} valores no instante atual\\
+    \textcolor{corMF}{\textbf{6}} gráficos desenhados ao ritmo da animação, com cursor no instante atual};
+\end{tikzpicture}
+\caption{Imagem do vídeo da suspensão ativa no caso do artigo, logo após o degrau
+($t = 10{,}07$~s). À esquerda, a animação do modelo de 1/4 de veículo, com exagero
+vertical $\times 3$; à direita, os gráficos sincronizados com a animação.}
+\label{fig:layout-animacao}
+\end{figure}

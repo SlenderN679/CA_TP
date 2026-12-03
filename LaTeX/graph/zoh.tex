@@ -1,0 +1,37 @@
+% Fig. - Amostragem e retenção de ordem zero (ZOH) da força do atuador
+% Requer: \usetikzlibrary{arrows.meta}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm, y=1.1cm, font=\small]
+  % eixos
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (10.6,0) node[below left]{$t$};
+  \draw[-{Stealth[length=2mm]}] (0,0) -- (0,3.3) node[left]{$F$};
+  % força contínua de referência
+  \draw[corMA, thick, domain=0:10, samples=120, smooth]
+    plot (\x, {1.6 + 0.9*sin(deg(0.75*\x)) + 0.35*sin(deg(2.1*\x))});
+  % escada ZOH
+  \foreach \k in {0,...,9} {
+    \pgfmathsetmacro{\v}{1.6 + 0.9*sin(deg(0.75*\k)) + 0.35*sin(deg(2.1*\k))}
+    \pgfmathsetmacro{\w}{1.6 + 0.9*sin(deg(0.75*(\k+1))) + 0.35*sin(deg(2.1*(\k+1)))}
+    \draw[corMF, very thick] (\k,\v) -- (\k+1,\v);
+    \ifnum\k<9 \draw[corMF, very thick] (\k+1,\v) -- (\k+1,\w); \fi
+    \fill[corMF] (\k,\v) circle (2pt);
+    \draw (\k,0) -- (\k,-0.08);
+  }
+  \foreach \k/\lab in {0/0, 1/T_s, 2/2T_s, 3/3T_s} \node[below, font=\scriptsize] at (\k,-0.08) {$\lab$};
+  \node[below, font=\scriptsize] at (6,-0.08) {$kT_s$};
+  \node[below, font=\scriptsize] at (7,-0.08) {$(k{+}1)T_s$};
+  % cota de Ts
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (6,0.25) -- node[above, font=\scriptsize, fill=white, inner sep=1pt]{$T_s$} (7,0.25);
+  % legenda (por baixo do eixo)
+  \draw[corMA, thick] (0.3,-0.85) -- (0.9,-0.85) node[right, black, font=\scriptsize]{lei contínua $F(t)=-Kx(t)$};
+  \draw[corMF, very thick] (5.0,-0.85) -- (5.6,-0.85) node[right, black, font=\scriptsize]{$F_d[k]=-K_d\,x[k]$ (ZOH)};
+  \fill[corMF] (9.2,-0.85) circle (2pt) node[right=3pt, black, font=\scriptsize]{amostras};
+\end{tikzpicture}
+\caption{Controlador digital com retenção de ordem zero: a força é calculada em cada
+instante de amostragem $kT_s$ e mantida constante até à amostra seguinte. Neste trabalho
+$T_s=1$~ms; quanto maior $T_s$, maior o desvio entre a escada e a lei contínua.}
+\label{fig:zoh}
+\end{figure}

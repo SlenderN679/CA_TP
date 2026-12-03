@@ -1,0 +1,42 @@
+% Fig. - Mapa de frequências: onde a suspensão ativa melhora e onde piora
+% Requer: \usetikzlibrary{arrows.meta}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, x=4.6cm]
+  % escala logarítmica: x = log10(f) + 1  (0,1 Hz -> 0 ; 100 Hz -> 3)
+  % zonas
+  \fill[green!55!black, opacity=0.12] (0,0) rectangle ({log10(2)+1},1.6);
+  \fill[red!70!black, opacity=0.10] ({log10(2)+1},0) rectangle (3,1.6);
+  \node[green!35!black, font=\small\bfseries, align=center] at ({log10(0.45)+1},1.25) {a suspensão ativa melhora};
+  \node[red!60!black, font=\small\bfseries, align=center] at ({log10(14)+1},1.25) {a suspensão ativa piora o conforto};
+  \draw[dashed, gray] ({log10(2)+1},0) -- ({log10(2)+1},1.6) node[above, font=\scriptsize, text=gray]{$\approx 2$ Hz};
+  % eixo
+  \draw[-{Stealth[length=2mm]}, thick] (0,0) -- (3.1,0) node[right]{$f$ [Hz]};
+  \foreach \f/\t in {0.1/0{,}1, 1/1, 10/10, 100/100} {
+    \draw ({log10(\f)+1},0) -- ({log10(\f)+1},-0.1) node[below, font=\scriptsize]{\t};
+  }
+  \foreach \f in {0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,2,3,4,5,6,7,8,9,20,30,40,50,60,70,80,90}
+    \draw ({log10(\f)+1},0) -- ({log10(\f)+1},-0.05);
+  % modos
+  \draw[corMA, very thick] ({log10(1.35)+1},0) -- ({log10(1.35)+1},0.95);
+  \node[corMA, font=\scriptsize, align=center, fill=white, inner sep=1pt] at ({log10(1.35)+1},0.75) {carroçaria\\1,35 Hz};
+  \draw[corMA, very thick] ({log10(11.6)+1},0) -- ({log10(11.6)+1},0.95);
+  \node[corMA, font=\scriptsize, align=center, fill=white, inner sep=1pt] at ({log10(11.6)+1},0.75) {roda\\11,6 Hz};
+  % perfis de estrada (abaixo do eixo)
+  \foreach \f/\nome/\res/\y in {1.35/{Onda 7,4 m}/{$-80\%$}/-0.75,
+                                 0.5/{Rampa 0,2 s}/{$-37\%$}/-1.25,
+                                 11.6/{Onda 0,86 m}/{$+104\%$}/-0.75,
+                                 33/{Lombas 30 ms}/{$+194\%$}/-1.25} {
+    \fill[corMF] ({log10(\f)+1},\y+0.22) circle (2pt);
+    \draw[corMF, densely dotted] ({log10(\f)+1},\y+0.22) -- ({log10(\f)+1},-0.25);
+    \node[font=\scriptsize, align=center, anchor=north] at ({log10(\f)+1},\y+0.15) {\nome\\ $a_\mathrm{RMS}$: \res};
+  }
+\end{tikzpicture}
+\caption{Resumo dos resultados no domínio da frequência: modos naturais do sistema e
+variação da aceleração eficaz da carroçaria (passiva $\to$ ativa) em cada perfil de
+estrada. A frequência indicada para a rampa e para as lombas é apenas indicativa da
+rapidez da excitação.}
+\label{fig:mapa-frequencia}
+\end{figure}

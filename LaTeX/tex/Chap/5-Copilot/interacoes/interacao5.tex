@@ -1,9 +1,19 @@
 % ----------------------------- 5 -------------------------------------
 \subsection{Interação 5 --- Erro ``\emph{Reference to a cleared variable}''}
+\label{sec:interacao5}
 
 \begin{promptbox}
 \texttt{Reference to a cleared variable points}\\
-Qual o erro
+Error in exemploSimulacao (line 9)\\
+plot(points.t, 1000 * points.u(:, 1), "k", "LineWidth", 1.2);\\
+{\string^\string^\string^\string^\string^\string^\string^\string^}\\
+Error in simularSistema (line 46)\\
+exemploSimulacao([y, t, x, u]);\\
+{\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^}\\
+Error in TP (line 41)\\
+simularSistema(sys, simul, "aberta");\\
+{\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^\string^}\\
+Qual o erro nesta linha
 \end{promptbox}
 
 \begin{copilotbox}

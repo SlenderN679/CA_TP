@@ -1,0 +1,52 @@
+% Fig. - O que mede cada métrica de desempenho no modelo de 1/4 de veículo
+% Requer: \usetikzlibrary{positioning, arrows.meta, patterns}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  massa/.style={draw, thick, fill=corMA!12, minimum width=2.6cm, align=center},
+  cota/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thick},
+  etq/.style={draw, rounded corners=2pt, fill=white, align=left,
+              font=\footnotesize, text width=5.4cm, inner sep=4pt},
+  liga/.style={gray, densely dotted, thick}]
+  % estrada
+  \fill[pattern=north east lines, pattern color=gray] (-1.6,-0.25) rectangle (1.6,0);
+  \draw[thick] (-1.6,0) -- (1.6,0);
+  % pneu (mola kp)
+  \draw[thick] (0,0) -- (0,0.2)
+    \foreach \i in {1,...,6} { -- ++({(-1)^\i*0.15},0.1) } -- (0,0.9) -- (0,1.0);
+  \node[massa, minimum height=0.8cm] (roda) at (0,1.4) {$m_r$};
+  % suspensão: mola ks à esquerda, atuador à direita
+  \draw[thick] (-0.6,1.8) -- (-0.6,2.05)
+    \foreach \i in {1,...,8} { -- ++({(-1)^\i*0.15},0.1) } -- (-0.6,3.05) -- (-0.6,3.3);
+  \draw[thick, corMF, fill=corMF!20] (0.35,2.25) rectangle (0.85,2.85);
+  \node[corMF!70!black, font=\footnotesize\bfseries] at (0.6,2.55) {F};
+  \draw[thick, corMF] (0.6,1.8) -- (0.6,2.25) (0.6,2.85) -- (0.6,3.3);
+  \node[massa, minimum height=1cm] (carr) at (0,3.8) {$m_c$};
+  % grandezas medidas
+  \draw[-{Stealth[length=2mm]}, very thick, red!70!black] (0,4.3) -- (0,5.0)
+       node[above, font=\scriptsize]{$\ddot z_C$};
+  \draw[cota, corMA] (1.8,1.4) -- (1.8,3.8);
+  \node[corMA, font=\scriptsize, right] at (1.85,2.6) {$z_C-z_R$};
+  \draw[cota, gray!70!black] (-1.9,0) -- (-1.9,1.4);
+  \node[gray!70!black, font=\scriptsize, rotate=90] at (-2.2,0.7) {$z_R-z_E$};
+  % etiquetas, empilhadas sem se sobreporem
+  \node[etq, anchor=north west] (e1) at (3.4,5.2)
+       {\textbf{Conforto:} aceleração eficaz da carroçaria, $a_\mathrm{RMS}$};
+  \node[etq, below=2.5mm of e1] (e2)
+       {\textbf{Curso da suspensão:} $z_C-z_R$, limitado pelos batentes};
+  \node[etq, below=2.5mm of e2] (e3)
+       {\textbf{Esforço:} força do atuador $F$ (energia e dimensionamento)};
+  \node[etq, below=2.5mm of e3] (e4)
+       {\textbf{Aderência:} deflexão do pneu $z_R-z_E$; acima de 17~mm a roda perde o contacto};
+  % ligações
+  \draw[liga] (e1.west) -- (0.15,4.75);
+  \draw[liga] (e2.west) -- (2.9,2.6);
+  \draw[liga] (e3.west) -- (0.85,2.55);
+  \draw[liga] (e4.west) -- (0.15,0.5);
+\end{tikzpicture}
+\caption{Métricas de desempenho usadas no Capítulo~4 e grandeza do modelo a que cada
+uma corresponde.}
+\label{fig:metricas}
+\end{figure}

@@ -1,14 +1,14 @@
 \section{Análise de polos e modos de vibração}
 \label{sec:polos-ma}
 
-Os polos do sistema em malha aberta são os valores próprios da matriz $A$. Para os parâmetros da Tabela~\ref{tab:parametros_suspensao}, o cálculo em MATLAB (\texttt{damp}) coincide com os valores indicados no artigo:
+Os polos do sistema em malha aberta são os valores próprios da matriz $A$. Para os parâmetros da Tabela~\ref{tab:parametros_suspensao}, o cálculo em MATLAB (\texttt{damp})~\cite{matlab} coincide com os valores indicados no artigo~\cite{weber2019}:
 \begin{equation}
     \lambda_{1,2} = -20{,}41 \pm 70{,}15\,j, \qquad \lambda_{3,4} = -0{,}704 \pm 8{,}463\,j.
 \end{equation}
 
 Todos os polos têm parte real negativa, pelo que o sistema é estável. A partir de cada par de polos complexos conjugados obtêm-se a frequência natural $\omega_n$, o coeficiente de amortecimento $\zeta$, a frequência $f = \omega_n / 2\pi$, o período $T = 1/f$, a constante de tempo $\tau = 1/\sigma$ e o tempo de estabelecimento (critério de 2\%) $t_s \approx 4\tau$, com $\sigma$ a parte real em valor absoluto.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Modos de vibração do sistema em malha aberta.}
     \label{tab:polos-ma}

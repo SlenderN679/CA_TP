@@ -4,7 +4,7 @@
 
 Todas as simulações usam o modelo em espaço de estados do
 Capítulo~\ref{chap:malha_aberta}, integrado com \texttt{lsim} com passo de
-1~ms durante 15~s. Salvo indicação em contrário, cada simulação começa no
+1~ms durante 15~s (20~s no caso do artigo). Salvo indicação em contrário, cada simulação começa no
 equilíbrio estático, com a gravidade já aplicada e a estrada no nível inicial:
 \begin{equation}
   x_0 = -\left(A - B_2 K\right)^{-1}\left(B_3 + B_1\, z_E(0)\right),
@@ -37,13 +37,15 @@ em relação ao equilíbrio inicial:
   \item \textbf{Força do atuador} $F$, que indica o esforço e a energia exigidos.
 \end{itemize}
 
+\input{graph/metricas.tex}
+
 \subsection{Perfis de estrada}
 
 A Tabela~\ref{tab:perfis} resume os perfis usados. A velocidade do carro é de
 10~m/s (36~km/h); a frequência a que cada perfil excita a suspensão é
 $f = v/\lambda$, em que $\lambda$ é o comprimento de onda da estrada.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Perfis de estrada simulados.}
 \label{tab:perfis}
@@ -52,7 +54,8 @@ $f = v/\lambda$, em que $\lambda$ é o comprimento de onda da estrada.
 \toprule
 Perfil & Parâmetros & O que testa \\
 \midrule
-Degrau & 50~mm, dos 5 aos 10~s & Comparação direta com o artigo \\
+Caso do artigo & 50~mm permanente aos 10~s, a partir das molas sem deformação, durante 20~s & Validação com o artigo \\
+Degrau & 50~mm, dos 5 aos 10~s & Lancil (sobe e desce) \\
 Rampa suave & 50~mm em 0,2~s (meio cosseno) & Lomba realista, sem saltos de posição \\
 Lombas curtas & 5 lombas de 2~cm e 30~cm de comprimento (30~ms cada) & Excitação rápida \\
 Onda sinusoidal & 1~cm de amplitude, a 1,35~Hz ($\lambda = 7{,}4$~m) e a 11,6~Hz ($\lambda = 0{,}86$~m) & Ressonância da carroçaria e da roda \\
@@ -60,3 +63,5 @@ Estrada aleatória & Norma ISO~8608, classe B & Estrada real irregular \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\input{graph/perfis.tex}

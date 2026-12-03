@@ -1,0 +1,34 @@
+% Fig. - Balanço do trabalho: resultados e limitações
+% Requer: \usetikzlibrary{positioning, arrows.meta}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  caixa/.style={draw, thick, rounded corners=4pt, text width=5.6cm, align=left,
+                inner sep=6pt, minimum height=6.3cm, anchor=north},
+  titulo/.style={font=\small\bfseries, text=white, rounded corners=3pt,
+                 inner sep=4pt, minimum width=5.9cm},
+  seta/.style={-{Stealth[length=2.5mm]}, very thick, gray}]
+  \node[caixa, draw=green!50!black, fill=green!4] (a) at (0,0) {
+    \begin{itemize}\setlength\itemsep{1pt}\setlength\leftmargin{0pt}
+      \item[\textcolor{green!50!black}{$\checkmark$}] modelo validado com o artigo
+      \item[\textcolor{green!50!black}{$\checkmark$}] sem oscilação; $t_s$ de 5,7~s para 0,25~s
+      \item[\textcolor{green!50!black}{$\checkmark$}] ressonância da carroçaria: $-80\%$ de aceleração
+      \item[\textcolor{green!50!black}{$\checkmark$}] controlador digital a 1~ms equivalente ao contínuo
+      \item[\textcolor{green!50!black}{$\checkmark$}] robusto à massa (250--450~kg)
+    \end{itemize}};
+  \node[titulo, fill=green!50!black] at (a.north) {Resultados};
+  \node[caixa, draw=red!60!black, fill=red!3, right=12mm of a.north east, anchor=north west] (b) {
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item[\textcolor{red!60!black}{$\times$}] pior conforto acima de 2~Hz
+      \item[\textcolor{red!60!black}{$\times$}] erro em regime de 2,5~mm
+      \item[\textcolor{red!60!black}{$\times$}] força permanente de 2,5~kN
+      \item[\textcolor{red!60!black}{$\times$}] $x_4$ depende de $z_E$ (não medido)
+      \item[\textcolor{red!60!black}{$\times$}] pneu e atuador ideais
+    \end{itemize}};
+  \node[titulo, fill=red!60!black] at (b.north) {Limitações};
+\end{tikzpicture}
+\caption{Balanço do trabalho: principais resultados e limitações identificadas.}
+\label{fig:balanco}
+\end{figure}

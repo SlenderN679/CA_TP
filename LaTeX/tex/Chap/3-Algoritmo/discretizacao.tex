@@ -37,7 +37,9 @@ onde as matrizes discretas são obtidas exatamente a partir do modelo contínuo:
     \label{eq:matrizes_Ad_Bd}
 \end{equation}
 
-Em MATLAB, esta conversão é feita com \texttt{sysd = c2d(sys, Ts, 'zoh')}. Os valores próprios de $A_d$ verificam a relação $z_i = e^{s_i T_s}$ com os polos contínuos em malha aberta e encontram-se no interior do círculo unitário ($|z_i| < 1$), pelo que a estabilidade se mantém após a discretização.
+\input{graph/zoh.tex}
+
+Em MATLAB, esta conversão é feita com \texttt{sysd = c2d(sys, Ts, 'zoh')}~\cite{matlab}. Os valores próprios de $A_d$ verificam a relação $z_i = e^{s_i T_s}$ com os polos contínuos em malha aberta e encontram-se no interior do círculo unitário ($|z_i| < 1$), pelo que a estabilidade se mantém após a discretização.
 
 \subsection{Mapeamento de polos e cálculo dos ganhos discretos ($K_d$)}
 

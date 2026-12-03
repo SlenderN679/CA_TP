@@ -1,0 +1,32 @@
+% Fig. - Procedimento de cálculo do ganho K pela fórmula de Ackermann
+% Requer: \usetikzlibrary{positioning, arrows.meta}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  passo/.style={draw=corMA, thick, rounded corners=3pt, fill=corMA!6,
+                minimum height=1.5cm, text width=4.3cm, align=center, font=\small},
+  num/.style={circle, fill=corMA, text=white, font=\scriptsize\bfseries,
+              inner sep=1.5pt, minimum size=4.5mm},
+  seta/.style={-{Stealth[length=2.2mm]}, thick, corMA!80!black},
+  node distance=7mm and 6mm]
+  \node[passo] (p1) {Polos desejados\\[2pt] $p=\{-200,-30,-30,-30\}$};
+  \node[passo, right=of p1] (p2) {Polinómio desejado\\[2pt] $\varphi(s)=(s+200)(s+30)^3$};
+  \node[passo, right=of p2] (p3) {Avaliar em $A$\\[2pt] $\varphi(A)$ \footnotesize(\texttt{polyvalm})};
+  \node[passo, below=of p3] (p4) {Controlabilidade\\[2pt] $M_c=[B_2\;\,AB_2\;\,A^2B_2\;\,A^3B_2]$};
+  \node[passo, left=of p4, draw=corMF, fill=corMF!8] (p5) {Fórmula de Ackermann\\[2pt] $K=[0\;0\;0\;1]\,M_c^{-1}\varphi(A)$};
+  \node[passo, left=of p5] (p6) {Verificação\\[2pt] $\operatorname{eig}(A-B_2K)=p$};
+  \foreach \n/\k in {p1/1,p2/2,p3/3,p4/4,p5/5,p6/6}
+    \node[num] at (\n.north west) {\k};
+  \draw[seta] (p1) -- (p2);
+  \draw[seta] (p2) -- (p3);
+  \draw[seta] (p3) -- (p4);
+  \draw[seta] (p4) -- (p5);
+  \draw[seta] (p5) -- (p6);
+  \draw[seta, dashed, gray] (p6.north) -- node[right, font=\scriptsize, text=gray]{se falhar} (p1.south);
+\end{tikzpicture}
+\caption{Procedimento de cálculo do vetor de ganhos $K$ pela fórmula de Ackermann.
+Em MATLAB, os passos 2 a 5 resumem-se a \texttt{acker(A, B(:,2), p)}.}
+\label{fig:ackermann}
+\end{figure}

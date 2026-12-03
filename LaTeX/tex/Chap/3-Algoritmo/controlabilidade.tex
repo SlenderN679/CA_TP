@@ -22,7 +22,7 @@ Antes de projetar a lei de controlo, verifica-se se o sistema é \textbf{complet
     \label{eq:vetor_B2}
 \end{equation}
 
-Segundo o critério de Kalman, o par $(A, B_2)$ é completamente controlável se e só se a matriz de controlabilidade $\mathcal{M}_c$ tiver característica (\textit{rank}) igual à ordem do sistema:
+Segundo o critério de Kalman~\cite{soares_polos}, o par $(A, B_2)$ é completamente controlável se e só se a matriz de controlabilidade $\mathcal{M}_c$ tiver característica (\textit{rank}) igual à ordem do sistema:
 
 \begin{equation}
     \mathcal{M}_c = \begin{bmatrix} B_2 & A B_2 & A^2 B_2 & A^3 B_2 \end{bmatrix}, \qquad \text{rank}(\mathcal{M}_c) = 4
@@ -33,7 +33,7 @@ Como $\mathcal{M}_c$ é quadrada ($4 \times 4$), esta condição equivale a $\de
 
 \subsection{Cálculo numérico e interpretação física}
 
-Avaliando a matriz de controlabilidade em MATLAB através da instrução \texttt{Mc = ctrb(A, B(:,2))}, obtém-se:
+Avaliando a matriz de controlabilidade em MATLAB através da instrução \texttt{Mc = ctrb(A, B(:,2))}~\cite{matlab}, obtém-se:
 
 \begin{equation}
     \mathcal{M}_c = \begin{bmatrix}

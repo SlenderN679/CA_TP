@@ -1,7 +1,7 @@
 \chapter{Algoritmos de controlo e sistema em malha fechada}
 \label{chap:algoritmo}
 
-O projeto de um sistema de controlo ativo para a suspensão de um quarto de veículo visa superar as limitações do regime passivo analisadas no Capítulo~\ref{chap:malha_aberta}, nomeadamente o elevado tempo de estabelecimento da carroçaria e a amplificação vibratória na frequência de ressonância. Para tal, introduz-se um atuador montado em paralelo com a mola e o amortecedor da suspensão, comandado por uma lei de controlo por \textbf{realimentação completa do vetor de estado}.
+O projeto de um sistema de controlo ativo para a suspensão de um quarto de veículo visa superar as limitações do regime passivo analisadas no Capítulo~\ref{chap:malha_aberta}, nomeadamente o elevado tempo de estabelecimento da carroçaria e a amplificação vibratória na frequência de ressonância. Para tal, introduz-se um atuador montado em paralelo com a mola e o amortecedor da suspensão, comandado por uma lei de controlo por \textbf{realimentação completa do vetor de estado}~\cite{soares_polos}.
 
 Nesta arquitetura, a força vertical $F(t)$ exercida pelo atuador é calculada a cada instante como uma combinação linear das quatro variáveis de estado do sistema ($x_1 = z_C$, $x_2 = z_R$, $x_3 = \dot{z}_C$ e $x_4$), ponderadas por um vetor de ganhos $K$:
 

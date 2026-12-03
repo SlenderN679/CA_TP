@@ -1,5 +1,6 @@
 % ----------------------------- 6 -------------------------------------
 \subsection{Interação 6 --- Animação do sistema}
+\label{sec:interacao6}
 
 \begin{promptbox}
 \emph{(pedido de uma animação que representasse o sistema)}
@@ -14,13 +15,13 @@ eixos fixos \texttt{[-1.5 1.5 -80 120]}.
 
 \textbf{Análise crítica.}
 \begin{itemize}
-  \item \emph{Qualidade do código:} redesenhar tudo em cada frame é ineficiente.
-  \item \emph{Adequação ao sistema:} os limites fixos de $-80$ a $120$~mm não
+  \item \textbf{\emph{Qualidade do código:}} redesenhar tudo em cada frame é ineficiente.
+  \item \textbf{\emph{Adequação ao sistema:}} os limites fixos de $-80$ a $120$~mm não
     servem ao modelo. Com a simulação a partir das molas sem deformação, a
     carroçaria assenta perto de $-138$~mm por causa do peso e sai do gráfico.
     As posições usavam desvios arbitrários (+35, +10, +18) misturados com
     milímetros, e o eixo ``Posição horizontal'' não tinha significado físico.
-  \item \emph{Representação:} a suspensão era uma só linha, sem mola nem
+  \item \textbf{\emph{Representação:}} a suspensão era uma só linha, sem mola nem
     amortecedor, e a estrada era uma linha plana que subia e descia, em vez de
     um perfil a passar por baixo do carro.
 \end{itemize}

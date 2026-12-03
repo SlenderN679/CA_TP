@@ -22,6 +22,28 @@
 \usepackage{pdfpages}
 \usepackage{graphicx,hyperref,booktabs}  
 \usepackage{qrcode}
+\newcommand{\urlArtigo}{https://drive.google.com/drive/folders/1EM6RAPQTYrItfM_kdJHqNmA1-9eR2jQa?usp=sharing}
+\newcommand{\urlDegrau}{https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing}
+\newcommand{\urlSuave}{https://drive.google.com/drive/folders/1unA64laxw7-3dR7LlrUZmCCOxlA2lFIE?usp=sharing}
+\newcommand{\urlSinusoide}{https://drive.google.com/drive/folders/192a_5CW3Y7RhzstlRFQnQxK5XO4dq9jf?usp=sharing}
+\newcommand{\urlLombas}{https://drive.google.com/drive/folders/1YH2dQji8PHrh6x-iK3SfFsUgzG14Mm6x?usp=sharing}
+\newcommand{\urlAleatoria}{https://drive.google.com/drive/folders/1SedRl0l-51WwsrvU2Q8sgUF12lGDawE7?usp=sharing}
+
+% \figvideo{pdf}{url}{caption}{label}
+% QR code + link stacked, to go beside a figure
+\newcommand{\videolado}[1]{%
+  \centering
+  \qrcode[height=1.6cm]{#1}\\[3pt]
+  {\scriptsize\href{#1}{Ver vídeo}}}
+
+% \figvideo{pdf}{url}{caption}{label}: figure with the video QR code on the right
+\newcommand{\figvideo}[4]{%
+  \begin{figure}[H]\centering
+    \begin{minipage}[c]{0.8\textwidth}\includegraphics[width=\linewidth]{#1}\end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.17\textwidth}\videolado{#2}\end{minipage}
+    \caption{#3}\label{#4}
+  \end{figure}}
 \usepackage{placeins}
 \usepackage[most]{tcolorbox}
 

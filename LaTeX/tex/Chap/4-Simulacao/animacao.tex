@@ -1,24 +1,7 @@
 % =====================================================================
 %  Secção: Animações da suspensão
-%  Preâmbulo: \usepackage{graphicx,hyperref,booktabs}  \usepackage{qrcode}
-%             \usepackage{placeins}
+%  (os links \urlArtigo, \urlDegrau... e o \linhavideo estão no main.tex)
 % =====================================================================
-
-% --- Ligações para os vídeos (substituir pelos links reais) ----------
-\providecommand{\urlArtigo}{https://LIGACAO_A_INSERIR/artigo}
-\providecommand{\urlDegrau}{https://LIGACAO_A_INSERIR/degrau}
-\providecommand{\urlSuave}{https://LIGACAO_A_INSERIR/suave}
-\providecommand{\urlSinusoide}{https://LIGACAO_A_INSERIR/sinusoide}
-\providecommand{\urlLombas}{https://LIGACAO_A_INSERIR/lombas}
-\providecommand{\urlAleatoria}{https://LIGACAO_A_INSERIR/aleatoria}
-
-% \linhavideo{url}: código QR + ligação para o vídeo, por baixo de uma figura
-\providecommand{\linhavideo}[1]{%
-  \\[4pt]
-  \begin{minipage}{0.12\textwidth}\centering\qrcode[height=1.5cm]{#1}\end{minipage}%
-  \begin{minipage}{0.86\textwidth}\small
-    Animação (passiva e ativa): \href{#1}{\nolinkurl{#1}}
-  \end{minipage}}
 
 \FloatBarrier
 \section{Animações da suspensão}
@@ -32,28 +15,25 @@ A função \texttt{simularSistema} simula o sistema em malha aberta ou fechada e
 
 \begin{itemize}
   \item a mola muda de cor com o curso da suspensão (vermelho quando comprimida, azul quando distendida) e, na suspensão ativa, uma seta verde mostra o sentido e o valor da força $F$;
-  \item as posições são desenhadas em desvio do equilíbrio estático e ampliadas verticalmente (cerca de $\times 3$), com a mesma escala nos dois vídeos de cada par;
-  \item ao contrário das restantes simulações deste capítulo, as animações começam com as molas sem deformação, como no artigo~\cite{weber2019}, para mostrar o efeito do controlador no assentamento inicial;
+  \item as posições são desenhadas em desvio do equilíbrio estático e ampliadas verticalmente (cerca de $\times 3$), com a mesma escala no desenho e nos gráficos dos dois vídeos de cada par;
+  \item ao contrário da maioria das simulações deste capítulo, as animações começam com as molas sem deformação, como no artigo~\cite{weber2019}, para mostrar o efeito do controlador no assentamento inicial;
   \item nas perturbações rápidas, a passagem pela perturbação é mostrada em câmara lenta ($\times 0{,}5$ na ondulação e $\times 0{,}1$ nas lombas e na estrada aleatória).
 \end{itemize}
+
+A Figura~\ref{fig:layout-animacao} mostra uma imagem de um dos vídeos, com estes
+elementos assinalados.
+
+\input{graph/animacao.tex}
 
 \subsection{Resultados observados}
 
 A Figura~\ref{fig:anim-artigo} reproduz as condições do artigo: molas sem deformação em $t = 0$ e degrau permanente de 5~cm aos 10~s, com o controlador contínuo ($K$) e o discreto ($K_d$, $T_s = 1$~ms). Na suspensão passiva, a carroçaria desce até cerca de $-24{,}5$~cm e oscila durante cerca de 6~s até assentar em $-13{,}8$~cm; após o degrau, volta a oscilar antes de assentar em $-8{,}8$~cm, os valores do artigo. Na ativa, assenta em $-3{,}3$~cm em poucas décimas de segundo, sem oscilar, e passa para $+1{,}5$~cm após o degrau, com um pico de força de cerca de 7~kN. As respostas com o controlador contínuo e com o discreto praticamente coincidem.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{img/TP_caso_artigo.pdf}
-  \linhavideo{\urlArtigo}
-  \caption{Caso do artigo: molas sem deformação em $t=0$ e degrau permanente
-  de 5~cm aos 10~s. Posição da carroçaria (em cima) e força do atuador (em
-  baixo).}
-  \label{fig:anim-artigo}
-\end{figure}
+\figvideo{img/TP_caso_artigo.pdf}{\urlDegrau}{Caso do artigo: molas sem deformação em $t=0$ e degrau permanente de 5~cm aos 10~s. Posição da carroçaria (em cima) e força do atuador (em baixo).}{fig:anim-artigo}
 
 Nas animações dos restantes perfis (Tabela~\ref{tab:videos}) observa-se o mesmo que nas Secções~\ref{sec:degrau} a~\ref{sec:rapidas}: na ressonância da carroçaria, a mola passiva alterna entre vermelho e azul com intensidade crescente, enquanto a ativa quase não se mexe; nas lombas curtas, a carroçaria quase não se altera, mas a seta da força salta a cada lomba. Em todos os vídeos da suspensão ativa, a seta da força nunca desaparece, mesmo com o carro parado: o atuador exerce permanentemente cerca de 2,5~kN para sustentar parte do peso da carroçaria, o que teria custos energéticos num sistema real.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Vídeos das animações (cada ligação contém o par passiva/ativa).}
   \label{tab:videos}

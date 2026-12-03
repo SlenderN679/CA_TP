@@ -21,7 +21,7 @@ onde $A_{\text{mf}} = A - B_2 K$ é a matriz de estado do sistema controlado, cu
 
 \subsection{Critério de seleção dos polos desejados}
 
-Em malha aberta, o modo dominante da carroçaria ($s = -0{,}704 \pm j\,8{,}46\text{ rad/s}$, com $\zeta = 0{,}083$ e $t_s \approx 5{,}68\text{ s}$) é muito pouco amortecido. Para eliminar as oscilações e acelerar a estabilização, adotam-se os polos do artigo, todos reais e negativos:
+Em malha aberta, o modo dominante da carroçaria ($s = -0{,}704 \pm j\,8{,}46\text{ rad/s}$, com $\zeta = 0{,}083$ e $t_s \approx 5{,}68\text{ s}$) é muito pouco amortecido. Para eliminar as oscilações e acelerar a estabilização, adotam-se os polos do artigo~\cite{weber2019}, todos reais e negativos:
 
 \begin{equation}
     p = \begin{bmatrix} -200 & -30 & -30 & -30 \end{bmatrix}\text{ rad/s}
@@ -57,7 +57,9 @@ O polinómio característico desejado em malha fechada é:
 
 \subsection{Cálculo do vetor de ganhos pela fórmula de Ackermann}
 
-O vetor de ganhos $K = \begin{bmatrix} k_1 & k_2 & k_3 & k_4 \end{bmatrix}$ que garante $\det(sI - A + B_2 K) = \phi(s)$ obtém-se pela fórmula de Ackermann:
+O vetor de ganhos $K = \begin{bmatrix} k_1 & k_2 & k_3 & k_4 \end{bmatrix}$ que garante $\det(sI - A + B_2 K) = \phi(s)$ obtém-se pela fórmula de Ackermann~\cite{soares_polos}:
+
+%\input{graph/ackermann.tex}
 
 \begin{equation}
     K = \begin{bmatrix} 0 & 0 & 0 & 1 \end{bmatrix} \mathcal{M}_c^{-1} \phi(A)
@@ -71,7 +73,7 @@ em que $\mathcal{M}_c$ é a matriz de controlabilidade~\eqref{eq:matriz_controla
     \label{eq:phi_A}
 \end{equation}
 
-Tanto o cálculo direto por~\eqref{eq:ackermann} como a função \texttt{acker(A, B(:,2), p)} do MATLAB produzem o mesmo vetor de ganhos, coincidente com a equação~(22) do artigo de referência:
+Tanto o cálculo direto por~\eqref{eq:ackermann} como a função \texttt{acker(A, B(:,2), p)} do MATLAB~\cite{matlab} produzem o mesmo vetor de ganhos, coincidente com a equação~(22) do artigo de referência:
 
 \begin{equation}
     K = \begin{bmatrix}
@@ -86,7 +88,16 @@ Na lei de controlo $F = -(k_1 x_1 + k_2 x_2 + k_3 x_3 + k_4 x_4)$, cada ganho te
 
 \begin{itemize}
     \item $k_1 = 2{,}3777 \times 10^5\text{ N/m}$ e $k_2 = -2{,}2117 \times 10^5\text{ N/m}$ atuam como \textbf{rigidezes virtuais} sobre os deslocamentos da carroçaria ($z_C$) e da roda ($z_R$), opondo-se ao afundamento estático e às variações de nível da carroçaria;
-    \item $k_3 = 3{,}2173 \times 10^4\text{ N}\cdot\text{s/m}$ e $k_4 = -5{,}4733 \times 10^3\text{ N}\cdot\text{s/m}$ atuam como \textbf{amortecedores virtuais}: $k_3$ sobre a velocidade da carroçaria (efeito \textit{skyhook}) e $k_4$ sobre a variável auxiliar $x_4$. Estes ganhos elevados dissipam rapidamente as oscilações lentas, mas transmitem à carroçaria as excitações rápidas da estrada (Capítulo~\ref{chap:simulacao}).
+    \item $k_3 = 3{,}2173 \times 10^4\text{ N}\cdot\text{s/m}$ e $k_4 = -5{,}4733 \times 10^3\text{ N}\cdot\text{s/m}$ atuam como \textbf{amortecedores virtuais}: $k_3$ sobre a velocidade da carroçaria e $k_4$ sobre a variável auxiliar $x_4$. Estes ganhos elevados dissipam rapidamente as oscilações lentas, mas transmitem à carroçaria as excitações rápidas da estrada (Capítulo~\ref{chap:simulacao}).
 \end{itemize}
 
-Por fim, os valores próprios de $A - B_2 K$, calculados com \texttt{eig}, coincidem com os polos especificados em~\eqref{eq:polos_desejados_s}, o que valida o projeto do controlador contínuo.
+Por fim, os valores próprios de $A - B_2 K$, calculados com \texttt{eig}, coincidem com os polos especificados em~\eqref{eq:polos_desejados_s}:
+
+\begin{equation}
+    \text{eig}(A - B_2 K) = \begin{bmatrix}
+        -200 & -30 + j\,2{,}03 \times 10^{-4} & -30 - j\,2{,}03 \times 10^{-4} & -30
+    \end{bmatrix}
+    \label{eq:polos_verificacao}
+\end{equation}
+
+A pequena parte imaginária ($\approx 2 \times 10^{-4}$) não corresponde a uma oscilação real do sistema: resulta de erros de arredondamento numérico, aos quais o cálculo de polos múltiplos (como o polo triplo em $-30$) é particularmente sensível. Este resultado valida o projeto do controlador contínuo.

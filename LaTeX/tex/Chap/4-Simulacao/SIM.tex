@@ -1,7 +1,7 @@
 % =====================================================================
 %  Capítulo 4 - Simulação e análise dos resultados
 %  Cada secção está no seu ficheiro (caminhos relativos ao main.tex).
-%  As figuras são os ficheiros fig/fig_4_*.tex (pgfplots).
+%  As figuras são os PDF gerados pelo Matlab (TP.m e gerarFiguras.m) em img/.
 % =====================================================================
 \begingroup\sloppy   % evita linhas demasiado longas
 \chapter{Simulação e análise dos resultados}
@@ -33,9 +33,12 @@ curso da suspensão, mas só melhora o conforto em excitações lentas.
 \input{tex/Chap/4-Simulacao/artigo}
 \input{tex/Chap/4-Simulacao/discussao}
 
-\includepdf[pages=1, scale=0.8, offset=0 -1.8cm, trim=0 2cm 0 0, clip,
-  pagecommand={\chapter{Live script}\label{chap:livescript}}]{img/TP_live.pdf}
+% Live script: o título vai dentro do pagecommand da 1.ª página, para não
+% ficar sozinho na página anterior; a 1.ª página é mais reduzida porque
+% também leva o título.
+\includepdf[pages=1, scale=0.85, offset=0 -1cm, trim=0 2cm 0 0, clip,
+  pagecommand={\section{Live Script}\label{sec:livescript}}]{img/TP.pdf}
 \includepdf[pages=2-, scale=0.9, trim=0 2cm 0 0, clip,
-  pagecommand={\thispagestyle{plain}}]{img/TP_live.pdf}
-  
+  pagecommand={\thispagestyle{plain}}]{img/TP.pdf}
+
 \endgroup

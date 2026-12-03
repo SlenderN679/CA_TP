@@ -1,8 +1,9 @@
 % ----------------------------- 3 -------------------------------------
 \subsection{Interação 3 --- Receber o modelo como argumento}
+\label{sec:interacao3}
 
 \begin{promptbox}
-usa valores por defeito quando devia receber do sistema
+a função usa valores por defeito quando devia receber do sistema
 \end{promptbox}
 
 \begin{copilotbox}
@@ -18,13 +19,13 @@ if nargin < 2 || isempty(K)      % K e o 4.o argumento
 
 \textbf{Análise crítica.}
 \begin{itemize}
-  \item \emph{Correção matemática:} sem alterações ao cálculo.
-  \item \emph{Qualidade do código:} as verificações dos argumentos não foram
+  \item \textbf{\emph{Correção matemática:}} sem alterações ao cálculo.
+  \item \textbf{\emph{Qualidade do código:}} as verificações dos argumentos não foram
     atualizadas para a nova posição dos argumentos (Código~\ref{lst:nargin}).
     Chamar \texttt{simularSistema(sys, simul, "fechada")} sem \texttt{K} dava um
     erro do Matlab em vez da mensagem prevista. Os exemplos de utilização no
     cabeçalho também ficaram desatualizados.
-  \item \emph{Adequação ao sistema:} a ideia da refatoração estava certa.
+  \item \textbf{\emph{Adequação ao sistema:}} a ideia da refatoração estava certa.
 \end{itemize}
 
 \textbf{Melhoramento.} O grupo corrigiu as condições para \texttt{nargin < 3}

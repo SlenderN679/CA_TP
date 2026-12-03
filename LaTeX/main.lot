@@ -3,19 +3,18 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Parâmetros físicos do modelo de suspensão de um quarto de veículo e correspondência de notações.}}{8}{table.caption.7}%
 \contentsline {table}{\numberline {2.2}{\ignorespaces Validação das posições de equilíbrio estático em malha aberta ($F = 0\text { N}$).}}{9}{table.caption.9}%
-\contentsline {table}{\numberline {2.3}{\ignorespaces Modos de vibração do sistema em malha aberta.}}{10}{table.caption.10}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Modos de vibração do sistema em malha aberta.}}{9}{table.caption.10}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Síntese comparativa entre o controlador contínuo e o controlador discreto.}}{17}{table.caption.13}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Síntese comparativa entre o controlador contínuo e o controlador discreto.}}{17}{table.caption.14}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Perfis de estrada simulados.}}{19}{table.caption.15}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s.}}{24}{table.caption.19}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Efeito dos parâmetros do controlador (degrau de 50~mm na estrada).}}{25}{table.caption.21}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Vídeos das animações (cada ligação contém o par passiva/ativa).}}{27}{table.caption.23}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Comparação com o artigo base.}}{28}{table.caption.24}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Perfis de estrada simulados.}}{20}{table.caption.17}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Métricas de desempenho por perfil de estrada (suspensão passiva $\rightarrow $ ativa). Aceleração eficaz calculada entre os 5 e os 10,5~s.}}{25}{table.caption.22}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Efeito dos parâmetros do controlador (degrau de 50~mm na estrada).}}{27}{table.caption.25}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Vídeos das animações (cada ligação contém o par passiva/ativa).}}{29}{table.caption.28}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Comparação com o artigo base.}}{30}{table.caption.29}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Resumo das interações com o Copilot.}}{45}{table.caption.30}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Comparação entre a animação gerada pelo Copilot e a versão final.}}{51}{table.caption.31}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Erros detetados na revisão do código.}}{52}{table.caption.32}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Resumo das interações com o Copilot.}}{40}{table.caption.25}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Comparação entre a animação gerada pelo Copilot e a versão final.}}{46}{table.caption.26}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Erros detetados na revisão do código.}}{47}{table.caption.27}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Contribuição de cada elemento do grupo.}}{51}{table.caption.29}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Contribuição de cada elemento do grupo.}}{56}{table.caption.34}%

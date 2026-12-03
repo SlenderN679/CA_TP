@@ -2,31 +2,31 @@
 \section{Comparação com o artigo base}
 \label{sec:comparacao-artigo}
 
-Os resultados reproduzem os do artigo de Wéber e Kuczmann (2019)
+Os resultados reproduzem os do artigo de Wéber e Kuczmann (2019)~\cite{weber2019}
 (Tabela~\ref{tab:comparacao-artigo}). Os polos em malha aberta, os ganhos $K$
 e os polos em malha fechada coincidem com as eq.~(20), (22) e (23) do artigo,
 e os equilíbrios da carroçaria coincidem com os das suas Figuras~3 e~4. Todos
-estes valores só se obtêm com $b_2 = 1120$~Ns/m, e não com o valor de
-1220~Ns/m indicado na Tabela~1 do artigo (Secção~\ref{sec:parametros_validacao}).
+estes valores só se obtêm com $b_p = 1120\text{ N}\cdot\text{s/m}$ ($b_2$ no artigo), e não com o valor de
+$1220\text{ N}\cdot\text{s/m}$ indicado na Tabela~1 do artigo (Secção~\ref{sec:parametros_validacao}).
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Comparação com o artigo base.}
 \label{tab:comparacao-artigo}
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
-\toprule
+\hline
 Grandeza & Artigo & Este trabalho \\
-\midrule
+\hline
 Polos em malha aberta & $-20{,}408 \pm 70{,}148j$; $-0{,}704 \pm 8{,}463j$ (eq.~20) & Iguais \\
 Ganhos $K$ & $237\,767{,}73$; $-221\,169{,}83$; $32\,173{,}44$; $-5\,473{,}32$ (eq.~22) & Iguais \\
 Polos em malha fechada & $-200$; $-30$ ($\times 3$) (eq.~23) & Iguais \\
 Equilíbrio sem estrada & $\approx -13{,}8$~cm (Fig.~3) & $-13{,}81$~cm \\
 Equilíbrio após o degrau & $\approx -8{,}8$~cm (Fig.~4) & $-8{,}81$~cm \\
 Malha fechada & Sem oscilação (Figs.~5 e~6) & Sem oscilação; equilíbrios em $-3{,}27$ e $+1{,}48$~cm \\
-Amortecimento do pneu $b_2$ & 1220~Ns/m (Tabela~1) & 1120~Ns/m \\
-Ferramenta & Scilab/Xcos & Matlab \\
-\bottomrule
+Amortecimento do pneu $b_p$ ($b_2$) & $1220\text{ N}\cdot\text{s/m}$ (Tabela~1) & $1120\text{ N}\cdot\text{s/m}$ \\
+Ferramenta & Scilab/Xcos & MATLAB \\
+\hline
 \end{tabularx}
 \end{table}
 

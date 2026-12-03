@@ -5,10 +5,12 @@ Esta secção descreve os perfis de estrada usados nas simulações e valida o c
 
 \subsection{Modelação dos perfis de excitação da estrada}
 
-A função \texttt{perfilEstrada} gera os cinco perfis da Tabela~\ref{tab:perfis}, para uma velocidade do veículo $v = 10\text{ m/s}$ (36~km/h):
+A função \texttt{perfilEstrada} gera os seis perfis da Tabela~\ref{tab:perfis}, para uma velocidade do veículo $v = 10\text{ m/s}$ (36~km/h):
 
 \begin{enumerate}
-    \item \textbf{Degrau (lancil):} subida de 5~cm entre $t_{\text{sobe}} = 5\text{ s}$ e $t_{\text{desce}} = 10\text{ s}$. Permite a comparação direta com o artigo, mas é uma idealização com derivada infinita nas transições.
+    \item \textbf{Caso do artigo:} degrau permanente de 5~cm aos 10~s, a partir das molas sem deformação ($x(0) = 0$), durante 20~s, como em Wéber e Kuczmann~\cite{weber2019}. Serve para validar o modelo e o controlador.
+
+    \item \textbf{Degrau (lancil):} subida de 5~cm entre $t_{\text{sobe}} = 5\text{ s}$ e $t_{\text{desce}} = 10\text{ s}$. Semelhante ao degrau do artigo, mas volta a descer aos 10~s; é uma idealização com derivada infinita nas transições.
 
     \item \textbf{Rampa suave:} a mesma variação de 5~cm, com transições em meio cosseno de duração $T_r = 0{,}2\text{ s}$, contínuas em posição e velocidade:
     \begin{equation}

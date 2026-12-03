@@ -1,6 +1,6 @@
 % ----------------------------- 1 -------------------------------------
 \subsection{Interação 1 --- Erro na tabela de polos}
-
+\label{sec:interacao1}
 Foi colado o código da análise de polos com a mensagem de erro do Matlab:
 
 \begin{promptbox}
@@ -23,17 +23,17 @@ variáveis com números de linhas diferentes. Solução proposta:
 
 \textbf{Análise crítica.}
 \begin{itemize}
-  \item \emph{Correção matemática:} diagnóstico e correção certos.
-  \item \emph{Adequação ao sistema:} o Copilot só olhou para a linha do erro.
+  \item \textbf{\emph{Correção matemática:}} diagnóstico e correção certos.
+  \item \textbf{\emph{Adequação ao sistema:}} o Copilot só olhou para a linha do erro.
     Não reparou que \texttt{damp} devolve \texttt{wn} e \texttt{zeta} ordenados
     por frequência, enquanto \texttt{eig(A)} não. Depois da correção, a tabela
     corria sem erros mas emparelhava cada polo com a frequência de outro modo
     (por exemplo, o polo $-21{,}7 \pm 69{,}8j$, obtido ainda com
     $b_p = 1220$~Ns/m, aparecia com $\omega_n = 8{,}49$~rad/s, que é a
     frequência da carroçaria).
-  \item \emph{Qualidade do código:} renomeou os cabeçalhos da tabela para
+  \item \textbf{\emph{Qualidade do código:}} renomeou os cabeçalhos da tabela para
     identificadores válidos, o que é uma boa prática.
-  \item \emph{Coerência com o artigo:} o código enviado tinha
+  \item \textbf{\emph{Coerência com o artigo:}} o código enviado tinha
     $b_p = 1220$~Ns/m e dois erros na matriz $B$ (ver
     Secção~\ref{sec:outras-ia}). O Copilot não os assinalou, nem nesta
     interação nem nas seguintes, e copiou-os para todos os ficheiros que gerou.

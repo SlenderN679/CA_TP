@@ -3,7 +3,7 @@
 \label{sec:degrau}
 
 A Figura~\ref{fig:degrau} mostra a resposta a um degrau de 50~mm na estrada,
-como no artigo. Sem controlador, a carroçaria sobe até 89,6~mm (79\% acima da
+como no artigo~\cite{weber2019}. Sem controlador, a carroçaria sobe até 89,6~mm (79\% acima da
 estrada) e oscila à frequência do modo da carroçaria, 1,35~Hz, durante cerca
 de 6~s. Com o controlador, a carroçaria sobe até 47,5~mm sem qualquer
 oscilação, e o curso máximo da suspensão desce de 60,9 para 39,1~mm.
@@ -18,9 +18,15 @@ do peso do carro: o equilíbrio da carroçaria passa de $-13{,}81$~cm em malha
 aberta para $-3{,}27$~cm em malha fechada. No impacto, a força atinge 7,0~kN e
 desce até $-2{,}1$~kN.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{img/fig_4_1_degrau.pdf}
+  \begin{minipage}[c]{0.8\textwidth}
+    \includegraphics[width=\linewidth]{img/fig_4_1_degrau.pdf}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.17\textwidth}
+    \videolado{\urlDegrau}
+  \end{minipage}
   \caption{Degrau de 50~mm entre os 5 e os 10~s. Em malha fechada a carroçaria
   segue a estrada sem oscilar, estabilizando 2,5~mm abaixo (erro em regime por
   falta de ação integral); a força do atuador atinge cerca de 7~kN no impacto.}

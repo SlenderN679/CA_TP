@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  2 DEC 2026 01:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.5)  3 DEC 2026 12:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1106,17 +1106,17 @@ Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
 )) (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 85.
+Package hyperref Info: Option `colorlinks' set `true' on input line 107.
 \glswrite=\write5
 \glo@main@file=\write6
 \openout6 = `main.glo'.
 
-Package glossaries Info: Writing glossary file main.glo on input line 91.
+Package glossaries Info: Writing glossary file main.glo on input line 113.
 \glo@acronym@file=\write7
 \openout7 = `main.acn'.
 
-Package glossaries Info: Writing glossary file main.acn on input line 91.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 95.
+Package glossaries Info: Writing glossary file main.acn on input line 113.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 117.
  (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
@@ -1125,28 +1125,30 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (main.aux
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
 (babel)             Reported on input line 18.
- <Reading QR code for "https://LIGACAO_A_INSERIR/artigo" at level 3-Q from aux file.>
+ <Reading QR code for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" at level 5-M from aux file.>
+<Reading QR code for "https://drive.google.com/drive/folders/192a_5CW3Y7RhzstlRFQnQxK5XO4dq9jf?usp=sharing" at level 5-M from aux file.>
+<Reading QR code for "https://drive.google.com/drive/folders/1YH2dQji8PHrh6x-iK3SfFsUgzG14Mm6x?usp=sharing" at level 5-M from aux file.>
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 117.
+LaTeX Font Info:    ... okay on input line 117.
  (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count458
@@ -1166,7 +1168,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (C:\Users\Geral\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring ON on input line 95.
+Package hyperref Info: Link coloring ON on input line 117.
  (main.out) (main.out)
 \@outlinefile=\write8
 \openout8 = `main.out'.
@@ -1274,7 +1276,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.38 ....5}Excita√ß√µes r√°pidas}{22}{section.4.5}
+l.38 ....5}Excita√ß√µes r√°pidas}{23}{section.4.5}
                                                   % [1
 
 {C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}])
@@ -1282,21 +1284,21 @@ l.38 ....5}Excita√ß√µes r√°pidas}{22}{section.4.5}
 \openout10 = `main.toc'.
 
  [2] (main.lof
-Overfull \hbox (5.5688pt too wide) in paragraph at lines 14--14
+Overfull \hbox (5.5688pt too wide) in paragraph at lines 17--17
  [][] [][][]\T1/lmr/m/n/12 Cinco lom-bas cur-tas (2 cm de al-tura, 30 cm de com-pri-mento, a 36 km/h). 
  []
 
-)
+[3
+
+{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}])
 \tf@lof=\write11
 \openout11 = `main.lof'.
 
- [3
-
-{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] (main.lot)
+ [4] (main.lot)
 \tf@lot=\write12
 \openout12 = `main.lot'.
 
- [4
+ [5
 
 ] (tex/Chap/1-Intro/INTRO.tex
 Cap√≠tulo 1.
@@ -1338,12 +1340,12 @@ Overfull \hbox (36.59785pt too wide) in paragraph at lines 89--97
  [][] 
  []
 
-) (tex/Chap/2-Malha_Aberta/polos.tex
+) (tex/Chap/2-Malha_Aberta/polos.tex [9]
 Overfull \hbox (0.50668pt too wide) in paragraph at lines 27--28
 []\T1/lmr/m/n/12 o \T1/lmr/bx/n/12 modo lento\T1/lmr/m/n/12 , as-so-ci-ado ao mo-vi-mento da car-ro-Áa-ria, tem fre-quÍn-cia de 1,35 Hz
  []
 
-[9])) (tex/Chap/3-Algoritmo/ALG.tex [10]
+)) (tex/Chap/3-Algoritmo/ALG.tex [10]
 Cap√≠tulo 3.
 
 Overfull \hbox (6.08183pt too wide) in paragraph at lines 1--1
@@ -1366,7 +1368,7 @@ Overfull \hbox (1.4301pt too wide) in paragraph at lines 34--35
 []\T1/lmr/bx/n/12 AusÍncia de os-ci-la-Á„o: \T1/lmr/m/n/12 com to-dos os po-los so-bre o eixo real ne-ga-tivo ($[]\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 s[]\OT1/lmr/m/n/12 ) =
  []
 
-<img/fig_3_1_mapa_polos.pdf, id=607, 384.43625pt x 174.6525pt>
+<img/fig_3_1_mapa_polos.pdf, id=652, 384.43625pt x 174.6525pt>
 File: img/fig_3_1_mapa_polos.pdf Graphic file (type pdf)
 <use img/fig_3_1_mapa_polos.pdf>
 Package pdftex.def Info: img/fig_3_1_mapa_polos.pdf  used on input line 43.
@@ -1387,257 +1389,324 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 6.
 
-[15]
+[15] (graph/zoh.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 42.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 42.
+(hyperref)                removing `math shift' on input line 44.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 42.
+(hyperref)                removing `subscript' on input line 44.
 
-) (tex/Chap/3-Algoritmo/resumo.tex
-Overfull \hbox (31.63458pt too wide) in paragraph at lines 11--24
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 44.
+
+[16]) (tex/Chap/3-Algoritmo/resumo.tex
+Overfull \hbox (2.3434pt too wide) in paragraph at lines 11--24
  [][] 
  []
 
-[16])) (tex/Chap/4-Simulacao/SIM.tex [17]
+)) (tex/Chap/4-Simulacao/SIM.tex [17]
 Cap√≠tulo 4.
 (graph/codigo.tex
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 8.
 ) (tex/Chap/4-Simulacao/condicoes.tex [18
 
-]) (tex/Chap/4-Simulacao/malha_aberta.tex [19]) (tex/Chap/4-Simulacao/degrau.tex [20]
-<img/fig_4_1_degrau.pdf, id=710, 432.61626pt x 297.11pt>
+] (graph/metricas.tex) [19] (graph/perfis.tex)) (tex/Chap/4-Simulacao/malha_aberta.tex [20] [21]) (tex/Chap/4-Simulacao/degrau.tex
+<img/fig_4_1_degrau.pdf, id=767, 432.61626pt x 297.11pt>
 File: img/fig_4_1_degrau.pdf Graphic file (type pdf)
 <use img/fig_4_1_degrau.pdf>
-Package pdftex.def Info: img/fig_4_1_degrau.pdf  used on input line 23.
-(pdftex.def)             Requested size: 433.62001pt x 297.81195pt.
-) (tex/Chap/4-Simulacao/ressonancia.tex [21 <./img/fig_4_1_degrau.pdf>]
-<img/fig_4_2_ressonancia_carrocaria.pdf, id=727, 428.60126pt x 297.11pt>
+Package pdftex.def Info: img/fig_4_1_degrau.pdf  used on input line 24.
+(pdftex.def)             Requested size: 346.89732pt x 238.25047pt.
+ 
+
+<QR code requested for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" in version 0-M.>
+<Copying the QR code for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" in version 5-M as previously calculated.>
+) (tex/Chap/4-Simulacao/ressonancia.tex [22 <./img/fig_4_1_degrau.pdf>]
+<img/fig_4_2_ressonancia_carrocaria.pdf, id=786, 428.60126pt x 297.11pt>
 File: img/fig_4_2_ressonancia_carrocaria.pdf Graphic file (type pdf)
 <use img/fig_4_2_ressonancia_carrocaria.pdf>
-Package pdftex.def Info: img/fig_4_2_ressonancia_carrocaria.pdf  used on input line 16.
-(pdftex.def)             Requested size: 433.62001pt x 300.591pt.
-) (tex/Chap/4-Simulacao/rapidas.tex [22 <./img/fig_4_2_ressonancia_carrocaria.pdf>]
-<img/fig_4_3_lombas.pdf, id=745, 428.60126pt x 297.11pt>
+Package pdftex.def Info: img/fig_4_2_ressonancia_carrocaria.pdf  used on input line 17.
+(pdftex.def)             Requested size: 346.89732pt x 240.4719pt.
+ 
+
+<QR code requested for "https://drive.google.com/drive/folders/192a_5CW3Y7RhzstlRFQnQxK5XO4dq9jf?usp=sharing" in version 0-M.>
+<Copying the QR code for "https://drive.google.com/drive/folders/192a_5CW3Y7RhzstlRFQnQxK5XO4dq9jf?usp=sharing" in version 5-M as previously calculated.>
+) (tex/Chap/4-Simulacao/rapidas.tex [23 <./img/fig_4_2_ressonancia_carrocaria.pdf>]
+<img/fig_4_3_lombas.pdf, id=806, 428.60126pt x 297.11pt>
 File: img/fig_4_3_lombas.pdf Graphic file (type pdf)
 <use img/fig_4_3_lombas.pdf>
-Package pdftex.def Info: img/fig_4_3_lombas.pdf  used on input line 25.
-(pdftex.def)             Requested size: 433.62001pt x 300.591pt.
-) (tex/Chap/4-Simulacao/sintese.tex) (tex/Chap/4-Simulacao/parametros.tex [23 <./img/fig_4_3_lombas.pdf>]
-<img/fig_4_5_robustez_massa.pdf, id=763, 437.635pt x 166.6225pt>
+Package pdftex.def Info: img/fig_4_3_lombas.pdf  used on input line 26.
+(pdftex.def)             Requested size: 346.89732pt x 240.4719pt.
+ 
+
+<QR code requested for "https://drive.google.com/drive/folders/1YH2dQji8PHrh6x-iK3SfFsUgzG14Mm6x?usp=sharing" in version 0-M.>
+<Copying the QR code for "https://drive.google.com/drive/folders/1YH2dQji8PHrh6x-iK3SfFsUgzG14Mm6x?usp=sharing" in version 5-M as previously calculated.>
+) (tex/Chap/4-Simulacao/sintese.tex [24 <./img/fig_4_3_lombas.pdf>] (graph/frequencia.tex
+Overfull \hbox (18.97295pt too wide) in paragraph at lines 36--40
+ [][] 
+ []
+
+)) (tex/Chap/4-Simulacao/parametros.tex [25]
+<img/fig_4_5_robustez_massa.pdf, id=832, 437.635pt x 166.6225pt>
 File: img/fig_4_5_robustez_massa.pdf Graphic file (type pdf)
 <use img/fig_4_5_robustez_massa.pdf>
 Package pdftex.def Info: img/fig_4_5_robustez_massa.pdf  used on input line 24.
 (pdftex.def)             Requested size: 433.62001pt x 165.0966pt.
-) (tex/Chap/4-Simulacao/animacao.tex [24] [25 <./img/fig_4_5_robustez_massa.pdf>]
-<img/TP_caso_artigo.pdf, id=787, 434.62375pt x 335.2525pt>
+) (tex/Chap/4-Simulacao/animacao.tex [26 <./img/fig_4_5_robustez_massa.pdf>] [27] (graph/animacao.tex
+<img/anim_exemplo.png, id=856, 1284.8pt x 662.475pt>
+File: img/anim_exemplo.png Graphic file (type png)
+<use img/anim_exemplo.png>
+Package pdftex.def Info: img/anim_exemplo.png  used on input line 12.
+(pdftex.def)             Requested size: 433.62001pt x 223.58072pt.
+)
+<img/TP_caso_artigo.pdf, id=858, 434.62375pt x 335.2525pt>
 File: img/TP_caso_artigo.pdf Graphic file (type pdf)
 <use img/TP_caso_artigo.pdf>
-Package pdftex.def Info: img/TP_caso_artigo.pdf  used on input line 46.
-(pdftex.def)             Requested size: 433.62001pt x 334.4997pt.
+Package pdftex.def Info: img/TP_caso_artigo.pdf  used on input line 32.
+(pdftex.def)             Requested size: 346.89732pt x 267.59872pt.
  
 
-<QR code requested for "https://LIGACAO_A_INSERIR/artigo" in version 0-M.>
-<Error-correction level increased from M to Q at no cost.>
-<Copying the QR code for "https://LIGACAO_A_INSERIR/artigo" in version 3-Q as previously calculated.>
-) (tex/Chap/4-Simulacao/artigo.tex [26] [27 <./img/TP_caso_artigo.pdf>]) (tex/Chap/4-Simulacao/discussao.tex [28])
-<img/TP_live.pdf, id=828, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf>
-Package pdftex.def Info: img/TP_live.pdf  used on input line 37.
+<QR code requested for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" in version 0-M.>
+<Copying the QR code for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" in version 5-M as previously calculated.>
+[28 <./img/anim_exemplo.png (PNG copy)>]) (tex/Chap/4-Simulacao/artigo.tex [29 <./img/TP_caso_artigo.pdf>]) (tex/Chap/4-Simulacao/discussao.tex [30])
+<img/TP.pdf, id=898, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf>
+Package pdftex.def Info: img/TP.pdf  used on input line 40.
 (pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<img/TP_live.pdf, id=830, page=1, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 1>
-Package pdftex.def Info: img/TP_live.pdf , page1 used on input line 37.
+<img/TP.pdf, id=900, page=1, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 1>
+Package pdftex.def Info: img/TP.pdf , page1 used on input line 40.
 (pdftex.def)             Requested size: 614.29349pt x 738.06271pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 1>
-Package pdftex.def Info: img/TP_live.pdf , page1 used on input line 37.
-(pdftex.def)             Requested size: 491.43666pt x 590.45242pt.
- [29]
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 1>
-Package pdftex.def Info: img/TP_live.pdf , page1 used on input line 37.
-(pdftex.def)             Requested size: 491.43666pt x 590.45242pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 1>
-Package pdftex.def Info: img/TP_live.pdf , page1 used on input line 37.
-(pdftex.def)             Requested size: 491.43666pt x 590.45242pt.
-
-Cap√≠tulo 5.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 1>
-Package pdftex.def Info: img/TP_live.pdf , page1 used on input line 37.
-(pdftex.def)             Requested size: 491.43666pt x 590.45242pt.
-[30
-
-
- <./img/TP_live.pdf>]
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf>
-Package pdftex.def Info: img/TP_live.pdf  used on input line 39.
-(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
-<img/TP_live.pdf, id=965, page=2, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 2>
-Package pdftex.def Info: img/TP_live.pdf , page2 used on input line 39.
-(pdftex.def)             Requested size: 614.29349pt x 738.06271pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 2>
-Package pdftex.def Info: img/TP_live.pdf , page2 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 2>
-Package pdftex.def Info: img/TP_live.pdf , page2 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 2>
-Package pdftex.def Info: img/TP_live.pdf , page2 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 2>
-Package pdftex.def Info: img/TP_live.pdf , page2 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
- [31
-
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1017, page=3, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 3>
-Package pdftex.def Info: img/TP_live.pdf , page3 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 3>
-Package pdftex.def Info: img/TP_live.pdf , page3 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 3>
-Package pdftex.def Info: img/TP_live.pdf , page3 used on input line 39.
-(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 1>
+Package pdftex.def Info: img/TP.pdf , page1 used on input line 40.
+(pdftex.def)             Requested size: 522.15321pt x 627.3578pt.
+ [31]
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 1>
+Package pdftex.def Info: img/TP.pdf , page1 used on input line 40.
+(pdftex.def)             Requested size: 522.15321pt x 627.3578pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 1>
+Package pdftex.def Info: img/TP.pdf , page1 used on input line 40.
+(pdftex.def)             Requested size: 522.15321pt x 627.3578pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 1>
+Package pdftex.def Info: img/TP.pdf , page1 used on input line 40.
+(pdftex.def)             Requested size: 522.15321pt x 627.3578pt.
  [32
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1036, page=4, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 4>
-Package pdftex.def Info: img/TP_live.pdf , page4 used on input line 39.
+ <./img/TP.pdf>]
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf>
+Package pdftex.def Info: img/TP.pdf  used on input line 42.
+(pdftex.def)             Requested size: 614.29349pt x 794.96806pt.
+<img/TP.pdf, id=1036, page=2, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 2>
+Package pdftex.def Info: img/TP.pdf , page2 used on input line 42.
+(pdftex.def)             Requested size: 614.29349pt x 738.06271pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 2>
+Package pdftex.def Info: img/TP.pdf , page2 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 4>
-Package pdftex.def Info: img/TP_live.pdf , page4 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 2>
+Package pdftex.def Info: img/TP.pdf , page2 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 4>
-Package pdftex.def Info: img/TP_live.pdf , page4 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 2>
+Package pdftex.def Info: img/TP.pdf , page2 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 2>
+Package pdftex.def Info: img/TP.pdf , page2 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [33
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1050, page=5, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 5>
-Package pdftex.def Info: img/TP_live.pdf , page5 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1097, page=3, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 3>
+Package pdftex.def Info: img/TP.pdf , page3 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 5>
-Package pdftex.def Info: img/TP_live.pdf , page5 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 3>
+Package pdftex.def Info: img/TP.pdf , page3 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 5>
-Package pdftex.def Info: img/TP_live.pdf , page5 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 3>
+Package pdftex.def Info: img/TP.pdf , page3 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [34
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1096, page=6, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 6>
-Package pdftex.def Info: img/TP_live.pdf , page6 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1107, page=4, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 4>
+Package pdftex.def Info: img/TP.pdf , page4 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 6>
-Package pdftex.def Info: img/TP_live.pdf , page6 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 4>
+Package pdftex.def Info: img/TP.pdf , page4 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 6>
-Package pdftex.def Info: img/TP_live.pdf , page6 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 4>
+Package pdftex.def Info: img/TP.pdf , page4 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [35
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1134, page=7, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 7>
-Package pdftex.def Info: img/TP_live.pdf , page7 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1129, page=5, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 5>
+Package pdftex.def Info: img/TP.pdf , page5 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 7>
-Package pdftex.def Info: img/TP_live.pdf , page7 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 5>
+Package pdftex.def Info: img/TP.pdf , page5 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 7>
-Package pdftex.def Info: img/TP_live.pdf , page7 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 5>
+Package pdftex.def Info: img/TP.pdf , page5 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [36
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1144, page=8, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 8>
-Package pdftex.def Info: img/TP_live.pdf , page8 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1151, page=6, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 6>
+Package pdftex.def Info: img/TP.pdf , page6 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 8>
-Package pdftex.def Info: img/TP_live.pdf , page8 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 6>
+Package pdftex.def Info: img/TP.pdf , page6 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 8>
-Package pdftex.def Info: img/TP_live.pdf , page8 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 6>
+Package pdftex.def Info: img/TP.pdf , page6 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [37
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1154, page=9, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 9>
-Package pdftex.def Info: img/TP_live.pdf , page9 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1198, page=7, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 7>
+Package pdftex.def Info: img/TP.pdf , page7 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 9>
-Package pdftex.def Info: img/TP_live.pdf , page9 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 7>
+Package pdftex.def Info: img/TP.pdf , page7 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 9>
-Package pdftex.def Info: img/TP_live.pdf , page9 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 7>
+Package pdftex.def Info: img/TP.pdf , page7 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [38
 
- <./img/TP_live.pdf>]
-<img/TP_live.pdf, id=1165, page=10, 614.295pt x 794.97pt>
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 10>
-Package pdftex.def Info: img/TP_live.pdf , page10 used on input line 39.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1240, page=8, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 8>
+Package pdftex.def Info: img/TP.pdf , page8 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 10>
-Package pdftex.def Info: img/TP_live.pdf , page10 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 8>
+Package pdftex.def Info: img/TP.pdf , page8 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
-File: img/TP_live.pdf Graphic file (type pdf)
-<use img/TP_live.pdf, page 10>
-Package pdftex.def Info: img/TP_live.pdf , page10 used on input line 39.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 8>
+Package pdftex.def Info: img/TP.pdf , page8 used on input line 42.
 (pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
  [39
 
- <./img/TP_live.pdf>]) (tex/Chap/5-Copilot/COP.tex
-Cap√≠tulo 6.
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1254, page=9, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 9>
+Package pdftex.def Info: img/TP.pdf , page9 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 9>
+Package pdftex.def Info: img/TP.pdf , page9 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 9>
+Package pdftex.def Info: img/TP.pdf , page9 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+ [40
+
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1268, page=10, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 10>
+Package pdftex.def Info: img/TP.pdf , page10 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 10>
+Package pdftex.def Info: img/TP.pdf , page10 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 10>
+Package pdftex.def Info: img/TP.pdf , page10 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+ [41
+
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1278, page=11, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 11>
+Package pdftex.def Info: img/TP.pdf , page11 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 11>
+Package pdftex.def Info: img/TP.pdf , page11 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 11>
+Package pdftex.def Info: img/TP.pdf , page11 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+ [42
+
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1292, page=12, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 12>
+Package pdftex.def Info: img/TP.pdf , page12 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 12>
+Package pdftex.def Info: img/TP.pdf , page12 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 12>
+Package pdftex.def Info: img/TP.pdf , page12 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+ [43
+
+ <./img/TP.pdf>]
+<img/TP.pdf, id=1303, page=13, 614.295pt x 794.97pt>
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 13>
+Package pdftex.def Info: img/TP.pdf , page13 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 13>
+Package pdftex.def Info: img/TP.pdf , page13 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+File: img/TP.pdf Graphic file (type pdf)
+<use img/TP.pdf, page 13>
+Package pdftex.def Info: img/TP.pdf , page13 used on input line 42.
+(pdftex.def)             Requested size: 552.86038pt x 664.25192pt.
+ [44
+
+ <./img/TP.pdf>]) (tex/Chap/5-Copilot/COP.tex
+Cap√≠tulo 5.
 (tex/Chap/5-Copilot/resumo.tex
 Overfull \hbox (2.13821pt too wide) in paragraph at lines 28--28
 []|\T1/lmr/m/n/10.95 Resultado|  
@@ -1658,7 +1727,7 @@ Overfull \hbox (0.86081pt too wide) in paragraph at lines 28--28
 []|\T1/lmr/m/n/10.95 Funcional|  
  []
 
-) (tex/Chap/5-Copilot/interacoes.tex [40
+) (tex/Chap/5-Copilot/interacoes.tex [45
 
 ] (tex/Chap/5-Copilot/interacoes/interacao1.tex
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 6.
@@ -1670,45 +1739,45 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 7.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 9.
-) (tex/Chap/5-Copilot/interacoes/interacao2.tex [41]) (tex/Chap/5-Copilot/interacoes/interacao3.tex [42]) (tex/Chap/5-Copilot/interacoes/interacao4.tex) (tex/Chap/5-Copilot/interacoes/interacao5.tex
-Underfull \hbox (badness 10000) in paragraph at lines 29--2
+) (tex/Chap/5-Copilot/interacoes/interacao2.tex [46]) (tex/Chap/5-Copilot/interacoes/interacao3.tex
+Underfull \hbox (badness 1789) in paragraph at lines 23--28
+\T1/lmr/m/n/12 a-li-za-das para a nova po-si-Á„o dos ar-gu-men-tos (CÛ-digo [][]5.2[][]). Cha-mar
+ []
+
+[47]) (tex/Chap/5-Copilot/interacoes/interacao4.tex) (tex/Chap/5-Copilot/interacoes/interacao5.tex
+Underfull \hbox (badness 10000) in paragraph at lines 30--2
 []\T1/lmr/bx/n/12 Melhoramento. \T1/lmr/m/n/12 O script foi trans-for-mado na fun-Á„o
  []
 
 
-Underfull \hbox (badness 1005) in paragraph at lines 29--2
+Underfull \hbox (badness 1005) in paragraph at lines 30--2
 \T1/lmtt/m/n/12 exemploSimulacao(points)\T1/lmr/m/n/12 , cha-mada por \T1/lmtt/m/n/12 simularSistema \T1/lmr/m/n/12 com os re-sul-ta-dos
  []
 
-[43]) (tex/Chap/5-Copilot/interacoes/interacao6.tex) (tex/Chap/5-Copilot/interacoes/interacao7.tex [44]) (tex/Chap/5-Copilot/interacoes/interacao8.tex)) (tex/Chap/5-Copilot/melhoramento.tex
+[48]) (tex/Chap/5-Copilot/interacoes/interacao6.tex [49]) (tex/Chap/5-Copilot/interacoes/interacao7.tex) (tex/Chap/5-Copilot/interacoes/interacao8.tex)) (tex/Chap/5-Copilot/melhoramento.tex
 Underfull \hbox (badness 4291) in paragraph at lines 5--8
 []\T1/lmr/m/n/12 A ani-ma-Á„o do Co-pi-lot foi re-cons-tru-Ìda man-tendo a mesma in-ter-face
  []
 
-) (tex/Chap/5-Copilot/outras_ia.tex [45]) (tex/Chap/5-Copilot/reflexao.tex [46])) [47] (tex/Chap/6-Conclusao/CONC.tex [48]
-Cap√≠tulo 7.
-[49
+) (tex/Chap/5-Copilot/outras_ia.tex [50] [51]) (tex/Chap/5-Copilot/reflexao.tex [52])) (tex/Chap/6-Conclusao/CONC.tex [53]
+Cap√≠tulo 6.
+[54
 
-] (tex/Chap/6-Conclusao/contribuicoes.tex [50])) (tex/Chap/7-Bibliografia/BIB.tex [51
+] (tex/Chap/6-Conclusao/contribuicoes.tex [55])) (tex/Chap/7-Bibliografia/BIB.tex [56
 
 ]
-Underfull \hbox (badness 3758) in paragraph at lines 14--15
-[]\T1/lmr/m/n/12 The MathWorks, \T1/lmr/m/it/12 Con-trol Sys-tem To-ol-box Do-cu-men-ta-tion\T1/lmr/m/n/12 , [][]$\T1/lmtt/m/n/12 https : / / www .
- []
-
-
-Underfull \hbox (badness 3058) in paragraph at lines 17--18
+Underfull \hbox (badness 3058) in paragraph at lines 20--21
 []\T1/lmr/m/n/12 Universidade do Mi-nho, \T1/lmr/m/it/12 Re-co-men-da-Áıes Ge-rais da Uni-ver-si-dade do Mi-
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 17--18
-\T1/lmr/m/it/12 nho para o Uso da In-te-li-gÍn-cia Ar-ti-fi-cial no En-sino, na Apren-di-za-
+Underfull \hbox (badness 2744) in paragraph at lines 20--21
+\T1/lmr/m/it/12 nho para o Uso da In-te-li-gÍn-cia Ar-ti-fi-cial no En-sino, na Apren-di-za-gem
  []
 
 
-Underfull \hbox (badness 1014) in paragraph at lines 17--18
-\T1/lmr/m/it/12 gem e na Ava-li-a-Á„o\T1/lmr/m/n/12 , [][]$\T1/lmtt/m/n/12 https : / / www . uminho . pt / PT / siga-[]a-[]uminho / Paginas /
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\T1/lmr/m/n/12 s.d., [][]$\T1/lmtt/m/n/12 https : / / www . uminho . pt / PT / uminho / Etica / Codigo-[]de-[]conduta-[]etica$[][]
  []
 
 )
@@ -1717,9 +1786,11 @@ Package glossaries Warning: No \printglossary or \printglossaries found.
 (Remove \makeglossaries if you don't want any glossaries.) 
 This document will not have a glossary.
 
-[52
+[57
 
-] (main.aux <Reading QR code for "https://LIGACAO_A_INSERIR/artigo" at level 3-Q from aux file.>
+] (main.aux <Reading QR code for "https://drive.google.com/drive/folders/1SgZrrBKw_GePLmYIh7vHh4T-8p0m2LZE?usp=sharing" at level 5-M from aux file.>
+<Reading QR code for "https://drive.google.com/drive/folders/192a_5CW3Y7RhzstlRFQnQxK5XO4dq9jf?usp=sharing" at level 5-M from aux file.>
+<Reading QR code for "https://drive.google.com/drive/folders/1YH2dQji8PHrh6x-iK3SfFsUgzG14Mm6x?usp=sharing" at level 5-M from aux file.>
 )
  ***********
 LaTeX2e <2025-11-01>
@@ -1730,20 +1801,20 @@ L3 programming layer <2025-12-24>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 0414104E8E6A1EAA80A2BDB9D7C30C38;16419.
+(rerunfilecheck)             Checksum: 39CDAA12C99EA40BF4778FBCFEFC7D53;16431.
  ) 
 Here is how much of TeX's memory you used:
- 54905 strings out of 467871
- 1258330 string characters out of 5418376
- 2061955 words of memory out of 5000000
- 82541 multiletter control sequences out of 15000+600000
- 731213 words of font info for 113 fonts, out of 8000000 for 9000
+ 56013 strings out of 467871
+ 1280944 string characters out of 5418376
+ 2072856 words of memory out of 5000000
+ 83621 multiletter control sequences out of 15000+600000
+ 734208 words of font info for 114 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,19n,97p,2552b,2310s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
-Output written on main.pdf (57 pages, 2721699 bytes).
+<C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb><C:/Users/Geral/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtti10.pfb>
+Output written on main.pdf (63 pages, 2971949 bytes).
 PDF statistics:
- 1466 PDF objects out of 1728 (max. 8388607)
- 221 named destinations out of 1000 (max. 500000)
- 997 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1620 PDF objects out of 1728 (max. 8388607)
+ 235 named destinations out of 1000 (max. 500000)
+ 1075 words of extra memory for PDF output out of 10000 (max. 10000000)
 

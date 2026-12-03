@@ -4,29 +4,32 @@
 
 Além do Copilot, o grupo usou o Claude como suporte na dedução do espaço de
 estados, na reconstrução da animação e na revisão do código. As respostas foram
-verificadas da mesma forma que as do Copilot.
+verificadas da mesma forma que as do Copilot. Esta declaração segue as
+Recomendações Gerais da Universidade do Minho para o uso de IA~\cite{uminhoia}
+e os princípios de integridade académica do seu Código de Ética e
+Conduta~\cite{uminhoetica}.
 
 A Tabela~\ref{tab:erros-detetados} lista os erros encontrados nessa revisão.
 Nenhum deles impedia o código de correr: todos davam resultados plausíveis à
 primeira vista.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \caption{Erros detetados na revisão do código.}
 \label{tab:erros-detetados}
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
-\toprule
+\hline
 Erro & Efeito & Como se detetou \\
-\midrule
+\hline
 $B(2,1) = k_p/m_r$ em vez de $b_p/m_r$ & Estrada entrava cerca de 170 vezes mais forte & Deslocamentos em metros em vez de milímetros \\
 $b_p = 1220$ (gralha da Tabela~1 do artigo) & Matrizes diferentes da eq.~(14) & Comparação com a eq.~(14) \\
-\texttt{acker} com as matrizes discretas e os polos contínuos & $K \approx 10^{13}$, simulação com \texttt{NaN} & Aviso do Matlab e comparação com a eq.~(22) \\
+\texttt{acker} com as matrizes discretas e os polos contínuos & $K \approx 10^{13}$, simulação com \texttt{NaN} & Aviso do MATLAB e comparação com a eq.~(22) \\
 Ordem de \texttt{damp} diferente de \texttt{eig} & Polos emparelhados com frequências erradas & Leitura da tabela \\
 \texttt{ctrb(sys)} com as três entradas & Controlabilidade avaliada para entradas não manipuláveis & Revisão do código \\
 $T_s = 10$~ms & Período maior que a constante de tempo do polo mais rápido (5~ms) & Revisão do projeto \\
 Posições desenhadas em valor absoluto & Carro aparecia afundado 14~cm na animação & Animação \\
-\bottomrule
+\hline
 \end{tabularx}
 \end{table}
 
@@ -34,4 +37,3 @@ O Claude também cometeu erros que o grupo detetou nos vídeos: o perfil de
 estrada ondulada usava por omissão um comprimento de onda de 0,3~m (excitação a
 33~Hz, sem interesse para o teste), e as animações em malha aberta e fechada
 tinham escalas diferentes, o que as tornava enganadoras lado a lado.
-

@@ -1,0 +1,68 @@
+% Fig. - Esboço dos perfis de estrada simulados
+% Requer: \usetikzlibrary{arrows.meta}
+\providecolor{corMA}{RGB}{31,89,179}
+\providecolor{corMF}{RGB}{245,115,48}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,
+  eixo/.style={-{Stealth[length=1.5mm]}, gray},
+  perfil/.style={corMA, thick},
+  painel/.pic={
+    \draw[eixo] (0,0) -- (2.6,0) node[below left, font=\scriptsize]{$t$};
+    \draw[eixo] (0,0) -- (0,1.25) node[left, font=\scriptsize]{$z_E$};
+  }]
+  % 1 - caso do artigo
+  \begin{scope}[shift={(0,0)}]
+    \pic{painel};
+    \draw[perfil] (0,0.1) -- (1.2,0.1) -- (1.2,0.9) -- (2.4,0.9);
+    \node[font=\small\bfseries] at (1.25,1.55) {Caso do artigo};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {50 mm, permanente aos 10 s};
+  \end{scope}
+  % 2 - degrau
+  \begin{scope}[shift={(4.2,0)}]
+    \pic{painel};
+    \draw[perfil] (0,0.1) -- (0.7,0.1) -- (0.7,0.9) -- (1.9,0.9) -- (1.9,0.1) -- (2.4,0.1);
+    \node[font=\small\bfseries] at (1.25,1.55) {Degrau};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {50 mm, 5 a 10 s};
+  \end{scope}
+  % 3 - rampa suave
+  \begin{scope}[shift={(8.4,0)}]
+    \pic{painel};
+    \draw[perfil, domain=0:2.4, samples=100] plot (\x, {0.1 + 0.8*( (\x<0.55) ? 0 : ((\x<0.85) ? 0.5*(1-cos(180*(\x-0.55)/0.3)) : ((\x<1.75) ? 1 : ((\x<2.05) ? 0.5*(1+cos(180*(\x-1.75)/0.3)) : 0))))});
+    \node[font=\small\bfseries] at (1.25,1.55) {Rampa suave};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {50 mm em 0,2 s};
+  \end{scope}
+  % 4 - lombas
+  \begin{scope}[shift={(0,-2.9)}]
+    \pic{painel};
+    \draw[perfil] (0,0.1) -- (0.35,0.1);
+    \foreach \i in {0,...,4} {
+      \pgfmathsetmacro{\a}{0.35+0.42*\i}
+      \draw[perfil, domain=0:0.12, samples=20] plot ({\a+\x}, {0.1+0.35*(1-cos(360*\x/0.12))});
+      \draw[perfil] ({\a+0.12},0.1) -- ({\a+0.42},0.1);
+    }
+    \node[font=\small\bfseries] at (1.25,1.55) {Lombas curtas};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {5 $\times$ 2 cm, 30 ms};
+  \end{scope}
+  % 5 - sinusoide
+  \begin{scope}[shift={(4.2,-2.9)}]
+    \pic{painel};
+    \draw[perfil] (0,0.55) -- (0.4,0.55);
+    \draw[perfil, domain=0.4:2.0, samples=120] plot (\x, {0.55+0.35*sin(deg(2*pi*(\x-0.4)/0.4))});
+    \draw[perfil] (2.0,0.55) -- (2.4,0.55);
+    \node[font=\small\bfseries] at (1.25,1.55) {Ondulação};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {1 cm, 1,35 e 11,6 Hz};
+  \end{scope}
+  % 6 - ISO 8608
+  \begin{scope}[shift={(8.4,-2.9)}]
+    \pic{painel};
+    \pgfmathsetseed{7}
+    \draw[perfil] (0,0.55) -- (0.4,0.55)
+      \foreach \i in {1,...,40} { -- ({0.4+0.04*\i}, {0.55+0.22*sin(deg(3.1*\i/4))+0.12*rand}) };
+    \node[font=\small\bfseries] at (1.25,1.55) {ISO 8608};
+    \node[font=\scriptsize, text=gray] at (1.25,-0.55) {classe B, aleatória};
+  \end{scope}
+\end{tikzpicture}
+\caption{Esboço dos perfis de estrada simulados (fora de escala).}
+\label{fig:perfis-estrada}
+\end{figure}
