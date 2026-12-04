@@ -393,7 +393,7 @@ try, theme(fig, "light"); catch, end   % Matlab em modo escuro (R2025a+)
 end
 
 function guardar(fig, pasta, nome)
-% PDF vetorial + PNG 300 dpi, fundo branco, vírgula decimal (guardarFigura.m)
+% PDF vetorial + PNG, fundo branco, vírgula decimal (guardarFigura.m)
 guardarFigura(fig, nome, pasta);
 end
 

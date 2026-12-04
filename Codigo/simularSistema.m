@@ -81,5 +81,6 @@ if nargin < 5 || isempty(opcoesAnim)
     opcoesAnim = struct();
 end
 exemploSimulacao(points, opcoesAnim);
+%exemploSimulacao_(points, 'antiga');
 
 end

@@ -17,9 +17,7 @@ seu peso. As exceções são a validação em malha aberta
 deformação, como no artigo.
 
 A malha fechada usa o ganho contínuo $K$ da eq.~(22) do artigo. O controlador
-discreto com $T_s = 1$~ms dá respostas muito próximas: as diferenças máximas
-são de 2,8~mm na posição da carroçaria e de 0,7~kN na força, concentradas nos
-instantes do degrau.
+discreto com $T_s = 1$~ms dá respostas muito próximas: as diferenças máximas são de 0,7 kN na força, no instante do degrau, e de 2,8 mm na posição da carroçaria. Esta última é um desvio em regime: como o controlador não tem ação integral, o equilíbrio depende do ganho, e $K_d$ é ligeiramente diferente de $K$.
 
 \subsection{Métricas de desempenho}
 
@@ -59,7 +57,7 @@ Degrau & 50~mm, dos 5 aos 10~s & Lancil (sobe e desce) \\
 Rampa suave & 50~mm em 0,2~s (meio cosseno) & Lomba realista, sem saltos de posição \\
 Lombas curtas & 5 lombas de 2~cm e 30~cm de comprimento (30~ms cada) & Excitação rápida \\
 Onda sinusoidal & 1~cm de amplitude, a 1,35~Hz ($\lambda = 7{,}4$~m) e a 11,6~Hz ($\lambda = 0{,}86$~m) & Ressonância da carroçaria e da roda \\
-Estrada aleatória & Norma ISO~8608, classe B & Estrada real irregular \\
+Estrada aleatória & Norma ISO~8608 \cite{iso8608}, classe B & Estrada real irregular \\
 \bottomrule
 \end{tabularx}
 \end{table}

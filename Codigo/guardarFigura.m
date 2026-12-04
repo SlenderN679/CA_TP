@@ -4,14 +4,14 @@ function guardarFigura(fig, nome, pasta)
 %   guardarFigura(fig, nome)          -> guarda em img/nome.pdf e img/nome.png
 %   guardarFigura(fig, nome, pasta)
 %
-%   - PDF vetorial: para o LaTeX e para imprimir (não perde qualidade ao
+%   - PDF: para o LaTeX e para imprimir (não perde qualidade ao
 %     ampliar, o texto continua a ser texto)
-%   - PNG a 300 dpi: para os slides ou para o Word
+%   - PNG: para os slides ou para o Word
 %   - fundo branco e tema claro (mesmo com o Matlab em modo escuro)
 %   - vírgula decimal nos eixos, só no ficheiro: a figura no ecrã volta ao
 %     normal depois de guardada (o zoom continua a funcionar)
 %
-%   Usada pelo TP.m e pelo gerarFiguras.m. Requer Matlab R2020a ou mais recente.
+%   Usada pelo TP.m e pelo gerarFiguras.m. 
 
 if nargin < 3 || isempty(pasta)
     pasta = "img";
@@ -23,9 +23,8 @@ nome = string(nome);
 
 set(fig, "Color", "w");
 try
-    theme(fig, "light");       % Matlab R2025a+ em modo escuro
+    theme(fig, "light");       
 catch
-    % versões anteriores: nada a fazer
 end
 
 eixos = findall(fig, "Type", "axes").';

@@ -1,17 +1,28 @@
-% Organização do código Matlab (Capítulo 4). Requer: tikz, arrows.meta
-\begin{tikzpicture}[
-  fich/.style={draw, line width=0.6pt, rounded corners=2pt, align=center, text width=3.7cm, minimum height=1.25cm, font=\small},
-  saida/.style={draw, dashed, line width=0.5pt, rounded corners=2pt, align=center, text width=2.6cm, minimum height=0.9cm, font=\small},
-  seta/.style={-{Stealth[length=2mm]}, line width=0.6pt},
-  nota/.style={font=\footnotesize, text=black!65, align=center},
-]
-\node[fich] (tp) at (0,0) {\textbf{\texttt{TP.m}}\\\footnotesize modelo, projeto,\\simulações};
-\node[fich] (pe) at (-4.7,0) {\textbf{\texttt{perfilEstrada.m}}\\\footnotesize perfil $z_E(t)$};
-\node[fich] (ss) at (4.7,0) {\textbf{\texttt{simularSistema.m}}\\\footnotesize malha aberta ou fechada};
-\node[fich] (ex) at (4.7,-2.3) {\textbf{\texttt{exemploSimulacao.m}}\\\footnotesize animação};
-\node[saida] (mp4) at (0,-2.3) {vídeos MP4};
-\draw[seta] (tp) -- (ss);
-\draw[seta] (tp) -- (pe);
-\draw[seta] (ss) -- (ex);
-\draw[seta] (ex) -- (mp4);
+% Organização do código (só o tikzpicture: o figure está no SIM.tex)
+% Requer: \usetikzlibrary{positioning, arrows.meta}
+\begin{tikzpicture}[font=\small, node distance=8mm and 14mm,
+  fich/.style={draw, thick, rounded corners=3pt, fill=blue!6, align=center,
+               minimum width=3.3cm, minimum height=1.25cm},
+  princ/.style={fich, fill=orange!15, draw=orange!70!black},
+  res/.style={draw, dashed, rounded corners=3pt, align=center,
+              minimum width=3.0cm, minimum height=1.0cm, text=black!75},
+  chama/.style={-{Stealth[length=2mm]}, thick},
+  gera/.style={-{Stealth[length=2mm]}, thick, dashed, black!60}]
+  \node[princ] (tp) {\texttt{TP.m} / \texttt{TP.mlx}\\\footnotesize modelo, projeto, simulações};
+  \node[fich, left=of tp] (perf) {\texttt{perfilEstrada.m}\\\footnotesize perfil $z_E(t)$};
+  \node[fich, right=of tp] (sim) {\texttt{simularSistema.m}\\\footnotesize malha aberta ou fechada};
+  \node[fich, below=of sim] (anim) {\texttt{exemploSimulacao.m}\\\footnotesize animação};
+  \node[res, right=10mm of anim] (mp4) {vídeos MP4};
+  \node[fich, below=of tp] (guard) {\texttt{guardarFigura.m}\\\footnotesize PDF + PNG};
+  \node[res, below=of guard] (img) {figuras em \texttt{img/}};
+  \node[fich, above=of perf] (ger) {\texttt{gerarFiguras.m}\\\footnotesize figuras do relatório};
+  \draw[chama] (tp) -- (perf);
+  \draw[chama] (tp) -- (sim);
+  \draw[chama] (sim) -- (anim);
+  \draw[gera] (anim) -- (mp4);
+  \draw[chama] (tp) -- (guard);
+  \draw[gera] (guard) -- (img);
+  \draw[chama] (ger) -| (tp);
+  \draw[chama] (ger) -- (perf);
+  \draw[chama] (ger.west) -- ++(-0.6,0) |- (guard.west);
 \end{tikzpicture}

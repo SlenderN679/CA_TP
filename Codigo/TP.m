@@ -313,6 +313,7 @@ if animar
     simularSistema(sys, simul, "aberta", [], anim);
     anim.ficheiroVideo = "suspensao_MF_" + estrada.tipo + ".mp4";
     simularSistema(sys, simul, "fechada", K, anim);
+    
 end
 % Os interruptores "animar" e "guardarGraficos" só valem para esta execução
 % (senão, depois de correr o gerarFiguras.m, ficavam a false no workspace
